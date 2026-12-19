@@ -51,73 +51,86 @@ namespace PopravkaBa.Application.Services.Implementation
         public async Task<IEnumerable<EmailVerifikacijaFirme>> DajZahtjeveNaCekanjuAsync()
             => await _repo.DajNaCekanjuAsync();
 
+        // Refaktoring - podjela metode na manje funkcionalne cjeline
         public async Task<EmailVerifikacijaFirme?> ObradiZahtjevAsync(int verifikacioniId, bool odobri)
         {
             var zahtjev = await _repo.DajPoIdAsync(verifikacioniId);
 
-            if (zahtjev is null || zahtjev.StatusVerifikacije != Domain.Enums.Status.NaCekanju)
+            if (zahtjev is null ||
+                zahtjev.StatusVerifikacije != Domain.Enums.Status.NaCekanju)
                 return null;
 
-            // Code Tuning 2 - eliminacija nepotrebnih racunskih operacija
-            if (odobri)
-            {
-                if (string.IsNullOrWhiteSpace(zahtjev.Rjesenje) ||
-                    string.IsNullOrWhiteSpace(zahtjev.PoreznoUvjerenje))
-                    return null;
-            }
+            if (odobri && !DokumentacijaKompletna(zahtjev))
+                return null;
 
             zahtjev.ObradiVerifikaciju(odobri);
 
-            // Code Tuning 3 - cuvanje referenci u lokalnim varijablama
-            var firma = zahtjev.Firma;
-
-            if (firma is not null)
-            {
-                if (odobri)
-                {
-                    firma.Ime = zahtjev.OdgovornaOsobaIme;
-                    firma.Prezime = zahtjev.OdgovornaOsobaPrezime;
-                    firma.AdminVerificirao = true;
-
-                    firma.NazivFirme = zahtjev.NazivFirme;
-                    firma.WebStranica = zahtjev.WebStranica;
-                    firma.PhoneNumber = zahtjev.KontaktTelefon;
-
-                    var logotip = zahtjev.Logotip;
-
-                    if (!string.IsNullOrEmpty(logotip))
-                        firma.Slika = logotip;
-                }
-
-                firma.OsvjeziStatusAktivnosti();
-            }
+            AzurirajFirmu(zahtjev, odobri);
 
             await _repo.SacuvajAsync();
 
             if (!odobri)
+                await ObrisiDokumentacijuAsync(zahtjev);
+
+            return zahtjev;
+        }
+
+        // Extract Method - provjera kompletiranosti dokumentacije
+        private static bool DokumentacijaKompletna(EmailVerifikacijaFirme zahtjev)
+        {
+            return !string.IsNullOrWhiteSpace(zahtjev.Rjesenje) &&
+                   !string.IsNullOrWhiteSpace(zahtjev.PoreznoUvjerenje);
+        }
+
+        // Extract Method - azuriranje podataka firme
+        private static void AzurirajFirmu(EmailVerifikacijaFirme zahtjev, bool odobri)
+        {
+            var firma = zahtjev.Firma;
+
+            if (firma is null)
+                return;
+
+            if (odobri)
             {
+                firma.Ime = zahtjev.OdgovornaOsobaIme;
+                firma.Prezime = zahtjev.OdgovornaOsobaPrezime;
+                firma.AdminVerificirao = true;
+
+                firma.NazivFirme = zahtjev.NazivFirme;
+                firma.WebStranica = zahtjev.WebStranica;
+                firma.PhoneNumber = zahtjev.KontaktTelefon;
+
                 var logotip = zahtjev.Logotip;
 
                 if (!string.IsNullOrEmpty(logotip))
-                    await _storage.ObrisiPublic(logotip);
-
-                var licenca = zahtjev.LicencaDjelatnosti;
-
-                if (!string.IsNullOrEmpty(licenca))
-                    await _storage.ObrisiPrivate(licenca);
-
-                var poreznoUvjerenje = zahtjev.PoreznoUvjerenje;
-
-                if (!string.IsNullOrEmpty(poreznoUvjerenje))
-                    await _storage.ObrisiPrivate(poreznoUvjerenje);
-
-                var rjesenje = zahtjev.Rjesenje;
-
-                if (!string.IsNullOrEmpty(rjesenje))
-                    await _storage.ObrisiPrivate(rjesenje);
+                    firma.Slika = logotip;
             }
 
-            return zahtjev;
+            firma.OsvjeziStatusAktivnosti();
+        }
+
+        // Extract Method - brisanje dokumentacije odbijenog zahtjeva
+        private async Task ObrisiDokumentacijuAsync(EmailVerifikacijaFirme zahtjev)
+        {
+            var logotip = zahtjev.Logotip;
+
+            if (!string.IsNullOrEmpty(logotip))
+                await _storage.ObrisiPublic(logotip);
+
+            var licenca = zahtjev.LicencaDjelatnosti;
+
+            if (!string.IsNullOrEmpty(licenca))
+                await _storage.ObrisiPrivate(licenca);
+
+            var poreznoUvjerenje = zahtjev.PoreznoUvjerenje;
+
+            if (!string.IsNullOrEmpty(poreznoUvjerenje))
+                await _storage.ObrisiPrivate(poreznoUvjerenje);
+
+            var rjesenje = zahtjev.Rjesenje;
+
+            if (!string.IsNullOrEmpty(rjesenje))
+                await _storage.ObrisiPrivate(rjesenje);
         }
     }
 }
