@@ -52,47 +52,79 @@ namespace PopravkaBa.Application.Services.Implementation
         public async Task<IEnumerable<EmailVerifikacijaFirme>> DajZahtjeveNaCekanjuAsync()
             => await _repo.DajNaCekanjuAsync();
 
-        public async Task<EmailVerifikacijaFirme?> ObradiZahtjevAsync(int verifikacioniId, bool odobri)
+        
+public async Task<EmailVerifikacijaFirme?> ObradiZahtjevAsync(int verifikacioniId, bool odobri)
+{
+    var zahtjev = await _repo.DajPoIdAsync(verifikacioniId);
+
+    if (zahtjev is null || zahtjev.StatusVerifikacije != Domain.Enums.Status.NaCekanju)
+        return null;
+
+    // Prosirenje metode - provjera kompletiranosti dokumentacije
+    if (odobri)
+    {
+        string[] obavezniDokumenti =
         {
-            var zahtjev = await _repo.DajPoIdAsync(verifikacioniId);
-            if (zahtjev is null || zahtjev.StatusVerifikacije != Domain.Enums.Status.NaCekanju)
-                return null;
+            zahtjev.Rjesenje,
+            zahtjev.PoreznoUvjerenje
+        };
 
-            zahtjev.ObradiVerifikaciju(odobri);
+        int brojPrilozenih = 0;
 
-            if (zahtjev.Firma is not null)
+        foreach (var dokument in obavezniDokumenti)
+        {
+            if (!string.IsNullOrWhiteSpace(dokument))
             {
-                if (odobri)
-                {
-                    zahtjev.Firma.Ime = zahtjev.OdgovornaOsobaIme;
-                    zahtjev.Firma.Prezime = zahtjev.OdgovornaOsobaPrezime;
-                    zahtjev.Firma.AdminVerificirao = true;
-
-                    zahtjev.Firma.NazivFirme = zahtjev.NazivFirme;
-                    zahtjev.Firma.WebStranica = zahtjev.WebStranica;
-                    zahtjev.Firma.PhoneNumber = zahtjev.KontaktTelefon;
-
-                    // Logo je opcionalan — firma već ima sliku sa registracije.
-                    // Ažuriraj sliku samo ako je u zahtjevu priložen novi logo.
-                    if (!string.IsNullOrEmpty(zahtjev.Logotip))
-                        zahtjev.Firma.Slika = zahtjev.Logotip;
-                }
-                zahtjev.Firma.OsvjeziStatusAktivnosti();
+                brojPrilozenih++;
             }
-            await _repo.SacuvajAsync();
-            if (!odobri)
-            {
-                // Pobriši gamad
-                if (!string.IsNullOrEmpty(zahtjev.Logotip))
-                    await _storage.ObrisiPublic(zahtjev.Logotip);
-                if (!string.IsNullOrEmpty(zahtjev.LicencaDjelatnosti))
-                    await _storage.ObrisiPrivate(zahtjev.LicencaDjelatnosti);
-                if (!string.IsNullOrEmpty(zahtjev.PoreznoUvjerenje))
-                    await _storage.ObrisiPrivate(zahtjev.PoreznoUvjerenje);
-                if (!string.IsNullOrEmpty(zahtjev.Rjesenje))
-                    await _storage.ObrisiPrivate(zahtjev.Rjesenje);
-            }
-            return zahtjev;
         }
+
+        double procenatKompletiranosti =
+            (double)brojPrilozenih / obavezniDokumenti.Length * 100;
+
+        if (procenatKompletiranosti < 100)
+            return null;
+    }
+
+    zahtjev.ObradiVerifikaciju(odobri);
+
+    if (zahtjev.Firma is not null)
+    {
+        if (odobri)
+        {
+            zahtjev.Firma.Ime = zahtjev.OdgovornaOsobaIme;
+            zahtjev.Firma.Prezime = zahtjev.OdgovornaOsobaPrezime;
+            zahtjev.Firma.AdminVerificirao = true;
+
+            zahtjev.Firma.NazivFirme = zahtjev.NazivFirme;
+            zahtjev.Firma.WebStranica = zahtjev.WebStranica;
+            zahtjev.Firma.PhoneNumber = zahtjev.KontaktTelefon;
+
+            if (!string.IsNullOrEmpty(zahtjev.Logotip))
+                zahtjev.Firma.Slika = zahtjev.Logotip;
+        }
+
+        zahtjev.Firma.OsvjeziStatusAktivnosti();
+    }
+
+    await _repo.SacuvajAsync();
+
+    if (!odobri)
+    {
+        if (!string.IsNullOrEmpty(zahtjev.Logotip))
+            await _storage.ObrisiPublic(zahtjev.Logotip);
+
+        if (!string.IsNullOrEmpty(zahtjev.LicencaDjelatnosti))
+            await _storage.ObrisiPrivate(zahtjev.LicencaDjelatnosti);
+
+        if (!string.IsNullOrEmpty(zahtjev.PoreznoUvjerenje))
+            await _storage.ObrisiPrivate(zahtjev.PoreznoUvjerenje);
+
+        if (!string.IsNullOrEmpty(zahtjev.Rjesenje))
+            await _storage.ObrisiPrivate(zahtjev.Rjesenje);
+    }
+
+    return zahtjev;
+}
     }
 }
