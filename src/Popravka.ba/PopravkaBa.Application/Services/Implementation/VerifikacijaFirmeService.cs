@@ -59,25 +59,11 @@ namespace PopravkaBa.Application.Services.Implementation
             if (zahtjev is null || zahtjev.StatusVerifikacije != Domain.Enums.Status.NaCekanju)
                 return null;
 
-            // Code Tuning 1 - eliminacija nepotrebnog niza i petlje
+            // Code Tuning 2 - eliminacija nepotrebnih racunskih operacija
             if (odobri)
             {
-                int brojPrilozenih = 0;
-
-                if (!string.IsNullOrWhiteSpace(zahtjev.Rjesenje))
-                {
-                    brojPrilozenih++;
-                }
-
-                if (!string.IsNullOrWhiteSpace(zahtjev.PoreznoUvjerenje))
-                {
-                    brojPrilozenih++;
-                }
-
-                double procenatKompletiranosti =
-                    (double)brojPrilozenih / 2 * 100;
-
-                if (procenatKompletiranosti < 100)
+                if (string.IsNullOrWhiteSpace(zahtjev.Rjesenje) ||
+                    string.IsNullOrWhiteSpace(zahtjev.PoreznoUvjerenje))
                     return null;
             }
 
