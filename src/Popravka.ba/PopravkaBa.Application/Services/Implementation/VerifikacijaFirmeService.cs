@@ -1,5 +1,4 @@
-﻿
-using PopravkaBa.Application.DTOs;
+﻿using PopravkaBa.Application.DTOs;
 using PopravkaBa.Application.Services.Interface;
 using PopravkaBa.Domain.Interfaces;
 using PopravkaBa.Domain.Models;
@@ -69,40 +68,53 @@ namespace PopravkaBa.Application.Services.Implementation
 
             zahtjev.ObradiVerifikaciju(odobri);
 
-            if (zahtjev.Firma is not null)
+            // Code Tuning 3 - cuvanje referenci u lokalnim varijablama
+            var firma = zahtjev.Firma;
+
+            if (firma is not null)
             {
                 if (odobri)
                 {
-                    zahtjev.Firma.Ime = zahtjev.OdgovornaOsobaIme;
-                    zahtjev.Firma.Prezime = zahtjev.OdgovornaOsobaPrezime;
-                    zahtjev.Firma.AdminVerificirao = true;
+                    firma.Ime = zahtjev.OdgovornaOsobaIme;
+                    firma.Prezime = zahtjev.OdgovornaOsobaPrezime;
+                    firma.AdminVerificirao = true;
 
-                    zahtjev.Firma.NazivFirme = zahtjev.NazivFirme;
-                    zahtjev.Firma.WebStranica = zahtjev.WebStranica;
-                    zahtjev.Firma.PhoneNumber = zahtjev.KontaktTelefon;
+                    firma.NazivFirme = zahtjev.NazivFirme;
+                    firma.WebStranica = zahtjev.WebStranica;
+                    firma.PhoneNumber = zahtjev.KontaktTelefon;
 
-                    if (!string.IsNullOrEmpty(zahtjev.Logotip))
-                        zahtjev.Firma.Slika = zahtjev.Logotip;
+                    var logotip = zahtjev.Logotip;
+
+                    if (!string.IsNullOrEmpty(logotip))
+                        firma.Slika = logotip;
                 }
 
-                zahtjev.Firma.OsvjeziStatusAktivnosti();
+                firma.OsvjeziStatusAktivnosti();
             }
 
             await _repo.SacuvajAsync();
 
             if (!odobri)
             {
-                if (!string.IsNullOrEmpty(zahtjev.Logotip))
-                    await _storage.ObrisiPublic(zahtjev.Logotip);
+                var logotip = zahtjev.Logotip;
 
-                if (!string.IsNullOrEmpty(zahtjev.LicencaDjelatnosti))
-                    await _storage.ObrisiPrivate(zahtjev.LicencaDjelatnosti);
+                if (!string.IsNullOrEmpty(logotip))
+                    await _storage.ObrisiPublic(logotip);
 
-                if (!string.IsNullOrEmpty(zahtjev.PoreznoUvjerenje))
-                    await _storage.ObrisiPrivate(zahtjev.PoreznoUvjerenje);
+                var licenca = zahtjev.LicencaDjelatnosti;
 
-                if (!string.IsNullOrEmpty(zahtjev.Rjesenje))
-                    await _storage.ObrisiPrivate(zahtjev.Rjesenje);
+                if (!string.IsNullOrEmpty(licenca))
+                    await _storage.ObrisiPrivate(licenca);
+
+                var poreznoUvjerenje = zahtjev.PoreznoUvjerenje;
+
+                if (!string.IsNullOrEmpty(poreznoUvjerenje))
+                    await _storage.ObrisiPrivate(poreznoUvjerenje);
+
+                var rjesenje = zahtjev.Rjesenje;
+
+                if (!string.IsNullOrEmpty(rjesenje))
+                    await _storage.ObrisiPrivate(rjesenje);
             }
 
             return zahtjev;
