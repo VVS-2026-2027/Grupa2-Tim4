@@ -12,11 +12,17 @@ using PopravkaBa.Domain.Enums;
 namespace PopravkaBa.Tests.Unit.Services
 {
     [TestClass]
+    [DoNotParallelize]
     public class VerifikacijaFirmePerformanceTests
     {
         [TestMethod]
         [TestCategory("Performance")]
-        public void ObradiZahtjevAsync_MjerenjePerformansi()
+        [DataRow(0)]
+        [DataRow(1)]
+        [DataRow(2)]
+        [DataRow(3)]
+        [DataRow(4)]
+        public void ObradiZahtjevAsync_MjerenjePerformansi(int verzija)
         {
             const int zagrijavanje = 1000;
             const int iteracije = 100000;
@@ -47,12 +53,34 @@ namespace PopravkaBa.Tests.Unit.Services
             var servis = new VerifikacijaFirmeService(
                 repo.Object, storage.Object);
 
+            // Izbor verzije metode
+            Func<int, bool, Task<EmailVerifikacijaFirme?>> metoda =
+                verzija switch
+                {
+                    0 => servis.ObradiZahtjevAsync0,
+                    1 => servis.ObradiZahtjevAsync1,
+                    2 => servis.ObradiZahtjevAsync2,
+                    3 => servis.ObradiZahtjevAsync3,
+                    4 => servis.ObradiZahtjevAsync,
+                    _ => throw new ArgumentException("Nepoznata verzija")
+                };
+
+            string nazivVerzije = verzija switch
+            {
+                0 => "BASELINE",
+                1 => "CODE TUNING 1",
+                2 => "CODE TUNING 2",
+                3 => "CODE TUNING 3",
+                4 => "REFACTORING",
+                _ => "NEPOZNATA VERZIJA"
+            };
+
             // Zagrijavanje
             for (int i = 0; i < zagrijavanje; i++)
             {
                 zahtjev.PodnesiVerifikaciju();
 
-                servis.ObradiZahtjevAsync(1, true)
+                metoda(1, true)
                     .GetAwaiter().GetResult();
 
                 repo.Invocations.Clear();
@@ -75,7 +103,7 @@ namespace PopravkaBa.Tests.Unit.Services
 
                 long vrijemePrije = Stopwatch.GetTimestamp();
 
-                var rezultat = servis.ObradiZahtjevAsync(1, true)
+                var rezultat = metoda(1, true)
                     .GetAwaiter().GetResult();
 
                 long vrijemePoslije = Stopwatch.GetTimestamp();
@@ -89,6 +117,8 @@ namespace PopravkaBa.Tests.Unit.Services
                     memorijaPoslije - memorijaPrije;
 
                 Assert.IsNotNull(rezultat);
+                Assert.AreSame(zahtjev, rezultat);
+                Assert.IsTrue(zahtjev.Firma!.AdminVerificirao);
 
                 repo.Invocations.Clear();
             }
@@ -103,8 +133,9 @@ namespace PopravkaBa.Tests.Unit.Services
                 (double)ukupnaMemorija / iteracije;
 
             Console.WriteLine("==============================");
-            Console.WriteLine("CODE TUNING - PERFORMANCE");
+            Console.WriteLine(nazivVerzije);
             Console.WriteLine("==============================");
+            Console.WriteLine($"Verzija: {verzija}");
             Console.WriteLine($"Warm-up: {zagrijavanje}");
             Console.WriteLine($"Broj iteracija: {iteracije}");
             Console.WriteLine($"Ukupno vrijeme: {ukupnoMs:F4} ms");
