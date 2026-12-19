@@ -1,4 +1,4 @@
-﻿# Izvještaj – Projektni zadatak II (Verifikacija i validacija softvera)
+# Izvještaj – Projektni zadatak II (Verifikacija i validacija softvera)
 
 * **Ime i prezime studenta:** Adnan Tutić
 * **Broj indeksa:** 19317
@@ -112,9 +112,9 @@ U tabeli je prikazan reprezentativan izbor testova, a puni skup testova nalazi s
 
 **Regresijski testovi:** 58/58 uspješnih; 0 neuspješnih, 0 preskočenih. **Code Coverage** je izmjeren po svakoj verziji u Cobertura izvještaju.
 
-![Rezultat regresijskih testova](dodatak_izvjestaju/AdnanTutic/regresijski_testovi.png)
+![Rezultat regresijskih testova](dodatak_izvjestaju/AdnanTutic/34_Regresijski_Testovi.png)
 
-![Pokrivenost pet verzija](dodatak_izvjestaju/AdnanTutic/Regresijski_Coverage_Results.png)
+![Pokrivenost pet verzija](dodatak_izvjestaju/AdnanTutic/36_Regresijski_Coverage_Results.png)
 
 | Metoda | Line Coverage | Branch Coverage |
 | :--- | ---: | ---: |
@@ -138,7 +138,7 @@ U tabeli je prikazan reprezentativan izbor testova, a puni skup testova nalazi s
 | :--- | :---: | :--- | ---: | ---: | ---: | ---: |
 | **0. Baseline (V0)** | `21dce91` | Početna proširena metoda s nizom, petljom i procentom. | 3,4037 | 1948,97 | 15 | 45 |
 | **1. Eliminacija niza i petlje (V1)** | `189969a` | Dva dokumenta se provjeravaju direktno bez privremenog niza. | 3,2692 | 1680,00 | 15 | 45 |
-| **2. Eliminacija računanja procenta (V2)** | `51a34e6` | Brojač i procenat zamijenjeni su kratkospojnim `||` uslovom. | 3,4850 | 1680,00 | 14 | 48 |
+| **2. Eliminacija računanja procenta (V2)** | `51a34e6` | Brojač i procenat zamijenjeni su kratkospojnim logičkim OR uslovom. | 3,4850 | 1680,00 | 14 | 48 |
 | **3. Čuvanje vrijednosti lokalno (V3)** | `1d969df` | Ponovljeni pristupi objektima i nazivima datoteka zamijenjeni su lokalnim varijablama. | 3,8330 | 1680,00 | 14 | 46 |
 
 **Uporedno mjerenje svih verzija:**
@@ -186,4 +186,3 @@ Dodatno: coupling **8 → 5 (−3)**, broj izvršnih linija **28 → 8 (−20)**
 ### 4.3. Zaključak o refaktoringu
 
 Refaktoring je podijelio dugu metodu na manje cjeline, bez namjerne promjene poslovnog ponašanja. CC glavne metode smanjen je sa 14 na 6, a MI porastao sa 46 na 64; time je čitljivost glavne metode poboljšana. U uporednom mjerenju refaktorisana metoda izvršavala se prosječno **2,2108 µs** uz **1680 B** alokacija po pozivu, ali rezultat važi za mjerene mock uslove.
-
