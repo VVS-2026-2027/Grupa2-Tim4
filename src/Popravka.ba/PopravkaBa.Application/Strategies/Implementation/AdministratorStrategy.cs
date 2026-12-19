@@ -42,31 +42,64 @@ namespace PopravkaBa.Application.Strategies.Implementation
 
             if (!string.IsNullOrEmpty(filteri.KljucneRijeci))
             {
-                var kljuc = new OrSpecification<IzvrsilacUsluge>(
-                    new KljucneRijeciOpisIzvrsiocaSpecification<IzvrsilacUsluge>(filteri.KljucneRijeci),
-                    new KljucneRijeciDisplayNameIzvrsiocaSpecification<IzvrsilacUsluge>(filteri.KljucneRijeci));
-                spec = new AndSpecification<IzvrsilacUsluge>(spec, kljuc);
+                var rijeci = filteri.KljucneRijeci.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+                var iskoristeneRijeci = new List<string>();
+
+                foreach (var rijec in rijeci)
+                {
+                    if (iskoristeneRijeci.Count == 5)            // prihvata se najviše 5 riječi
+                        break;
+
+                    var malaSlova = rijec.ToLower();
+                    if (malaSlova.Length < 2 || iskoristeneRijeci.Contains(malaSlova))
+                        continue;                                // ako je rijec od jednog slova ili već iskorištena
+
+                    iskoristeneRijeci.Add(malaSlova);
+
+                    var kljuc = new OrSpecification<IzvrsilacUsluge>(
+                        new KljucneRijeciOpisIzvrsiocaSpecification<IzvrsilacUsluge>(malaSlova),
+                        new KljucneRijeciDisplayNameIzvrsiocaSpecification<IzvrsilacUsluge>(malaSlova));
+                    spec = new AndSpecification<IzvrsilacUsluge>(spec, kljuc);
+                }
+            }
+
+            // Tolerancija budžeta: radi se nad kopijama, parametar se ne mijenja
+            int? minBudzet = filteri.MinBudzet;
+            int? maxBudzet = filteri.MaxBudzet;
+
+            if(minBudzet < maxBudzet){
+                if (filteri.FleksibilanBudzet && minBudzet.HasValue)
+                {
+                    var tolerancija = Math.Clamp(minBudzet.Value * 0.10m, 5m, 50m);
+                    minBudzet = Math.Max(0, (int)Math.Floor(minBudzet.Value - tolerancija));
+                }
+
+                if (filteri.FleksibilanBudzet && maxBudzet.HasValue)
+                {
+                    var tolerancija = Math.Clamp(maxBudzet.Value * 0.10m, 5m, 50m);
+                    maxBudzet = (int)Math.Ceiling(maxBudzet.Value + tolerancija);
+                }
             }
 
             // Donja granica
-            if (filteri.MinBudzet.HasValue && !filteri.MaxBudzet.HasValue)
+            if (minBudzet.HasValue && !maxBudzet.HasValue)
                 spec = new AndSpecification<IzvrsilacUsluge>(spec,
                            new GreaterThanOrEqualSpecification<IzvrsilacUsluge, int>(
-                               o => o.MinCijenaUsluge ?? 0, filteri.MinBudzet.Value));
+                               o => o.MinCijenaUsluge ?? 0, minBudzet.Value));
 
             // Gornja granica
-            if (!filteri.MinBudzet.HasValue && filteri.MaxBudzet.HasValue)
+            if (!minBudzet.HasValue && maxBudzet.HasValue)
                 spec = new AndSpecification<IzvrsilacUsluge>(spec,
                            new LessThanOrEqualSpecification<IzvrsilacUsluge, int>(
-                               o => o.MinCijenaUsluge ?? 0, filteri.MaxBudzet.Value));
+                               o => o.MinCijenaUsluge ?? 0, maxBudzet.Value));
 
             // Obe granice
-            if (filteri.MinBudzet.HasValue && filteri.MaxBudzet.HasValue)
+            if (minBudzet.HasValue && maxBudzet.HasValue)
                 spec = new AndSpecification<IzvrsilacUsluge>(spec,
                            new BetweenSpecification<IzvrsilacUsluge, int>(
                                o => o.MinCijenaUsluge ?? 0,
-                               filteri.MinBudzet.Value,
-                               filteri.MaxBudzet.Value
+                               minBudzet.Value,
+                               maxBudzet.Value
                            ));
 
             if (filteri.MinOcjena.HasValue && filteri.MaxOcjena.HasValue)

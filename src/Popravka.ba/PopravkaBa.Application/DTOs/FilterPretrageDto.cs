@@ -19,6 +19,7 @@ namespace PopravkaBa.Application.DTOs
         public VrstaZaposlenja? TipZaposlenja { get; set; }
         public int? GodineIskustva {  get; set; }
         public string? KljucneRijeci { get; set; }
+        public bool FleksibilanBudzet { get; set; }
 
         public int Stranica { get; set; } = 1;
         public int StavkiPoStranici { get; set; } = 20;
