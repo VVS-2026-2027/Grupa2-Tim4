@@ -1,4 +1,8 @@
-﻿
+﻿using System;
+using System.Threading;
+using System.Threading.Tasks;
+using Moq;
+using Microsoft.VisualStudio.TestTools.UnitTesting;
 using PopravkaBa.Application.DTOs;
 using PopravkaBa.Application.Services.Implementation;
 using PopravkaBa.Application.Services.Interface;
@@ -297,8 +301,8 @@ namespace PopravkaBa.Tests.Unit.Services
                 Times.Never);
         }
 
-        // White box: Condition Coverage i Loop Coverage.
-        // Petlja ima dvije iteracije, sa 0 ili 1 prilozenim dokumentom.
+        // White box: Condition Coverage.
+        // Provjera nepotpune dokumentacije.
         // Provjerava se i dokument koji sadrzi samo razmake.
         [TestMethod]
         [DataRow("", "")]
@@ -334,8 +338,8 @@ namespace PopravkaBa.Tests.Unit.Services
                 Times.Never);
         }
 
-        // White box: Loop Coverage i Branch Coverage.
-        // Obje iteracije povecavaju brojac i procenat iznosi 100%.
+        // White box: Branch Coverage.
+        // Oba obavezna dokumenta su prilozena.
         [TestMethod]
         public async Task ObradiZahtjevAsync_PotpunaDokumentacija_OdobravaZahtjev()
         {
@@ -411,5 +415,172 @@ namespace PopravkaBa.Tests.Unit.Services
             Assert.IsNotNull(rezultat);
             Assert.AreEqual("stara-slika.png", firma.Slika);
         }
+
+        // Izbor verzije za regresijsko testiranje.
+        private Task<EmailVerifikacijaFirme?> PokreniVerziju(
+            int verzija, int id, bool odobri)
+        {
+            return verzija switch
+            {
+                0 => _servis.ObradiZahtjevAsync0(id, odobri),
+                1 => _servis.ObradiZahtjevAsync1(id, odobri),
+                2 => _servis.ObradiZahtjevAsync2(id, odobri),
+                3 => _servis.ObradiZahtjevAsync3(id, odobri),
+                4 => _servis.ObradiZahtjevAsync(id, odobri),
+                _ => throw new ArgumentException("Nepoznata verzija")
+            };
+        }
+
+        // White box: Branch Coverage i Condition Coverage.
+        // Slucaj kada zahtjev ne postoji i prvi uslov je tacan.
+        [TestMethod]
+        [DataRow(0)]
+        [DataRow(1)]
+        [DataRow(2)]
+        [DataRow(3)]
+        [DataRow(4)]
+        public async Task SveVerzije_NepostojeciZahtjev_VracaNull(int verzija)
+        {
+            _repo.Setup(r => r.DajPoIdAsync(99))
+                .ReturnsAsync((EmailVerifikacijaFirme?)null);
+
+            var rezultat = await PokreniVerziju(verzija, 99, odobri: true);
+
+            Assert.IsNull(rezultat);
+
+            _repo.Verify(r => r.SacuvajAsync(), Times.Never);
+        }
+
+        // White box: Condition Coverage.
+        // Zahtjev postoji, ali njegov status nije NaCekanju.
+        [TestMethod]
+        [DataRow(0, true)]
+        [DataRow(1, true)]
+        [DataRow(2, true)]
+        [DataRow(3, true)]
+        [DataRow(4, true)]
+        public async Task SveVerzije_ZahtjevVecObradjen_VracaNullINeSprema(int verzija, bool prethodnaOdluka)
+        {
+            var zahtjev = PostaviZahtjevNaCekanju(1);
+            zahtjev.ObradiVerifikaciju(prethodnaOdluka);
+
+            var rezultat = await PokreniVerziju(verzija, 1, odobri: true);
+
+            Assert.IsNull(rezultat);
+
+            _repo.Verify(r => r.SacuvajAsync(), Times.Never);
+        }
+
+        // Regresija: Condition Coverage; Loop Coverage za V0.
+        [TestMethod]
+        [DataRow(0, "", "")]
+        [DataRow(0, "rjesenje.pdf", "")]
+        [DataRow(0, "", "porezno.pdf")]
+        [DataRow(1, "", "")]
+        [DataRow(1, "rjesenje.pdf", "")]
+        [DataRow(1, "", "porezno.pdf")]
+        [DataRow(2, "", "")]
+        [DataRow(2, "rjesenje.pdf", "")]
+        [DataRow(2, "", "porezno.pdf")]
+        [DataRow(3, "", "")]
+        [DataRow(3, "rjesenje.pdf", "")]
+        [DataRow(3, "", "porezno.pdf")]
+        [DataRow(4, "", "")]
+        [DataRow(4, "rjesenje.pdf", "")]
+        [DataRow(4, "", "porezno.pdf")]
+        public async Task SveVerzije_NepotpunaDokumentacija_VracaNull(int verzija, string rjesenje,
+            string porezno)
+        {
+            var firma = new Firma();
+
+            var zahtjev = PostaviZahtjevNaCekanju(
+                1,
+                firma,
+                rjesenje: rjesenje,
+                poreznoUvjerenje: porezno);
+
+            var rezultat = await PokreniVerziju(verzija, 1, true);
+
+            Assert.IsNull(rezultat);
+            Assert.IsFalse(firma.AdminVerificirao);
+            Assert.AreEqual(Status.NaCekanju, zahtjev.StatusVerifikacije);
+
+            _repo.Verify(r => r.SacuvajAsync(), Times.Never);
+
+            _storage.Verify(
+                s => s.ObrisiPublic(It.IsAny<string>(), It.IsAny<CancellationToken>()),
+                Times.Never);
+
+            _storage.Verify(
+                s => s.ObrisiPrivate(It.IsAny<string>(), It.IsAny<CancellationToken>()),
+                Times.Never);
+        }
+
+        // White box: Branch Coverage.
+        // Oba obavezna dokumenta su prilozena.
+        [TestMethod]
+        [DataRow(0)]
+        [DataRow(1)]
+        [DataRow(2)]
+        [DataRow(3)]
+        [DataRow(4)]
+        public async Task SveVerzije_PotpunaDokumentacija_OdobravaZahtjev(int verzija)
+        {
+            var firma = new Firma();
+
+            var zahtjev = PostaviZahtjevNaCekanju(
+                1,
+                firma,
+                rjesenje: "rjesenje.pdf",
+                poreznoUvjerenje: "porezno.pdf");
+
+            var rezultat = await PokreniVerziju(verzija, 1, true);
+
+            Assert.AreSame(zahtjev, rezultat);
+            Assert.IsTrue(firma.AdminVerificirao);
+
+            _repo.Verify(r => r.SacuvajAsync(), Times.Once);
+        }
+
+        // White box: Statement Coverage i Branch Coverage.
+        // Odbijanje zahtjeva kada su sva cetiri dokumenta prilozena.
+        [TestMethod]
+        [DataRow(0)]
+        [DataRow(1)]
+        [DataRow(2)]
+        [DataRow(3)]
+        [DataRow(4)]
+        public async Task SveVerzije_Odbijen_BriseSveDokumente(int verzija)
+        {
+            var zahtjev = PostaviZahtjevNaCekanju(
+                1,
+                logotip: "logo.png",
+                licenca: "licenca.pdf",
+                rjesenje: "rjesenje.pdf",
+                poreznoUvjerenje: "porezno.pdf");
+
+            var rezultat = await PokreniVerziju(verzija, 1, false);
+
+            Assert.AreSame(zahtjev, rezultat);
+
+            _storage.Verify(
+                s => s.ObrisiPublic("logo.png", It.IsAny<CancellationToken>()),
+                Times.Once);
+
+            _storage.Verify(
+                s => s.ObrisiPrivate("licenca.pdf", It.IsAny<CancellationToken>()),
+                Times.Once);
+
+            _storage.Verify(
+                s => s.ObrisiPrivate("rjesenje.pdf", It.IsAny<CancellationToken>()),
+                Times.Once);
+
+            _storage.Verify(
+                s => s.ObrisiPrivate("porezno.pdf", It.IsAny<CancellationToken>()),
+                Times.Once);
+
+            _repo.Verify(r => r.SacuvajAsync(), Times.Once);
+        }
+
     }
 }
