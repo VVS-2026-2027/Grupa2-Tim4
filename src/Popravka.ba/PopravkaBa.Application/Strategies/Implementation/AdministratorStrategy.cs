@@ -67,7 +67,8 @@ namespace PopravkaBa.Application.Strategies.Implementation
             int? minBudzet = filteri.MinBudzet;
             int? maxBudzet = filteri.MaxBudzet;
 
-            if(minBudzet < maxBudzet){
+            if(minBudzet < maxBudzet)
+            {
                 if (filteri.FleksibilanBudzet && minBudzet.HasValue)
                 {
                     var tolerancija = Math.Clamp(minBudzet.Value * 0.10m, 5m, 50m);
