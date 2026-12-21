@@ -69,7 +69,7 @@ Graf ima E = 58 grana i N = 38 čvorova, pa je V(G) = 58 − 38 + 2 = 22. Zbog p
 
 ## 2. White-box testiranje
 
- **Git commit hash sa implementiranim testovima:** `[unijeti hash]`
+ **Git commit hash sa implementiranim testovima:** `ed6c7cf`
 
 ### 2.1. Primijenjene tehnike i pokrivenost (Code Coverage)
 
@@ -123,22 +123,21 @@ Osnovni filter (TC-01): AktivniTab = "Izvrsioci usluga", KategorijaId = [1], Lok
 
 ## 3. Code Tuning (Optimizacija performansi)
 
- **Alat korišten za mjerenje:** `[npr. BenchmarkDotNet / Stopwatch (navesti broj iteracija)]`
+ **Alat korišten za mjerenje:** `BenchmarkDotNet`
 
 
 ### 3.1. Pregled primijenjenih tehnika i rezultata mjerenja
 
 | Faza / Tehnika tuninga | Git Commit Hash | Opis izmjene (1 rečenica) | Vrijeme izvršavanja ($\mu s$ / $ms$) | Alocirana memorija (B / KB) | McCabe ($V(G)$) | Indeks održavanja (MI) |
 | :--- | :---: | :--- | :---: | :---: | :---: | :---: |
-| **0. Baseline (prije tuninga)** | `[hash]` | Početno stanje metode | `[vrijeme]` | `[memorija]` | `[broj]` | `[broj]` |
-| **1. [Naziv tehnike 1]** | `[hash]` | `[šta je urađeno]` | `[vrijeme]` | `[memorija]` | `[broj]` | `[broj]` |
-| **2. [Naziv tehnike 2]** | `[hash]` | `[šta je urađeno]` | `[vrijeme]` | `[memorija]` | `[broj]` | `[broj]` |
-| **3. [Naziv tehnike 3]** | `[hash]` | `[šta je urađeno]` | `[vrijeme]` | `[memorija]` | `[broj]` | `[broj]` |
+| **0. Baseline (prije tuninga)** | `ed6c7cf` | Početno stanje metode | 2,606 μs | 2,97 KB | 26 | 39 |
+| **1. Minimiziranje rada unutar petlje** | `60da7fd` | Umjesto da se ToLower() poziva u petlji za svaku iteraciju kroz riječi, to je izvršeno prije poziva Split().  | 2,373 μs | 2,97 KB` | 26 | 40 |
+| **2. Korištenje keširanja** | `3a541b1` | Umjesto tipa List<string> korišten je HashSet<string> radi brže pretrage prethodne iskorištenosti trenutnog stringa. | 2,374 μs | 3,05 KB | 26 | 40 |
+| **3. Integer umjesto floating point tipa** | `118d427` | Tolerancije budžeta se računaju korištenjem integera umjesto decimal, tako da se postupak ubrzava | 2,307 μs | 3,05 KB | 26 | 40 |
 
 ### 3.2. Diskusija (Performanse vs. Kvalitet koda)
- **Git commit hash sa implementiranim promjenama:** `[unijeti hash]`
- **Kratka analiza (maksimalno 4 rečenice):** `[Prokomentarisati utjecaj tuninga na brzinu/memoriju i objasniti zašto je došlo do promjene McCabe metrike i Indeksa održavanja.]`
-
+ **Git commit hash sa implementiranim promjenama:** `118d427`
+ **Kratka analiza (maksimalno 4 rečenice):** Nakon sve tri tehnike metoda je brža, tako da je trajanje spalo s 2,606 μs na 2,307 μs. Najviše su pomogli prebacivanje ToLower() izvan petlje i računanje tolerancije cijelim brojevima umjesto decimal tipa, dok HashSet nije donio vidljivu razliku jer se obrađuje najviše 5 riječi, što je premalo da bi se pokazala značajnija razlika ovom optimizacijom. Potrošnja memorije ostala je praktično ista: 2,97 KB prema 3,05 KB. McCabe metrika ostala je 26 u svim verzijama jer nijedna izmjena nije dodala ni uklonila uslov u kodu, a indeks održavanja je porastao sa 39 na 40 jer je kod u petlji i u računanju tolerancije postao nešto kraći i jednostavniji.
 ---
 
 ## 4. Refaktoring
