@@ -13,7 +13,7 @@ namespace PopravkaBa.Tests.WhiteBox
         private AdministratorStrategy strategija = null!;
 
         // Verzije metode nad kojima se pokreću svi testovi (V0 = original, V1–V3 = code tuning)
-        private static readonly string[] SveVerzije = ["V0", "V1"];   // kasnije: ["V0", "V1", "V2", "V3"]
+        private static readonly string[] SveVerzije = ["V0", "V1", "V2"];   // kasnije: ["V0", "V1", "V2", "V3"]
 
         public static IEnumerable<object[]> Verzije
             => SveVerzije.Select(v => new object[] { v });
@@ -38,7 +38,7 @@ namespace PopravkaBa.Tests.WhiteBox
         {
             "V0" => strategija.NapraviIzvrsilacUslugeSpec(filter),
             "V1" => strategija.NapraviIzvrsilacUslugeSpec1(filter),
-            //"V2" => strategija.NapraviIzvrsilacUslugeSpec2(filter),
+            "V2" => strategija.NapraviIzvrsilacUslugeSpec2(filter),
             //"V3" => strategija.NapraviIzvrsilacUslugeSpec3(filter),
             _ => throw new ArgumentException($"Nepoznata verzija: {verzija}")
         };
