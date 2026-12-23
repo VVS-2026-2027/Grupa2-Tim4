@@ -1,0 +1,140 @@
+# Izvještaj – Projektni zadatak II (Verifikacija i validacija softvera)
+
+* **Ime i prezime studenta:** [Eldar Mandžić]
+* **Broj indeksa:** [19569]
+* **Tim / Grupa:** [Grupa 2 - Tim 4]
+* **Analizirana metoda:** `AdministratorStrategy.NapraviUslugeSpec()` 
+
+
+> **Napomena za studente:** Popunjavajte isključivo polja označena u uglastim zagradama `[...]`. Držite se ograničenja broja rečenica - duži generički tekstovi se neće čitati niti bodovati. Svi dokazi (slike, logovi) moraju biti commitovani u repozitorij u folderu `/dodatak_izvjestaju/ime_studenta`.
+
+---
+
+## 0. Proširenje metode
+
+U slučaju da je kompleksnost odabrane metode manja od 7, potrebno je proširiti i obrazložiti na koji je način to urađeno. Metoda mora da se kompajlira. 
+
+## 1. McCabe metrika i kontrolni graf 
+
+**Početni Git commit hash (baseline):** `3a02805`(prvobitno), a nakon proširenja
+
+### 1.1. Poređenje ručnog proračuna i IDE alata
+
+| Metrika | Ručni proračun | Rezultat IDE alata (Code Metrics) | Napomena / Razlika |
+| :--- | :---: | :---: | :--- |
+| **Ciklomatska kompleksnost ($V(G)$)** | `17` | `17` | `Identično` |
+| **Broj linija koda (LOC)** | - | `27/73` | - |
+| **Indeks održavanja (MI)** | - | `45` | - |
+| **Dubina nasljeđivanja / Coupling** | - | `27` | - |
+
+### 1.2. Kontrolni graf i IDE Code Metrics
+* **Rukom nacrtan kontrolni graf (CFG):** 
+  ![CFG](Kontrolni_graf.png)
+* **Screenshot IDE Code Metrics alata:**
+  ![Code Metrics](Prosireno_stanje_code_metrics.png)
+* **Raspisane putanje u kontrolom grafu:** 
+
+Graf ima E=42 grane i N=27 čvorova iz čega slijedi da je V(G)=42-27+2=17 .
+
+| Put | Čvorovi | Ulaz koji ga izaziva |
+| :--- | :--- | :--- |
+| P1 | 1-3-5-7-Z | samo `AktivniTab = "Oglasi za popravke"`, ostali filteri prazni |
+| P2 | 1-2-27 | `AktivniTab = "Oglasi za posao"` |
+| P3 | 1-3-4-5-7-Z | `KategorijaId = [1]` |
+| P4 | 1-3-5-6-7-Z | `Lokacija = [1]` |
+| P5 | 1-3-5-7-8-9-Z | `KljucneRijeci = "   "` (nije prazan string, ali Split daje 0 riječi) |
+| P6 | 1-3-5-7-8-9-10-9-Z | `KljucneRijeci = "a"` (prekratka riječ) |
+| P7 | 1-3-5-7-8-9-10-11-12-9-Z | `KljucneRijeci = "slavina"` |
+| P8 | 1-3-5-7-8-9-10-11-12-9-10-11-9-Z | `KljucneRijeci = "slavina Slavina"` (duplikat) |
+| P9 | 1-3-5-7-8-(9-10-11-12)×5-13-15-18-19-21-24-26-27 | `KljucneRijeci = "slavina cijev bojler kupatilo plocice"` (break na 5. riječi) |
+| P10 | 1-3-5-7-13-15-16-17-18-21-22-24-26-27 | `MinBudzet = 100` |
+| P11 | 1-3-5-7-13-15-18-19-20-21-24-26-27 | `MaxBudzet = 500` |
+| P12 | 1-3-5-7-13-15-16-18-21-22-23-24-26-27 | `MinBudzet = 100, MaxBudzet = 500` |
+| P13 | 1-3-5-7-13-14-15-16-18-21-22-23-24-26-27 | `MinBudzet = 500, MaxBudzet = 100` (zamjena) |
+| P14 | 1-3-5-7-13-15-18-19-21-24-25-26-27 | `SortiranjeUsluge = null` |
+| N1 | 1-3-5-7-13-15-16-17-18-19-20-21-24-26-27 | **neizvodljiv**: 15 DA znači da min postoji, a 18 DA traži da min ne postoji |
+| N2 | 1-3-5-7-13-15-18-19-20-21-22-23-24-26-27 | **neizvodljiv**: 15 NE znači da min ne postoji, a 21 DA traži da postoji |
+| N3 | 1-3-5-7-13-15-16-17-18-21-22-23-24-26-27 | **neizvodljiv**: 16 DA znači da max ne postoji, a 22 DA traži da postoji |
+
+
+
+### 1.3. Diskusija kvaliteta koda
+ **Kratka analiza (maksimalno 3 rečenice):** V(G) = 17 je u zoni alarma, pa je metoda kandidat za podjelu, a za pokrivenost baznih puteva treba 17 testova, od kojih su 3 puta neizvodljiva zbog koreliranih uslova budžeta. MI u VS-u je pao s 51 na 45 (raspon 20–100), što je na originalnoj skali oko 77, tj. umjereno održivo. Pad dolazi najviše od broja linija (54 → 73) i Halstead volumena, dok povećanje V(G) za 5 po formuli spušta MI za samo oko 0,7. McCabe ne razlikuje petlju od if-a i ne mjeri ugniježđenost, pa ne vidi da je petlja s `continue` i `break` teža za razumijevanje od tri sekvencijalna if-a s istim doprinosom CC-u.
+
+---
+
+## 2. White-box testiranje
+
+ **Git commit hash sa implementiranim testovima:** `[unijeti hash]`
+
+### 2.1. Primijenjene tehnike i pokrivenost (Code Coverage)
+
+| Tehnika testiranja | Primjenjiva? (Da/Ne) | Obrazloženje (ako nije primjenjiva) |Naziv unit test metoda u kodu |
+| :--- | :---: | :--- | :---: |
+| **Statement coverage** | `[Da/Ne]` | `[npr. /]` |  
+| **Branch (Decision) coverage** | `[Da/Ne]` | `[npr. /]` |  |
+| **Condition coverage** | `[Da/Ne]` | `[npr. Nema složenih uslova ili primijenjeno]` | |
+| **MCDC coverage** | `[Da/Ne]` | `[npr. Nema složenih uslova ili primijenjeno]` | |
+| **Loop coverage** | `[Da/Ne]` | `[npr. Nema petlji]` | |
+| **Data flow coverage** | `[Da/Ne]` | `[npr. Nema složenih uslova ili primijenjeno]` | |
+| **Path coverage** | `[Da/Ne]` | `[npr. Beskonačan broj puteva zbog petlje]` |  |
+
+### 2.2. Dizajnirani testni slučajevi (Pregled)
+
+| ID testa | Naziv unit test metode u kodu | Ulazni parametri | Očekivani izlaz / ponašanje | Koju granu / putanju pokriva (čvorovi sa CFG-a) |
+| :--- | :--- | :--- | :--- | :--- |
+| **TC-01** | `NazivTesta_1` | `[ulaz]` | `[izlaz]` | `[npr. 1 -> 2 -> 4 -> 8]` |
+| **TC-02** | `NazivTesta_2` | `[ulaz]` | `[izlaz]` | `[npr. 1 -> 2 -> 3 -> 5 -> 8]` |
+| **TC-03** | `[...]` | `[...]` | `[...]` | `[...]` |
+
+### 2.3. Dokaz izvršavanja i pokrivenosti
+ **Screenshot Test Runner-a i Code Coverage alata:**
+  `(slika)`
+
+---
+
+## 3. Code Tuning (Optimizacija performansi)
+
+ **Alat korišten za mjerenje:** `[npr. BenchmarkDotNet / Stopwatch (navesti broj iteracija)]`
+
+
+### 3.1. Pregled primijenjenih tehnika i rezultata mjerenja
+
+| Faza / Tehnika tuninga | Git Commit Hash | Opis izmjene (1 rečenica) | Vrijeme izvršavanja ($\mu s$ / $ms$) | Alocirana memorija (B / KB) | McCabe ($V(G)$) | Indeks održavanja (MI) |
+| :--- | :---: | :--- | :---: | :---: | :---: | :---: |
+| **0. Baseline (prije tuninga)** | `[hash]` | Početno stanje metode | `[vrijeme]` | `[memorija]` | `[broj]` | `[broj]` |
+| **1. [Naziv tehnike 1]** | `[hash]` | `[šta je urađeno]` | `[vrijeme]` | `[memorija]` | `[broj]` | `[broj]` |
+| **2. [Naziv tehnike 2]** | `[hash]` | `[šta je urađeno]` | `[vrijeme]` | `[memorija]` | `[broj]` | `[broj]` |
+| **3. [Naziv tehnike 3]** | `[hash]` | `[šta je urađeno]` | `[vrijeme]` | `[memorija]` | `[broj]` | `[broj]` |
+
+### 3.2. Diskusija (Performanse vs. Kvalitet koda)
+ **Git commit hash sa implementiranim promjenama:** `[unijeti hash]`
+ **Kratka analiza (maksimalno 4 rečenice):** `[Prokomentarisati utjecaj tuninga na brzinu/memoriju i objasniti zašto je došlo do promjene McCabe metrike i Indeksa održavanja.]`
+
+---
+
+## 4. Refaktoring
+
+ **Finalni Git commit hash (nakon refaktoringa):** `[unijeti hash]`
+
+### 4.1. Pregled refaktoring koraka po checklisti
+
+| Redni br. | Naziv refaktoring tehnike | Stavka iz checkliste (Predavanje 8-1) | Kratki opis promjene u kodu |
+| :---: | :--- | :--- | :--- |
+| **1.** | `[npr. Extract Method]` | `[npr. Stavka 4 - Preduga metoda]` | `[Izdvojen blok za validaciju u zasebnu metodu]` |
+| **2.** | `[npr. Replace Magic Number]` | `[npr. Stavka 12 - Magični brojevi]` | `[Uvedene konstante za koeficijente]` |
+| **3.** | `[...]` | `[...]` | `[...]` |
+
+### 4.2. Poređenje metrika (Poslije tuninga vs. Poslije refaktoringa)
+
+| Metrika (Code Metrics) | Poslije Code Tuninga (Faza 3) | Poslije Refaktoringa (Faza 4) | Promjena ($\Delta$) |
+| :--- | :---: | :---: | :---: |
+| **Ciklomatska kompleksnost ($V(G)$)** | `[broj]` | `[broj]` | `[npr. -4]` |
+| **Broj linija koda (LOC)** | `[broj]` | `[broj]` | `[npr. -12]` |
+| **Indeks održavanja (MI)** | `[broj]` | `[broj]` | `[npr. +15]` |
+
+ **Screenshot finalnog stanja Code Metrics alata:**
+  `(slika)`
+
+### 4.3. Zaključak o refaktoringu
+ **Kratka analiza (maksimalno 3 rečenice):** `[Kako je refaktoring utjecao na čitljivost i metrike?]`

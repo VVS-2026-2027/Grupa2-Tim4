@@ -155,6 +155,8 @@ namespace PopravkaBa.Application.Strategies.Implementation
 
             return spec;
         }
+        private const int MinDuzinaRijeci = 2;
+        private const int MaxBrojRijeci = 5;
         public ISpecification<OglasUsluge>? NapraviUslugeSpec(FilterPretrageDto filteri)
         {
             if (filteri.AktivniTab != "Oglasi za popravke") return null;
@@ -176,30 +178,49 @@ namespace PopravkaBa.Application.Strategies.Implementation
 
             if (!string.IsNullOrEmpty(filteri.KljucneRijeci))
             {
-                var kljuc = new OrSpecification<OglasUsluge>(
-                    new KljucneRijeciOpisOglasaSpecification<OglasUsluge>(filteri.KljucneRijeci),
-                    new KljucneRijeciNaslovOglasaSpecification<OglasUsluge>(filteri.KljucneRijeci));
+                // PROSIRENJE 1: filtriranje po svakoj rijeci posebno (opis ILI naslov),
+                // preskacu se prekratke rijeci i duplikati, najvise MaxBrojRijeci rijeci
+                var rijeci = filteri.KljucneRijeci.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+                var iskoristene = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+                int brojRijeci = 0;
 
-                spec = new AndSpecification<OglasUsluge>(
-                    spec,
-                    kljuc);
+                foreach (var rijec in rijeci)
+                {
+                    if (rijec.Length < MinDuzinaRijeci || !iskoristene.Add(rijec))
+                        continue;
+
+                    var kljuc = new OrSpecification<OglasUsluge>(
+                        new KljucneRijeciOpisOglasaSpecification<OglasUsluge>(rijec),
+                        new KljucneRijeciNaslovOglasaSpecification<OglasUsluge>(rijec));
+                    spec = new AndSpecification<OglasUsluge>(spec, kljuc);
+
+                    brojRijeci++;
+                    if (brojRijeci == MaxBrojRijeci)
+                        break;
+                }
             }
 
-            if (filteri.MinBudzet.HasValue && !filteri.MaxBudzet.HasValue)
+            // PROSIRENJE 2: zamjena granica budzeta kad je min > max
+            int? minBudzet = filteri.MinBudzet;
+            int? maxBudzet = filteri.MaxBudzet;
+            if (minBudzet > maxBudzet)
+                (minBudzet, maxBudzet) = (maxBudzet, minBudzet);
+
+            if (minBudzet.HasValue && !maxBudzet.HasValue)
                 spec = new AndSpecification<OglasUsluge>(spec,
                            new GreaterThanOrEqualSpecification<OglasUsluge, int>(
-                               o => o.MaxBudzet, filteri.MinBudzet.Value));
+                               o => o.MaxBudzet, minBudzet.Value));
 
-            if (!filteri.MinBudzet.HasValue && filteri.MaxBudzet.HasValue)
+            if (!minBudzet.HasValue && maxBudzet.HasValue)
                 spec = new AndSpecification<OglasUsluge>(spec,
                            new LessThanOrEqualSpecification<OglasUsluge, int>(
-                               o => o.MinBudzet, filteri.MaxBudzet.Value));
+                               o => o.MinBudzet, maxBudzet.Value));
 
-            if (filteri.MinBudzet.HasValue && filteri.MaxBudzet.HasValue)
+            if (minBudzet.HasValue && maxBudzet.HasValue)
                 spec = new AndSpecification<OglasUsluge>(spec,
                            new BudzеtSpecification(
-                               filteri.MinBudzet.Value,
-                               filteri.MaxBudzet.Value));
+                               minBudzet.Value,
+                               maxBudzet.Value));
 
             var sortiranje = filteri.SortiranjeUsluge
                 ?? SortiranjeOglasaUsluge.MinBudzet_Desc;
