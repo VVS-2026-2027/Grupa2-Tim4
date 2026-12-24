@@ -138,11 +138,11 @@ Osnovni filter (TC-01): AktivniTab = "Izvrsioci usluga", KategorijaId = [1], Lok
 ### 3.2. Diskusija (Performanse vs. Kvalitet koda)
  **Git commit hash sa implementiranim promjenama:** `118d427`
  **Kratka analiza (maksimalno 4 rečenice):** Nakon sve tri tehnike metoda je brža, tako da je trajanje spalo s 2,606 μs na 2,307 μs. Najviše su pomogli prebacivanje ToLower() izvan petlje i računanje tolerancije cijelim brojevima umjesto decimal tipa, dok HashSet nije donio vidljivu razliku jer se obrađuje najviše 5 riječi, što je premalo da bi se pokazala značajnija razlika ovom optimizacijom. Potrošnja memorije ostala je praktično ista: 2,97 KB prema 3,05 KB. McCabe metrika ostala je 26 u svim verzijama jer nijedna izmjena nije dodala ni uklonila uslov u kodu, a indeks održavanja je porastao sa 39 na 40 jer je kod u petlji i u računanju tolerancije postao nešto kraći i jednostavniji.
----
+
 
 ## 4. Refaktoring
 
- **Finalni Git commit hash (nakon refaktoringa):** `[unijeti hash]`
+ **Finalni Git commit hash (nakon refaktoringa):** `60bf3a3`
 
 ### 4.1. Pregled refaktoring koraka po checklisti
 
@@ -150,18 +150,18 @@ Osnovni filter (TC-01): AktivniTab = "Izvrsioci usluga", KategorijaId = [1], Lok
 | :---: | :--- | :--- | :--- |
 | **1.** | Consolidate fragments that are duplicated within different parts of a conditional | Ponovljen kod | Unutrašnji if uslovi prebačeni u vanjski if uz izbacivanje jednog od uslova koji je zapravo podrazumijevan |
 | **2.** | Replace Magic Number | Magični brojevi | Uvedene konstante za koeficijente |
-| **3.** | `[...]` | `[...]` | `[...]` |
+| **3.** | Extract a routine | Rutina je preduga | U metodi ima jako puno stvari, koje se rade tako da su radi bolje čitljivosti dijelovi izdvojeni u zasebne metode |
 
 ### 4.2. Poređenje metrika (Poslije tuninga vs. Poslije refaktoringa)
 
 | Metrika (Code Metrics) | Poslije Code Tuninga (Faza 3) | Poslije Refaktoringa (Faza 4) | Promjena ($\Delta$) |
 | :--- | :---: | :---: | :---: |
-| **Ciklomatska kompleksnost ($V(G)$)** | 26 | `[broj]` | `[npr. -4]` |
-| **Broj linija koda (LOC)** | 96/34 | `[broj]` | `[npr. -12]` |
-| **Indeks održavanja (MI)** |40 | `[broj]` | `[npr. +15]` |
+| **Ciklomatska kompleksnost ($V(G)$)** | 26 | 7 | -19 |
+| **Broj linija koda (LOC)** | 96/34 | 41/15 | -55/-19 |
+| **Indeks održavanja (MI)** | 40 | 54 | +14 |
 
  **Screenshot finalnog stanja Code Metrics alata:**
-  `(slika)`
+  ![Finalno stanje Code Metricsa](finalni_code_metrics.png)
 
 ### 4.3. Zaključak o refaktoringu
- **Kratka analiza (maksimalno 3 rečenice):** `[Kako je refaktoring utjecao na čitljivost i metrike?]`
+ **Kratka analiza (maksimalno 3 rečenice):** Po rezultatima alata Code Metrics vidimo značajnu razliku po pitanju praćenih metrika, tako da su se LOC i V(G) i više nego prepolovili, a indeks održavanja značajno porastao. Ovome je značajno pridonijela činjenica da je upotrijebljena tehnike refaktoringa izvajanja rutine, koja je dobar dio koda metode prebacila u zasebne privatne metode i delegirala posao sa praćene metode na nove, manje dijelove. Možemo zaključiti da je refaktoring bio i više nego uspješan na ovoj metodi.
