@@ -148,17 +148,17 @@ Osnovni filter (TC-01): AktivniTab = "Izvrsioci usluga", KategorijaId = [1], Lok
 
 | Redni br. | Naziv refaktoring tehnike | Stavka iz checkliste (Predavanje 8-1) | Kratki opis promjene u kodu |
 | :---: | :--- | :--- | :--- |
-| **1.** | `[npr. Extract Method]` | `[npr. Stavka 4 - Preduga metoda]` | `[Izdvojen blok za validaciju u zasebnu metodu]` |
-| **2.** | `[npr. Replace Magic Number]` | `[npr. Stavka 12 - Magični brojevi]` | `[Uvedene konstante za koeficijente]` |
+| **1.** | Consolidate fragments that are duplicated within different parts of a conditional | Ponovljen kod | Unutrašnji if uslovi prebačeni u vanjski if uz izbacivanje jednog od uslova koji je zapravo podrazumijevan |
+| **2.** | Replace Magic Number | Magični brojevi | Uvedene konstante za koeficijente |
 | **3.** | `[...]` | `[...]` | `[...]` |
 
 ### 4.2. Poređenje metrika (Poslije tuninga vs. Poslije refaktoringa)
 
 | Metrika (Code Metrics) | Poslije Code Tuninga (Faza 3) | Poslije Refaktoringa (Faza 4) | Promjena ($\Delta$) |
 | :--- | :---: | :---: | :---: |
-| **Ciklomatska kompleksnost ($V(G)$)** | `[broj]` | `[broj]` | `[npr. -4]` |
-| **Broj linija koda (LOC)** | `[broj]` | `[broj]` | `[npr. -12]` |
-| **Indeks održavanja (MI)** | `[broj]` | `[broj]` | `[npr. +15]` |
+| **Ciklomatska kompleksnost ($V(G)$)** | 26 | `[broj]` | `[npr. -4]` |
+| **Broj linija koda (LOC)** | 96/34 | `[broj]` | `[npr. -12]` |
+| **Indeks održavanja (MI)** |40 | `[broj]` | `[npr. +15]` |
 
  **Screenshot finalnog stanja Code Metrics alata:**
   `(slika)`

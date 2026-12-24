@@ -320,6 +320,12 @@ namespace PopravkaBa.Application.Strategies.Implementation
 
         public ISpecification<IzvrsilacUsluge>? NapraviIzvrsilacUslugeSpec3(FilterPretrageDto filteri)
         {
+            const int maxBrojRijeci = 5, minDuzinaRijeci = 2;
+            const int Skala = 10;
+            const int MinTolerancija = 5;                                  
+            const int MaxTolerancija = 50;                                 
+            const int MinTolerancijaUDesetinkama = MinTolerancija * Skala; 
+            const int MaxTolerancijaUDesetinkama = MaxTolerancija * Skala; 
             if (filteri.AktivniTab != "Izvrsioci usluga") return null;
 
             ISpecification<IzvrsilacUsluge> spec = new AllSpecification<IzvrsilacUsluge>();
@@ -344,10 +350,10 @@ namespace PopravkaBa.Application.Strategies.Implementation
 
                 foreach (var rijec in rijeci)
                 {
-                    if (iskoristeneRijeci.Count == 5)            // prihvata se najviše 5 riječi
+                    if (iskoristeneRijeci.Count == maxBrojRijeci)           
                         break;
 
-                    if (rijec.Length < 2 || iskoristeneRijeci.Contains(rijec))
+                    if (rijec.Length < minDuzinaRijeci || iskoristeneRijeci.Contains(rijec))
                         continue;                                // ako je rijec od jednog slova ili već iskorištena
 
                     iskoristeneRijeci.Add(rijec);
@@ -362,18 +368,10 @@ namespace PopravkaBa.Application.Strategies.Implementation
             // Tolerancija budžeta: radi se nad kopijama, parametar se ne mijenja
             int? minBudzet = filteri.MinBudzet;
             int? maxBudzet = filteri.MaxBudzet;
-
-            if (minBudzet < maxBudzet)
+            if (filteri.FleksibilanBudzet && minBudzet < maxBudzet)
             {
-                if (filteri.FleksibilanBudzet && minBudzet.HasValue)
-                {
-                    minBudzet = Math.Max(0, (10 * minBudzet.Value - Math.Clamp(minBudzet.Value, 50, 500)) / 10);
-                }
-
-                if (filteri.FleksibilanBudzet && maxBudzet.HasValue)
-                {
-                    maxBudzet = (10 * maxBudzet.Value + Math.Clamp(maxBudzet.Value, 50, 500) + 9) / 10;
-                }
+                minBudzet = Math.Max(0, (Skala * minBudzet.Value - Math.Clamp(minBudzet.Value, MinTolerancijaUDesetinkama, MaxTolerancijaUDesetinkama)) / Skala);
+                maxBudzet = (Skala * maxBudzet.Value + Math.Clamp(maxBudzet.Value, MinTolerancijaUDesetinkama, MaxTolerancijaUDesetinkama) + (Skala - 1)) / Skala;
             }
 
             // Donja granica
