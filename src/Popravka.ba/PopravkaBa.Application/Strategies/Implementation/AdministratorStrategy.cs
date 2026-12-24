@@ -20,7 +20,13 @@ namespace PopravkaBa.Application.Strategies.Implementation
                => ["Izvrsioci usluga", "Oglasi za popravke", "Oglasi za posao"];
         public string DajDefaultniTab() => "Izvrsioci usluga";
 
-
+        private const int MaxBrojRijeci = 5;
+        private const int MinDuzinaRijeci = 2;
+        private const int Skala = 10;
+        private const int MinTolerancija = 5;                                  // KM
+        private const int MaxTolerancija = 50;                                 // KM
+        private const int MinTolerancijaUDesetinkama = MinTolerancija * Skala; // 50
+        private const int MaxTolerancijaUDesetinkama = MaxTolerancija * Skala; // 500
         public ISpecification<IzvrsilacUsluge>? NapraviIzvrsilacUslugeSpec(FilterPretrageDto filteri)
         {
             if (filteri.AktivniTab != "Izvrsioci usluga") return null;
@@ -320,12 +326,6 @@ namespace PopravkaBa.Application.Strategies.Implementation
 
         public ISpecification<IzvrsilacUsluge>? NapraviIzvrsilacUslugeSpec3(FilterPretrageDto filteri)
         {
-            const int maxBrojRijeci = 5, minDuzinaRijeci = 2;
-            const int Skala = 10;
-            const int MinTolerancija = 5;                                  
-            const int MaxTolerancija = 50;                                 
-            const int MinTolerancijaUDesetinkama = MinTolerancija * Skala; 
-            const int MaxTolerancijaUDesetinkama = MaxTolerancija * Skala; 
             if (filteri.AktivniTab != "Izvrsioci usluga") return null;
 
             ISpecification<IzvrsilacUsluge> spec = new AllSpecification<IzvrsilacUsluge>();
@@ -343,37 +343,74 @@ namespace PopravkaBa.Application.Strategies.Implementation
                     new MjestoIzvrsilacSpecification<IzvrsilacUsluge>(filteri.Lokacija));
             }
 
-            if (!string.IsNullOrEmpty(filteri.KljucneRijeci))
+            spec = DodajKljucneRijeci(spec, filteri.KljucneRijeci);
+
+            var (minBudzet, maxBudzet) = PrimijeniToleranciju(filteri);
+            spec = DodajBudzet(spec, minBudzet, maxBudzet);
+
+            if (filteri.MinOcjena.HasValue && filteri.MaxOcjena.HasValue)
             {
-                var rijeci = filteri.KljucneRijeci.ToLower().Split(' ', StringSplitOptions.RemoveEmptyEntries);
-                var iskoristeneRijeci = new HashSet<string>();
-
-                foreach (var rijec in rijeci)
-                {
-                    if (iskoristeneRijeci.Count == maxBrojRijeci)           
-                        break;
-
-                    if (rijec.Length < minDuzinaRijeci || iskoristeneRijeci.Contains(rijec))
-                        continue;                                // ako je rijec od jednog slova ili već iskorištena
-
-                    iskoristeneRijeci.Add(rijec);
-
-                    var kljuc = new OrSpecification<IzvrsilacUsluge>(
-                        new KljucneRijeciOpisIzvrsiocaSpecification<IzvrsilacUsluge>(rijec),
-                        new KljucneRijeciDisplayNameIzvrsiocaSpecification<IzvrsilacUsluge>(rijec));
-                    spec = new AndSpecification<IzvrsilacUsluge>(spec, kljuc);
-                }
+                spec = new AndSpecification<IzvrsilacUsluge>(spec,
+                           new BetweenSpecification<IzvrsilacUsluge, decimal>(
+                               m => m.ProsjecnaOcjena,
+                               filteri.MinOcjena.Value,
+                               filteri.MaxOcjena.Value
+                           ));
             }
 
+            var sortiranje = filteri.SortiranjeIzvrsilaca
+                    ?? SortiranjeIzvrsilacaUsluga.ProsjecnaOcjena_Desc; // default
+
+            spec = SortiranjeHelper.ApplyIzvrsilacSortiranje(spec, sortiranje);
+
+            return spec;
+        }
+
+        private static ISpecification<IzvrsilacUsluge> DodajKljucneRijeci(
+            ISpecification<IzvrsilacUsluge> spec, string? kljucneRijeci)
+        {
+            if (string.IsNullOrEmpty(kljucneRijeci)) return spec;
+
+            var rijeci = kljucneRijeci.ToLower().Split(' ', StringSplitOptions.RemoveEmptyEntries);
+            var iskoristeneRijeci = new HashSet<string>();
+
+            foreach (var rijec in rijeci)
+            {
+                if (iskoristeneRijeci.Count == MaxBrojRijeci)
+                    break;
+
+                if (rijec.Length < MinDuzinaRijeci || iskoristeneRijeci.Contains(rijec))
+                    continue;                                // ako je rijec od jednog slova ili već iskorištena
+
+                iskoristeneRijeci.Add(rijec);
+
+                var kljuc = new OrSpecification<IzvrsilacUsluge>(
+                    new KljucneRijeciOpisIzvrsiocaSpecification<IzvrsilacUsluge>(rijec),
+                    new KljucneRijeciDisplayNameIzvrsiocaSpecification<IzvrsilacUsluge>(rijec));
+                spec = new AndSpecification<IzvrsilacUsluge>(spec, kljuc);
+            }
+
+            return spec;
+        }
+
+        private static (int? min, int? max) PrimijeniToleranciju(FilterPretrageDto filteri)
+        {
             // Tolerancija budžeta: radi se nad kopijama, parametar se ne mijenja
             int? minBudzet = filteri.MinBudzet;
             int? maxBudzet = filteri.MaxBudzet;
+
             if (filteri.FleksibilanBudzet && minBudzet < maxBudzet)
             {
                 minBudzet = Math.Max(0, (Skala * minBudzet.Value - Math.Clamp(minBudzet.Value, MinTolerancijaUDesetinkama, MaxTolerancijaUDesetinkama)) / Skala);
                 maxBudzet = (Skala * maxBudzet.Value + Math.Clamp(maxBudzet.Value, MinTolerancijaUDesetinkama, MaxTolerancijaUDesetinkama) + (Skala - 1)) / Skala;
             }
 
+            return (minBudzet, maxBudzet);
+        }
+
+        private static ISpecification<IzvrsilacUsluge> DodajBudzet(
+            ISpecification<IzvrsilacUsluge> spec, int? minBudzet, int? maxBudzet)
+        {
             // Donja granica
             if (minBudzet.HasValue && !maxBudzet.HasValue)
                 spec = new AndSpecification<IzvrsilacUsluge>(spec,
@@ -395,24 +432,8 @@ namespace PopravkaBa.Application.Strategies.Implementation
                                maxBudzet.Value
                            ));
 
-            if (filteri.MinOcjena.HasValue && filteri.MaxOcjena.HasValue)
-            {
-                spec = new AndSpecification<IzvrsilacUsluge>(spec,
-                           new BetweenSpecification<IzvrsilacUsluge, decimal>(
-                               m => m.ProsjecnaOcjena,
-                               filteri.MinOcjena.Value,
-                               filteri.MaxOcjena.Value
-                           ));
-            }
-
-            var sortiranje = filteri.SortiranjeIzvrsilaca
-                    ?? SortiranjeIzvrsilacaUsluga.ProsjecnaOcjena_Desc; // default
-
-            spec = SortiranjeHelper.ApplyIzvrsilacSortiranje(spec, sortiranje);
-
             return spec;
         }
-
 
         public ISpecification<OglasRadnoMjesto>? NapraviRadnoMjestoSpec(FilterPretrageDto filteri)
         {
