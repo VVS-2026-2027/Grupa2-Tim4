@@ -304,5 +304,93 @@ namespace PopravkaBa.Application.Strategies.Implementation
 
             return spec;
         }
+        // Verzija 2: V1 + TUNING 2 – lazy evaluacija i tuning stringova
+        public ISpecification<OglasUsluge>? NapraviUslugeSpec2(FilterPretrageDto filteri)
+        {
+            if (filteri.AktivniTab != "Oglasi za popravke") return null;
+
+            ISpecification<OglasUsluge> spec = new AktivanSpecification<OglasUsluge>();
+
+            if (filteri.KategorijaId.Any())
+            {
+                spec = new AndSpecification<OglasUsluge>(spec,
+                     new KategorijaOglasSpecification<OglasUsluge>(filteri.KategorijaId));
+            }
+
+            if (filteri.Lokacija.Any())
+            {
+                spec = new AndSpecification<OglasUsluge>(
+                    spec,
+                    new MjestoOglasSpecification<OglasUsluge>(filteri.Lokacija));
+            }
+
+            if (!string.IsNullOrEmpty(filteri.KljucneRijeci))
+            {
+                // TUNING 2 (lazy evaluacija + tuning stringova): umjesto split, koji odmah pravi niz
+                // i string za sve riječi, riječi se čitaju jedna po jedna, 
+                string tekst = filteri.KljucneRijeci;
+                var iskoristene = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+                int brojRijeci = 0;
+                int pocetak = 0;
+
+                while (pocetak < tekst.Length)
+                {
+                    int kraj = tekst.IndexOf(' ', pocetak);
+                    if (kraj < 0)
+                        kraj = tekst.Length;
+
+                    int duzina = kraj - pocetak;
+                    if (duzina >= MinDuzinaRijeci)
+                    {
+                        string rijec = tekst.Substring(pocetak, duzina);
+                        if (iskoristene.Add(rijec))
+                        {
+                            var kljuc = new OrSpecification<OglasUsluge>(
+                                new KljucneRijeciOpisOglasaSpecification<OglasUsluge>(rijec),
+                                new KljucneRijeciNaslovOglasaSpecification<OglasUsluge>(rijec));
+                            spec = new AndSpecification<OglasUsluge>(spec, kljuc);
+
+                            brojRijeci++;
+                            if (brojRijeci == MaxBrojRijeci)
+                                break;
+                        }
+                    }
+
+                    pocetak = kraj + 1;
+                }
+            }
+
+            int? minBudzet = filteri.MinBudzet;
+            int? maxBudzet = filteri.MaxBudzet;
+            if (minBudzet > maxBudzet)
+                (minBudzet, maxBudzet) = (maxBudzet, minBudzet);
+
+            // TUNING 1 (prekid provjere čim je rezultat poznat): tri slučaja budžeta se međusobno
+            // isključuju, pa se umjesto tri nezavisna if-a (do 6 provjera HasValue) koristi
+            // ugniježđeni if / else, koji odluči nakon najviše 2 provjere.
+            if (minBudzet.HasValue)
+            {
+                if (maxBudzet.HasValue)
+                    spec = new AndSpecification<OglasUsluge>(spec,
+                               new BudzеtSpecification(minBudzet.Value, maxBudzet.Value));
+                else
+                    spec = new AndSpecification<OglasUsluge>(spec,
+                               new GreaterThanOrEqualSpecification<OglasUsluge, int>(
+                                   o => o.MaxBudzet, minBudzet.Value));
+            }
+            else if (maxBudzet.HasValue)
+            {
+                spec = new AndSpecification<OglasUsluge>(spec,
+                           new LessThanOrEqualSpecification<OglasUsluge, int>(
+                               o => o.MinBudzet, maxBudzet.Value));
+            }
+
+            var sortiranje = filteri.SortiranjeUsluge
+                ?? SortiranjeOglasaUsluge.MinBudzet_Desc;
+
+            spec = SortiranjeHelper.ApplyUslugeSortiranje(spec, sortiranje);
+
+            return spec;
+        }
     }
 }

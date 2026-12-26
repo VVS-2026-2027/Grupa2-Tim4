@@ -20,9 +20,9 @@ namespace PopravkaBa.Tests.WhiteBox
 
         private const string TabOglasi = "Oglasi za popravke";
 
-        // Sve verzije metode: original (V0) i verzije iz code tuninga (V1–V3).
+        // Sve verzije metode: original (V0) i verzije iz code tuninga (V1–V3)
         // Svaki test se pomoću [DynamicData] izvršava nad svakom verzijom,
-        // pa svaka verzija mora vratiti isti rezultat kao original (regresijski testovi).
+        // pa svaka verzija mora vratiti isti rezultat kao original (regresijski testovi)
         public static IEnumerable<object[]> Verzije
         {
             get
@@ -31,7 +31,7 @@ namespace PopravkaBa.Tests.WhiteBox
                 var verzije = new List<object[]>();
                 verzije.Add(new object[] { "V0", new Func<FilterPretrageDto, ISpecification<OglasUsluge>?>(s.NapraviUslugeSpec) });
                 verzije.Add(new object[] { "V1", new Func<FilterPretrageDto, ISpecification<OglasUsluge>?>(s.NapraviUslugeSpec1) });
-                //verzije.Add(new object[] { "V2", new Func<FilterPretrageDto, ISpecification<OglasUsluge>?>(s.NapraviUslugeSpec2) });
+                verzije.Add(new object[] { "V2", new Func<FilterPretrageDto, ISpecification<OglasUsluge>?>(s.NapraviUslugeSpec2) });
                 //verzije.Add(new object[] { "V3", new Func<FilterPretrageDto, ISpecification<OglasUsluge>?>(s.NapraviUslugeSpec3) });
                 return verzije;
             }
