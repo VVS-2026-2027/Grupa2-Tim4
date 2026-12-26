@@ -32,7 +32,7 @@ namespace PopravkaBa.Tests.WhiteBox
                 verzije.Add(new object[] { "V0", new Func<FilterPretrageDto, ISpecification<OglasUsluge>?>(s.NapraviUslugeSpec) });
                 verzije.Add(new object[] { "V1", new Func<FilterPretrageDto, ISpecification<OglasUsluge>?>(s.NapraviUslugeSpec1) });
                 verzije.Add(new object[] { "V2", new Func<FilterPretrageDto, ISpecification<OglasUsluge>?>(s.NapraviUslugeSpec2) });
-                //verzije.Add(new object[] { "V3", new Func<FilterPretrageDto, ISpecification<OglasUsluge>?>(s.NapraviUslugeSpec3) });
+                verzije.Add(new object[] { "V3", new Func<FilterPretrageDto, ISpecification<OglasUsluge>?>(s.NapraviUslugeSpec3) });
                 return verzije;
             }
         }
