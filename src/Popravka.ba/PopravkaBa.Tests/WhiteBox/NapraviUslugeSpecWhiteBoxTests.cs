@@ -1,0 +1,290 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+using PopravkaBa.Application.DTOs;
+using PopravkaBa.Application.Strategies.Implementation;
+using PopravkaBa.Domain.Enums;
+using PopravkaBa.Domain.Models;
+using PopravkaBa.Domain.Specifications.Interface;
+
+namespace PopravkaBa.Tests.WhiteBox
+{
+   
+    [TestClass]
+    public class NapraviUslugeSpecWhiteBoxTests
+    {
+        private AdministratorStrategy strategija = null!;
+        private List<OglasUsluge> oglasi = null!;
+
+        private const string TabOglasi = "Oglasi za popravke";
+
+        [TestInitialize]
+        public void Setup()
+        {
+            strategija = new AdministratorStrategy();
+
+            // Fiksni testni podaci (ID, naslov, opis, mjesto, kategorije, budžet od-do, status)
+            oglasi = new List<OglasUsluge>
+            {
+                Oglas(1, "Popravka slavine", "Curi slavina u kupatilu", 1, new[] { 1 }, 50, 100),
+                Oglas(2, "Krecenje stana", "Potrebno okreciti dvije sobe", 2, new[] { 2 }, 200, 400),
+                Oglas(3, "Zamjena bojlera", "Bojler u kupatilu ne grije", 1, new[] { 1, 3 }, 300, 600),
+                Oglas(4, "Popravka slavine", "Stari oglas", 1, new[] { 1 }, 50, 100, Status.Neaktivan),
+                Oglas(5, "Postavljanje plocica", "Plocice u kupatilu i kuhinji, cijev za vodu", 3, new[] { 4 }, 700, 1000),
+                Oglas(6, "Kompletna adaptacija", "slavina cijev bojler kupatilo plocice", 2, new[] { 1 }, 1000, 3000),
+            };
+        }
+
+        // Pomoćne metode
+
+        private static OglasUsluge Oglas(int id, string naslov, string opis, int mjesto, int[] kategorije,
+                                         int minBudzet, int maxBudzet, Status status = Status.Aktivan)
+        {
+            return new OglasUsluge
+            {
+                OglasID = id,
+                Naslov = naslov,
+                Opis = opis,
+                MjestoID = mjesto,
+                Kategorije = kategorije.Select(k => new OglasKategorija { OglasID = id, KategorijaID = k }).ToList(),
+                MinBudzet = minBudzet,
+                MaxBudzet = maxBudzet,
+                StatusOglasa = status
+            };
+        }
+
+        private static FilterPretrageDto Filter() => new FilterPretrageDto { AktivniTab = TabOglasi };
+
+        private List<int> Primijeni(ISpecification<OglasUsluge>? spec)
+        {
+            Assert.IsNotNull(spec);
+            IEnumerable<OglasUsluge> rezultat = oglasi.Where(spec!.ToExpression().Compile());
+
+            if (spec.OrderByDescending != null)
+                rezultat = rezultat.OrderByDescending(spec.OrderByDescending.Compile());
+            else if (spec.OrderBy != null)
+                rezultat = rezultat.OrderBy(spec.OrderBy.Compile());
+
+            return rezultat.Select(o => o.OglasID).ToList();
+        }
+
+        /// ID-evi oglasa koji prolaze filter, poredani po ID-u, kao tekst (npr. "1, 6").
+        /// Poredani su po ID-u jer filter testovi provjeravaju kojii oglasi prolaze, a ne redoslijed
+        /// (redoslijed određuje sortiranje, koje posebno provjerava TC-14).
+        private string IdeviOglasa(FilterPretrageDto filter)
+        {
+            var idevi = Primijeni(strategija.NapraviUslugeSpec(filter)).OrderBy(id => id);
+            return string.Join(", ", idevi);
+        }
+
+        private string RedoslijedOglasa(FilterPretrageDto filter)
+        {
+            return string.Join(", ", Primijeni(strategija.NapraviUslugeSpec(filter)));
+        }
+
+
+        // TC-01 White box: pokrivenost puteva (bazni put P1);
+        // Slučaj: ispravan tab, bez ikakvih filtera -> svi aktivni oglasi (oglas 4 je neaktivan)
+        [TestMethod]
+        public void NapraviUslugeSpec_BezFiltera_VracaSveAktivneOglase()
+        {
+            Assert.AreEqual("1, 2, 3, 5, 6", IdeviOglasa(Filter()));
+        }
+
+        // TC-02 White box: pokrivenost iskaza (return null) + odluka 1 = DA 
+        // Slučaj: pogrešan tab -> metoda vraća null
+        [TestMethod]
+        public void NapraviUslugeSpec_DrugiTab_VracaNull()
+        {
+            var filter = Filter();
+            filter.AktivniTab = "Oglasi za posao";
+
+            Assert.IsNull(strategija.NapraviUslugeSpec(filter));
+        }
+
+        // TC-03  White box: pokrivenost odluka (odluka 3 = DA), iskaz u čvoru 4
+        // Slučaj: filter po kategoriji 3 -> samo oglas 3
+        [TestMethod]
+        public void NapraviUslugeSpec_FilterKategorije_VracaSamoOglaseIzKategorije()
+        {
+            var filter = Filter();
+            filter.KategorijaId = new List<int> { 3 };
+
+            Assert.AreEqual("3", IdeviOglasa(filter));
+        }
+
+        // TC-04 White box: pokrivenost odluka (odluka 5 = DA), iskaz u čvoru 6
+        // Slučaj: filter po lokaciji 3 -> samo oglas 5
+        [TestMethod]
+        public void NapraviUslugeSpec_FilterLokacije_VracaSamoOglaseSaLokacije()
+        {
+            var filter = Filter();
+            filter.Lokacija = new List<int> { 3 };
+
+            Assert.AreEqual("5", IdeviOglasa(filter));
+        }
+
+        // TC-05 White box: pokrivenost odluka (odluka 7 = DA, odluka 9 = NE odmah) + pokrivenost petlji (0 prolaza)
+        // Slučaj: ključne riječi su samo razmaci -> nisu prazan string, ali split daje 0 riječi -> nema filtera
+        [TestMethod]
+        public void NapraviUslugeSpec_KljucneRijeciSamoRazmaci_PetljaSeNeIzvrsava()
+        {
+            var filter = Filter();
+            filter.KljucneRijeci = "   ";
+
+            Assert.AreEqual("1, 2, 3, 5, 6", IdeviOglasa(filter));
+        }
+
+        // TC-06 White box: pokrivenost uslova + MC/DC za (rijec.Length < 2 || !iskoristene.Add(rijec))
+        // Slučaj: jedna prekratka riječ "a" -> preskače se -> nema filtera
+        [TestMethod]
+        public void NapraviUslugeSpec_PrekratkaRijec_PreskaceSe()
+        {
+            var filter = Filter();
+            filter.KljucneRijeci = "a";
+
+            Assert.AreEqual("1, 2, 3, 5, 6", IdeviOglasa(filter));
+        }
+
+        // TC-07 White box: MC/DC za (rijec.Length < 2 || !iskoristene.Add(rijec)): oba uslova FALSE -> riječ se koristi            
+        // Slučaj: "slavina" -> oglasi kojima naslov ili opis sadrži "slavina" (1 i 6; oglas 4 je neaktivan)
+        [TestMethod]
+        public void NapraviUslugeSpec_JednaKljucnaRijec_VracaOglaseSaRijecju()
+        {
+            var filter = Filter();
+            filter.KljucneRijeci = "slavina";
+
+            Assert.AreEqual("1, 6", IdeviOglasa(filter));
+        }
+
+        // TC-08 White box: MC/DC za (rijec.Length < 2 || !iskoristene.Add(rijec))
+        // Slučaj: "slavina Slavina" -> druga riječ je duplikat (bez obzira na velika slova) -> isto kao jedna riječ
+        [TestMethod]
+        public void NapraviUslugeSpec_DuplikatRijeci_PreskaceSe()
+        {
+            var filter = Filter();
+            filter.KljucneRijeci = "slavina Slavina";
+
+            Assert.AreEqual("1, 6", IdeviOglasa(filter));
+        }
+
+        // TC-09  White box: pokrivenost odluka (odluka 12 = DA, break) + pokrivenost petlji (n = 5 riječi)
+        // Slučaj: 5 različitih riječi -> sve moraju biti u oglasu -> samo oglas 6
+        [TestMethod]
+        public void NapraviUslugeSpec_PetRijeci_PetljaSePrekidaNaMaksimumu()
+        {
+            var filter = Filter();
+            filter.KljucneRijeci = "slavina cijev bojler kupatilo plocice";
+
+            Assert.AreEqual("6", IdeviOglasa(filter));
+        }
+
+        // TC-10 White box: MC/DC za (minBudzet.HasValue && !maxBudzet.HasValue) = (T,T)
+        // Slučaj: samo MinBudzet = 250 -> oglasi čiji je MaxBudzet >= 250 (2, 3, 5, 6)
+        [TestMethod]
+        public void NapraviUslugeSpec_SamoMinBudzet_VracaOglaseSaMaxBudzetomIznad()
+        {
+            var filter = Filter();
+            filter.MinBudzet = 250;
+
+            Assert.AreEqual("2, 3, 5, 6", IdeviOglasa(filter));
+        }
+
+        // TC-11 White box: MC/DC za (!minBudzet.HasValue && maxBudzet.HasValue) = (T,T)
+        // Slučaj: samo MaxBudzet = 150 -> oglasi čiji je MinBudzet <= 150 (1)
+        [TestMethod]
+        public void NapraviUslugeSpec_SamoMaxBudzet_VracaOglaseSaMinBudzetomIspod()
+        {
+            var filter = Filter();
+            filter.MaxBudzet = 150;
+
+            Assert.AreEqual("1", IdeviOglasa(filter));
+        }
+
+        // TC-12 White box: MC/DC za (minBudzet.HasValue && !maxBudzet.HasValue) = (T,F) i (minBudzet.HasValue && maxBudzet.HasValue) = (T,T)
+        // Slučaj: budžet 250–500 -> oglasi čiji se opseg budžeta preklapa s 250–500 (2 i 3)
+        [TestMethod]
+        public void NapraviUslugeSpec_ObjeGraniceBudzeta_VracaOglaseUOpsegu()
+        {
+            var filter = Filter();
+            filter.MinBudzet = 250;
+            filter.MaxBudzet = 500;
+
+            Assert.AreEqual("2, 3", IdeviOglasa(filter));
+        }
+
+        // TC-13 White box: pokrivenost odluka (odluka 13 = DA), iskaz zamjene u čvoru 14
+        // Slučaj: MinBudzet = 500 > MaxBudzet = 250 -> granice se zamijene -> isti rezultat kao za 250–500
+        [TestMethod]
+        public void NapraviUslugeSpec_MinVeciOdMax_GraniceSeZamijene()
+        {
+            var filter = Filter();
+            filter.MinBudzet = 500;
+            filter.MaxBudzet = 250;
+
+            Assert.AreEqual("2, 3", IdeviOglasa(filter));
+        }
+
+        // TC-14 White box: pokrivenost odluka za operator ?? (odluka 24 = NE), iskaz u čvoru 25
+        // Slučaj: SortiranjeUsluge = null -> koristi se podrazumijevano MinBudzet_Desc,
+        //         pa je redoslijed isti kao kad se MinBudzet_Desc zada eksplicitno
+        [TestMethod]
+        public void NapraviUslugeSpec_SortiranjeNull_KoristiPodrazumijevanoSortiranje()
+        {
+            var bezSortiranja = Filter();
+            bezSortiranja.SortiranjeUsluge = null;
+
+            var eksplicitno = Filter();
+            eksplicitno.SortiranjeUsluge = SortiranjeOglasaUsluge.MinBudzet_Desc;
+
+            Assert.AreEqual(RedoslijedOglasa(eksplicitno), RedoslijedOglasa(bezSortiranja));
+        }
+
+        // TC-15 White box: pokrivenost petlji – m prolaza (tipičan broj, m = 3 < n)
+        // Slučaj: 3 riječi -> sve tri ima samo oglas 6 (oglas 5 ima "cijev", ali "kupatilu", ne "kupatilo")
+        [TestMethod]
+        public void NapraviUslugeSpec_TriRijeci_SveMorajuBitiUOglasu()
+        {
+            var filter = Filter();
+            filter.KljucneRijeci = "slavina cijev kupatilo";
+
+            Assert.AreEqual("6", IdeviOglasa(filter));
+        }
+
+        // TC-16 White box: pokrivenost petlji – n−1 prolaza (4 riječi, break se još ne izvršava)
+        // Slučaj: 4 riječi -> samo oglas 6
+        [TestMethod]
+        public void NapraviUslugeSpec_CetiriRijeci_PetljaZavrsavaBezBreaka()
+        {
+            var filter = Filter();
+            filter.KljucneRijeci = "slavina cijev bojler kupatilo";
+
+            Assert.AreEqual("6", IdeviOglasa(filter));
+        }
+
+        // TC-17 White box: pokrivenost petlji – n+1 (6 riječi): šesta riječ se ignoriše zbog break-a
+        // Slučaj: 6. riječ "krecenje" nije u oglasu 6; da se nije ignorisala, rezultat bi bio prazan
+        [TestMethod]
+        public void NapraviUslugeSpec_SestRijeci_SestaRijecSeIgnorise()
+        {
+            var filter = Filter();
+            filter.KljucneRijeci = "slavina cijev bojler kupatilo plocice krecenje";
+
+            Assert.AreEqual("6", IdeviOglasa(filter));
+        }
+
+        // TC-18 White box: pokrivenost petlji – više od n prolaza bez break-a (preskočene riječi se ne broje);
+        // Slučaj: 6 prekratkih riječi + "slavina" = 7 prolaza, ali samo 1 iskorištena riječ -> oglasi 1 i 6
+        [TestMethod]
+        public void NapraviUslugeSpec_ViseOdPetProlazaSaPreskocenimRijecima_NemaPrekida()
+        {
+            var filter = Filter();
+            filter.KljucneRijeci = "a b c d e f slavina";
+
+            Assert.AreEqual("1, 6", IdeviOglasa(filter));
+        }
+    }
+}

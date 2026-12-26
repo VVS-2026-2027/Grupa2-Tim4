@@ -71,25 +71,45 @@ Graf ima E=42 grane i N=27 čvorova iz čega slijedi da je V(G)=42-27+2=17 .
 
 | Tehnika testiranja | Primjenjiva? (Da/Ne) | Obrazloženje (ako nije primjenjiva) |Naziv unit test metoda u kodu |
 | :--- | :---: | :--- | :---: |
-| **Statement coverage** | `[Da/Ne]` | `[npr. /]` |  
-| **Branch (Decision) coverage** | `[Da/Ne]` | `[npr. /]` |  |
-| **Condition coverage** | `[Da/Ne]` | `[npr. Nema složenih uslova ili primijenjeno]` | |
-| **MCDC coverage** | `[Da/Ne]` | `[npr. Nema složenih uslova ili primijenjeno]` | |
-| **Loop coverage** | `[Da/Ne]` | `[npr. Nema petlji]` | |
-| **Data flow coverage** | `[Da/Ne]` | `[npr. Nema složenih uslova ili primijenjeno]` | |
-| **Path coverage** | `[Da/Ne]` | `[npr. Beskonačan broj puteva zbog petlje]` |  |
+| **Statement coverage** | Da | / |`NapraviUslugeSpec_DrugiTab_VracaNull`<br>`NapraviUslugeSpec_FilterKategorije_VracaSamoOglaseIzKategorije`<br>`NapraviUslugeSpec_FilterLokacije_VracaSamoOglaseSaLokacije`<br>`NapraviUslugeSpec_PrekratkaRijec_PreskaceSe`<br>`NapraviUslugeSpec_PetRijeci_PetljaSePrekidaNaMaksimumu`<br>`NapraviUslugeSpec_SamoMinBudzet_VracaOglaseSaMaxBudzetomIznad`<br>`NapraviUslugeSpec_SamoMaxBudzet_VracaOglaseSaMinBudzetomIspod`<br>`NapraviUslugeSpec_MinVeciOdMax_GraniceSeZamijene`<br>`NapraviUslugeSpec_SortiranjeNull_KoristiPodrazumijevanoSortiranje` |
+| **Branch (Decision) coverage** | Da | / | `NapraviUslugeSpec_BezFiltera_VracaSveAktivneOglase`<br>`NapraviUslugeSpec_DrugiTab_VracaNull`<br>`NapraviUslugeSpec_FilterKategorije_VracaSamoOglaseIzKategorije`<br>`NapraviUslugeSpec_FilterLokacije_VracaSamoOglaseSaLokacije`<br>`NapraviUslugeSpec_KljucneRijeciSamoRazmaci_PetljaSeNeIzvrsava`<br>`NapraviUslugeSpec_PrekratkaRijec_PreskaceSe`<br>`NapraviUslugeSpec_JednaKljucnaRijec_VracaOglaseSaRijecju`<br>`NapraviUslugeSpec_DuplikatRijeci_PreskaceSe`<br>`NapraviUslugeSpec_PetRijeci_PetljaSePrekidaNaMaksimumu`<br>`NapraviUslugeSpec_SamoMinBudzet_VracaOglaseSaMaxBudzetomIznad`<br>`NapraviUslugeSpec_SamoMaxBudzet_VracaOglaseSaMinBudzetomIspod`<br>`NapraviUslugeSpec_ObjeGraniceBudzeta_VracaOglaseUOpsegu`<br>`NapraviUslugeSpec_MinVeciOdMax_GraniceSeZamijene`<br>`NapraviUslugeSpec_SortiranjeNull_KoristiPodrazumijevanoSortiranje` |
+| **Condition coverage** | Da | Primijenjeno na 4 složena uslova; svaki prost uslov je bar jednom TRUE i FALSE | `NapraviUslugeSpec_BezFiltera_VracaSveAktivneOglase`<br>`NapraviUslugeSpec_PrekratkaRijec_PreskaceSe`<br>`NapraviUslugeSpec_JednaKljucnaRijec_VracaOglaseSaRijecju`<br>`NapraviUslugeSpec_DuplikatRijeci_PreskaceSe`<br>`NapraviUslugeSpec_SamoMinBudzet_VracaOglaseSaMaxBudzetomIznad`<br>`NapraviUslugeSpec_SamoMaxBudzet_VracaOglaseSaMinBudzetomIspod`<br>`NapraviUslugeSpec_ObjeGraniceBudzeta_VracaOglaseUOpsegu`<br>`NapraviUslugeSpec_MinVeciOdMax_GraniceSeZamijene` |
+| **MCDC coverage** | Da | Za svaki uslov par testova u kojem samo on mijenja ishod (N+1 = 3 testa po uslovu); kod `&&`/`\|\|` drugi uslov se ne računa kad je ishod već poznat | `NapraviUslugeSpec_BezFiltera_VracaSveAktivneOglase`<br>`NapraviUslugeSpec_PrekratkaRijec_PreskaceSe`<br>`NapraviUslugeSpec_JednaKljucnaRijec_VracaOglaseSaRijecju`<br>`NapraviUslugeSpec_DuplikatRijeci_PreskaceSe`<br>`NapraviUslugeSpec_SamoMinBudzet_VracaOglaseSaMaxBudzetomIznad`<br>`NapraviUslugeSpec_SamoMaxBudzet_VracaOglaseSaMinBudzetomIspod`<br>`NapraviUslugeSpec_ObjeGraniceBudzeta_VracaOglaseUOpsegu` |
+| **Loop coverage** | Da | Granica petlje je n = 5 iskorištenih riječi (`MaxBrojRijeci`) | `NapraviUslugeSpec_KljucneRijeciSamoRazmaci_PetljaSeNeIzvrsava`<br>`NapraviUslugeSpec_JednaKljucnaRijec_VracaOglaseSaRijecju`<br>`NapraviUslugeSpec_DuplikatRijeci_PreskaceSe`<br>`NapraviUslugeSpec_TriRijeci_SveMorajuBitiUOglasu`<br>`NapraviUslugeSpec_CetiriRijeci_PetljaZavrsavaBezBreaka`<br>`NapraviUslugeSpec_PetRijeci_PetljaSePrekidaNaMaksimumu`<br>`NapraviUslugeSpec_SestRijeci_SestaRijecSeIgnorise`<br>`NapraviUslugeSpec_ViseOdPetProlazaSaPreskocenimRijecima_NemaPrekida` |
+| **Data flow coverage** | Da |DU parovi za `spec`, `minBudzet`/`maxBudzet`, `brojRijeci`, `iskoristene` i `sortiranje` | `NapraviUslugeSpec_BezFiltera_VracaSveAktivneOglase`<br>`NapraviUslugeSpec_FilterKategorije_VracaSamoOglaseIzKategorije`<br>`NapraviUslugeSpec_FilterLokacije_VracaSamoOglaseSaLokacije`<br>`NapraviUslugeSpec_JednaKljucnaRijec_VracaOglaseSaRijecju`<br>`NapraviUslugeSpec_DuplikatRijeci_PreskaceSe`<br>`NapraviUslugeSpec_PetRijeci_PetljaSePrekidaNaMaksimumu`<br>`NapraviUslugeSpec_SamoMinBudzet_VracaOglaseSaMaxBudzetomIznad`<br>`NapraviUslugeSpec_SamoMaxBudzet_VracaOglaseSaMinBudzetomIspod`<br>`NapraviUslugeSpec_ObjeGraniceBudzeta_VracaOglaseUOpsegu`<br>`NapraviUslugeSpec_MinVeciOdMax_GraniceSeZamijene`<br>`NapraviUslugeSpec_SortiranjeNull_KoristiPodrazumijevanoSortiranje` |
+| **Path coverage** | Da |  Primijenjen *basis path coverage*: V(G) = 17 linearno nezavisnih puteva, od kojih su 3 neizvodljiva (N1–N3, korelirani uslovi budžeta), pa je testirano 14 puteva. Puni path coverage nije izvodljiv jer petlja nema gornju granicu broja prolaza (preskočene riječi se ne broje). |`NapraviUslugeSpec_BezFiltera_VracaSveAktivneOglase`<br>`NapraviUslugeSpec_DrugiTab_VracaNull`<br>`NapraviUslugeSpec_FilterKategorije_VracaSamoOglaseIzKategorije`<br>`NapraviUslugeSpec_FilterLokacije_VracaSamoOglaseSaLokacije`<br>`NapraviUslugeSpec_KljucneRijeciSamoRazmaci_PetljaSeNeIzvrsava`<br>`NapraviUslugeSpec_PrekratkaRijec_PreskaceSe`<br>`NapraviUslugeSpec_JednaKljucnaRijec_VracaOglaseSaRijecju`<br>`NapraviUslugeSpec_DuplikatRijeci_PreskaceSe`<br>`NapraviUslugeSpec_PetRijeci_PetljaSePrekidaNaMaksimumu`<br>`NapraviUslugeSpec_SamoMinBudzet_VracaOglaseSaMaxBudzetomIznad`<br>`NapraviUslugeSpec_SamoMaxBudzet_VracaOglaseSaMinBudzetomIspod`<br>`NapraviUslugeSpec_ObjeGraniceBudzeta_VracaOglaseUOpsegu`<br>`NapraviUslugeSpec_MinVeciOdMax_GraniceSeZamijene`<br>`NapraviUslugeSpec_SortiranjeNull_KoristiPodrazumijevanoSortiranje` |
 
 ### 2.2. Dizajnirani testni slučajevi (Pregled)
 
+Svi ulazi imaju `AktivniTab = "Oglasi za popravke"`, osim TC-02. Izlaz je skup ID-eva oglasa.
+
 | ID testa | Naziv unit test metode u kodu | Ulazni parametri | Očekivani izlaz / ponašanje | Koju granu / putanju pokriva (čvorovi sa CFG-a) |
 | :--- | :--- | :--- | :--- | :--- |
-| **TC-01** | `NazivTesta_1` | `[ulaz]` | `[izlaz]` | `[npr. 1 -> 2 -> 4 -> 8]` |
-| **TC-02** | `NazivTesta_2` | `[ulaz]` | `[izlaz]` | `[npr. 1 -> 2 -> 3 -> 5 -> 8]` |
-| **TC-03** | `[...]` | `[...]` | `[...]` | `[...]` |
+| **TC-01** | `NapraviUslugeSpec_BezFiltera_VracaSveAktivneOglase` | bez filtera | {1, 2, 3, 5, 6} (oglas 4 je neaktivan) | P1: 1-3-5-7-13-15-18-19-21-24-26-27 |
+| **TC-02** | `NapraviUslugeSpec_DrugiTab_VracaNull` | `AktivniTab = "Oglasi za posao"` | `null` | P2: 1-2-27 |
+| **TC-03** | `NapraviUslugeSpec_FilterKategorije_VracaSamoOglaseIzKategorije` | `KategorijaId = [3]` | {3} | P3: 1-3-4-5-7-… |
+| **TC-04** | `NapraviUslugeSpec_FilterLokacije_VracaSamoOglaseSaLokacije` | `Lokacija = [3]` | {5} | P4: 1-3-5-6-7-… |
+| **TC-05** | `NapraviUslugeSpec_KljucneRijeciSamoRazmaci_PetljaSeNeIzvrsava` | `KljucneRijeci = "   "` | {1, 2, 3, 5, 6} | P5: …7-8-9-13… |
+| **TC-06** | `NapraviUslugeSpec_PrekratkaRijec_PreskaceSe` | `KljucneRijeci = "a"` | {1, 2, 3, 5, 6} | P6: …8-9-10-9-13… |
+| **TC-07** | `NapraviUslugeSpec_JednaKljucnaRijec_VracaOglaseSaRijecju` | `KljucneRijeci = "slavina"` | {1, 6} | P7: …8-9-10-11-12-9-13… |
+| **TC-08** | `NapraviUslugeSpec_DuplikatRijeci_PreskaceSe` | `KljucneRijeci = "slavina Slavina"` | {1, 6} | P8: …9-10-11-12-9-10-11-9-13… |
+| **TC-09** | `NapraviUslugeSpec_PetRijeci_PetljaSePrekidaNaMaksimumu` | `"slavina cijev bojler kupatilo plocice"` | {6} | P9: …8-(9-10-11-12)×5-13… (break) |
+| **TC-10** | `NapraviUslugeSpec_SamoMinBudzet_VracaOglaseSaMaxBudzetomIznad` | `MinBudzet = 250` | {2, 3, 5, 6} | P10: …13-15-16-17-18-21-22-24… |
+| **TC-11** | `NapraviUslugeSpec_SamoMaxBudzet_VracaOglaseSaMinBudzetomIspod` | `MaxBudzet = 150` | {1} | P11: …13-15-18-19-20-21-24… |
+| **TC-12** | `NapraviUslugeSpec_ObjeGraniceBudzeta_VracaOglaseUOpsegu` | `MinBudzet = 250, MaxBudzet = 500` | {2, 3} | P12: …13-15-16-18-21-22-23-24… |
+| **TC-13** | `NapraviUslugeSpec_MinVeciOdMax_GraniceSeZamijene` | `MinBudzet = 500, MaxBudzet = 250` | {2, 3} (granice zamijenjene) | P13: …13-14-15-16-18-21-22-23-24… |
+| **TC-14** | `NapraviUslugeSpec_SortiranjeNull_KoristiPodrazumijevanoSortiranje` | `SortiranjeUsluge = null` | isti redoslijed kao uz `MinBudzet_Desc` | P14: …21-24-25-26-27 |
+| **TC-15** | `NapraviUslugeSpec_TriRijeci_SveMorajuBitiUOglasu` | `"slavina cijev kupatilo"` | {6} | petlja, m = 3 prolaza |
+| **TC-16** | `NapraviUslugeSpec_CetiriRijeci_PetljaZavrsavaBezBreaka` | `"slavina cijev bojler kupatilo"` | {6} | petlja, n−1 = 4 prolaza, izlaz 9 → 13 |
+| **TC-17** | `NapraviUslugeSpec_SestRijeci_SestaRijecSeIgnorise` | `"slavina cijev bojler kupatilo plocice krecenje"` | {6} (šesta riječ ignorisana) | petlja, n+1, izlaz 12 → 13 |
+| **TC-18** | `NapraviUslugeSpec_ViseOdPetProlazaSaPreskocenimRijecima_NemaPrekida` | `"a b c d e f slavina"` | {1, 6} | petlja, 7 prolaza, 1 iskorištena riječ |
 
 ### 2.3. Dokaz izvršavanja i pokrivenosti
  **Screenshot Test Runner-a i Code Coverage alata:**
-  `(slika)`
+
+ ![Test Explorer](White_box_pokretanje.png)
+ 
+ ![Code Coverage](White_box_Code_coverage.png)
 
 ---
 
