@@ -230,5 +230,79 @@ namespace PopravkaBa.Application.Strategies.Implementation
             return spec;
 
         }
+        // Verzija 1: TUNING 1 – prekid provjere čim je rezultat poznat (logički iskazi)
+        public ISpecification<OglasUsluge>? NapraviUslugeSpec1(FilterPretrageDto filteri)
+        {
+            if (filteri.AktivniTab != "Oglasi za popravke") return null;
+
+            ISpecification<OglasUsluge> spec = new AktivanSpecification<OglasUsluge>();
+
+            if (filteri.KategorijaId.Any())
+            {
+                spec = new AndSpecification<OglasUsluge>(spec,
+                     new KategorijaOglasSpecification<OglasUsluge>(filteri.KategorijaId));
+            }
+
+            if (filteri.Lokacija.Any())
+            {
+                spec = new AndSpecification<OglasUsluge>(
+                    spec,
+                    new MjestoOglasSpecification<OglasUsluge>(filteri.Lokacija));
+            }
+
+            if (!string.IsNullOrEmpty(filteri.KljucneRijeci))
+            {
+                var rijeci = filteri.KljucneRijeci.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+                var iskoristene = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+                int brojRijeci = 0;
+
+                foreach (var rijec in rijeci)
+                {
+                    if (rijec.Length < MinDuzinaRijeci || !iskoristene.Add(rijec))
+                        continue;
+
+                    var kljuc = new OrSpecification<OglasUsluge>(
+                        new KljucneRijeciOpisOglasaSpecification<OglasUsluge>(rijec),
+                        new KljucneRijeciNaslovOglasaSpecification<OglasUsluge>(rijec));
+                    spec = new AndSpecification<OglasUsluge>(spec, kljuc);
+
+                    brojRijeci++;
+                    if (brojRijeci == MaxBrojRijeci)
+                        break;
+                }
+            }
+
+            int? minBudzet = filteri.MinBudzet;
+            int? maxBudzet = filteri.MaxBudzet;
+            if (minBudzet > maxBudzet)
+                (minBudzet, maxBudzet) = (maxBudzet, minBudzet);
+
+            // TUNING 1 (prekid provjere čim je rezultat poznat): tri slučaja budžeta se međusobno
+            // isključuju, pa se umjesto tri nezavisna if-a (do 6 provjera HasValue) koristi
+            // ugniježđeni if / else, koji odluči nakon najviše 2 provjere
+            if (minBudzet.HasValue)
+            {
+                if (maxBudzet.HasValue)
+                    spec = new AndSpecification<OglasUsluge>(spec,
+                               new BudzеtSpecification(minBudzet.Value, maxBudzet.Value));
+                else
+                    spec = new AndSpecification<OglasUsluge>(spec,
+                               new GreaterThanOrEqualSpecification<OglasUsluge, int>(
+                                   o => o.MaxBudzet, minBudzet.Value));
+            }
+            else if (maxBudzet.HasValue)
+            {
+                spec = new AndSpecification<OglasUsluge>(spec,
+                           new LessThanOrEqualSpecification<OglasUsluge, int>(
+                               o => o.MinBudzet, maxBudzet.Value));
+            }
+
+            var sortiranje = filteri.SortiranjeUsluge
+                ?? SortiranjeOglasaUsluge.MinBudzet_Desc;
+
+            spec = SortiranjeHelper.ApplyUslugeSortiranje(spec, sortiranje);
+
+            return spec;
+        }
     }
 }
