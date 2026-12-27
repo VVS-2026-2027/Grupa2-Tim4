@@ -518,25 +518,8 @@ namespace PopravkaBa.Application.Strategies.Implementation
             if (filteri.AktivniTab != TabOglasiZaPosao)
                 return null;
 
-            // Proširenje: izbacivanje nevalidnih (<= 0) i duplih ID-eva kategorija
-            var kategorije = new List<int>();
-            var vidjeneKategorije = new HashSet<int>();
-            foreach (int id in filteri.KategorijaId)
-            {
-                if (id > 0
-                    && vidjeneKategorije.Add(id))
-                    kategorije.Add(id);
-            }
-
-            // Proširenje: izbacivanje nevalidnih (<= 0) i duplih ID-eva lokacija
-            var lokacije = new List<int>();
-            var vidjeneLokacije = new HashSet<int>();
-            foreach (int id in filteri.Lokacija)
-            {
-                if (id > 0
-                    && vidjeneLokacije.Add(id))
-                    lokacije.Add(id);
-            }
+            var kategorije = IzdvojiValidneIdeve(filteri.KategorijaId);
+            var lokacije = IzdvojiValidneIdeve(filteri.Lokacija);
 
             // Proširenje: zamjena granica plate kad je min > max
             int? minPlata = filteri.MinBudzet;
@@ -613,6 +596,20 @@ namespace PopravkaBa.Application.Strategies.Implementation
                 spec = new SortiranjeSpecification<OglasRadnoMjesto>(spec, pravilo.Izraz, pravilo.Silazno);
 
             return spec;
+        }
+
+        // Izbacuje nevalidne (<= 0) i duple ID-eve, redoslijed ostaje isti
+        private static List<int> IzdvojiValidneIdeve(List<int> idevi)
+        {
+            var validni = new List<int>();
+            var vidjeni = new HashSet<int>();
+            foreach (int id in idevi)
+            {
+                if (id > 0 && vidjeni.Add(id))
+                    validni.Add(id);
+            }
+
+            return validni;
         }
         public ISpecification<OglasUsluge>? NapraviUslugeSpec(FilterPretrageDto filteri)
         {
