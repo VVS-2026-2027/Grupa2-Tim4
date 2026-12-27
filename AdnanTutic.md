@@ -68,7 +68,7 @@ Raspisane putanje u kontrolnom grafu: oznake čvorova odluke D1–D14 odgovaraju
 | P10 | Kao P9, ali D7=F | Odbijanje bez povezane firme. |
 | P11–P14 | Kao P10, uz pojedinačni T na D11, D12, D13 odnosno D14 | Varijacije brisanja pojedinačnih datoteka. |
 | P15 | Kao P10, D11=D12=D13=D14=T | Odbijanje sa sva četiri dokumenta. |
-Ovaj pregled opisuje realizabilne vrste putanja i grane, ali ne predstavlja dokaz da je svih 15 putanja linearno nezavisno: D3, D8 i D10 zavise od istog ulaza, a petlja uvijek ima dvije iteracije kada se uđe u nju. Za P11–P14 naknadno su dodani pojedinačni testovi; njihovo izvršavanje još nije potvrđeno. P15 je obuhvaćen ranijim regresijskim testovima.
+Ovaj pregled opisuje realizabilne vrste putanja i grane, ali ne predstavlja dokaz da je svih 15 putanja linearno nezavisno: D3, D8 i D10 zavise od istog ulaza, a petlja uvijek ima dvije iteracije kada se uđe u nju. Za P11–P14 naknadno su dodani pojedinačni testovi; njihovo uspješno izvršavanje potvrđeno je proširenim regresijskim testiranjem.. P15 je obuhvaćen ranijim regresijskim testovima.
 
 Sve ostvarive kombinacije odluka: P1 i P2 završavaju prije obrade; pri odobrenju postoje tri kombinacije nepotpune dokumentacije i tri završne putanje s potpunom dokumentacijom (bez firme, firma bez logotipa, firma s logotipom). Pri odbijanju postoje dvije mogućnosti za prisustvo firme i 16 kombinacija prisustva četiri datoteke (D11–D14), odnosno 32 putanje. Ukupno je 40 ostvarivih putanja na ovom nivou CFG-a; nisu sve pojedinačno testirane.
 
@@ -76,7 +76,7 @@ Sve ostvarive kombinacije odluka: P1 i P2 završavaju prije obrade; pri odobrenj
 Kompleksnost 15 ukazuje na veći broj odluka i otežano testiranje proširene metode. Indeks održavanja 45 i 73 izvorne linije opravdavaju izdvajanje poslovnih koraka u manje cjeline. Class coupling 9 pokazuje dodatne tipove sa kojima metoda sarađuje, pri čemu metrika sama po sebi ne dokazuje loš dizajn.
 
 ## 2. White-box testiranje
-Git commit hash s implementiranim početnim testovima: 11961aa; završni raniji testovi: 437699f. Ranije regresijsko izvršavanje: 58/58 uspješnih. Naknadno je dodano 11 testnih slučajeva za V0; novo izvršavanje još nije dokumentovano.
+Git commit hash s implementiranim početnim testovima: 11961aa; završni raniji testovi: 437699f. Ranije regresijsko izvršavanje: 58/58 uspješnih. Naknadno je dodano 11 testnih slučajeva za V0; novo izvršavanje dokumentovano je sa 69/69 uspješnih testova.
 
 ### 2.1. Primijenjene tehnike i pokrivenost (Code Coverage)
 
@@ -133,7 +133,7 @@ U metodi ObradiZahtjevAsync0 komentari označavaju čvorove 1–29. Čvor 3 obje
 | P14 | Isti test (samo rješenje) | Kao P10, uz 27 nakon 26 |
 | P15 | SveVerzije_Odbijen_BriseSveDokumente | Kao P10, uz 21, 23, 25 i 27 |
 
-Ovo su dizajnirani testni putevi, ne dokaz novog izvršavanja. P4 i P5 imaju jednake vektore broja prolazaka kroz grane, a P15 je kombinacija pojedinačnih odstupanja P11–P14 od P10. Zbog toga svih 15 nisu linearno nezavisni. McCabe 15 opisuje strukturu grafa, a ne broj nužno ostvarivih nezavisnih puteva. 
+Dizajnirani testni putevi povezani su sa testovima koji su uspješno izvršeni. P4 i P5 imaju jednake vektore broja prolazaka kroz grane, a P15 je kombinacija pojedinačnih odstupanja P11–P14 od P10. Zbog toga svih 15 nisu linearno nezavisni. McCabe 15 opisuje strukturu grafa, a ne broj nužno ostvarivih nezavisnih puteva. 
 
 ### 2.2.2. Data Flow Coverage (def-use analiza)
 
@@ -155,7 +155,7 @@ Za početni OR uslov ostvarivi ishodi evaluacije su (T, nije evaluiran), (F,T) i
 ### 2.3. Dokaz izvršavanja i pokrivenosti
 Ranije izvršeni regresijski testovi (prije dopune): 58/58 uspješnih; 0 neuspješnih, 0 preskočenih. Code Coverage je izmjeren po svakoj verziji u Cobertura izvještaju.
 
-![Rezultat regresijskih testova](dodatak_izvjestaju/AdnanTutic/regreesijski_testovi.png)
+![Rezultat regresijskih testova](dodatak_izvjestaju/AdnanTutic/regresijski_testovi.png)
 
 ![Pokrivenost pet verzija](dodatak_izvjestaju/AdnanTutic/Regresijski_Coverage_Results.png)
 
@@ -220,4 +220,24 @@ Refaktoring je podijelio dugu metodu na manje cjeline, bez namjerne promjene pos
 
 ## 5. Završni zaključak
 
-Proširena metoda V0 analizirana je kontrolnim grafom i McCabe metrikom na tri načina. Nakon tuninga i refaktoringa kompleksnost glavne metode smanjena je sa 15 na 6, a indeks održavanja porastao sa 45 na 64. U ranijoj zajedničkoj seriji mjerenja vrijeme je smanjeno sa 3,4037 na 2,2108 µs, odnosno približno 35,05%, a alokacije sa 1948,97 na 1680 B. Raniji regresijski rezultati pokazuju 58 uspješnih izvršenja i 100% line i branch pokrivenosti finalne metode, ne cijele aplikacije. Dodatnih 11 testnih slučajeva za V0 proširuje dizajn testiranja; potrebno je izvršiti ih i obnoviti dokaze pokrivenosti. Za pouzdanije zaključke o performansama potrebno je dokumentovati nezavisna ponavljanja i konfiguraciju računara. Početni Code Metrics dokazi trenutno su XML izvozi.
+Proširena metoda V0 analizirana je kontrolnim grafom i McCabe metrikom na tri načina. Nakon tuninga i refaktoringa kompleksnost glavne metode smanjena je sa 15 na 6, a indeks održavanja porastao sa 45 na 64. U ranijoj zajedničkoj seriji mjerenja vrijeme je smanjeno sa 3,4037 na 2,2108 µs, odnosno približno 35,05%, a alokacije sa 1948,97 na 1680 B. Raniji regresijski rezultati pokazuju 58 uspješnih izvršenja i 100% line i branch pokrivenosti finalne metode, ne cijele aplikacije. Dodatnih 11 testnih slučajeva za V0 proširuje dizajn testiranja; svih 11 dodatnih testova uspješno je izvršeno i generisan je novi Code Coverage izvještaj. Za pouzdanije zaključke o performansama potrebno je dokumentovati nezavisna ponavljanja i konfiguraciju računara. Početni Code Metrics dokazi trenutno su XML izvozi.
+
+
+## Dopuna regresijskog testiranja
+
+Nakon dopune White Box analize implementirano je 11 dodatnih
+testnih slučajeva. Ponovnim izvršavanjem testova ostvareni su
+sljedeći rezultati:
+
+| Metrika | Prije dopune | Nakon dopune |
+|---|---:|---:|
+| Ukupan broj testova | 58 | 69 |
+| Uspješni testovi | 58 | 69 |
+| Neuspješni testovi | 0 | 0 |
+| Prolaznost | 100% | 100% |
+
+Svi dodatni testni slučajevi uspješno su izvršeni.
+Prošireno testiranje obuhvata dodatne kombinacije dokumentacije,
+postojanja firme i selektivnog brisanja dokumenata.
+
+- [Novi Code Coverage XML](dodatak_izvjestaju/AdnanTutic/38_Prosireni_Regresijski_Coverage.xml)
