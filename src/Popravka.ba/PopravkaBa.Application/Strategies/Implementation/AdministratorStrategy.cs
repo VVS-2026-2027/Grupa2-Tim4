@@ -521,12 +521,6 @@ namespace PopravkaBa.Application.Strategies.Implementation
             var kategorije = IzdvojiValidneIdeve(filteri.KategorijaId);
             var lokacije = IzdvojiValidneIdeve(filteri.Lokacija);
 
-            // Proširenje: zamjena granica plate kad je min > max
-            int? minPlata = filteri.MinBudzet;
-            int? maxPlata = filteri.MaxBudzet;
-            if (minPlata > maxPlata)
-                (minPlata, maxPlata) = (maxPlata, minPlata);
-
             ISpecification<OglasRadnoMjesto> spec =
                 new AktivanSpecification<OglasRadnoMjesto>();
 
@@ -569,31 +563,31 @@ namespace PopravkaBa.Application.Strategies.Implementation
                     new VrstaZaposlenjaSpecification<OglasRadnoMjesto>(filteri.TipZaposlenja.Value));
             }
 
-            //budzet u oglas radno mjesto predstavlja prihod
-            if (minPlata.HasValue
-                && !maxPlata.HasValue)
-                spec = new AndSpecification<OglasRadnoMjesto>(spec,
-                           new GreaterThanOrEqualSpecification<OglasRadnoMjesto, int>(
-                               MaxPrihodIzraz, minPlata.Value));
-
-            if (!minPlata.HasValue
-                && maxPlata.HasValue)
-                spec = new AndSpecification<OglasRadnoMjesto>(spec,
-                           new LessThanOrEqualSpecification<OglasRadnoMjesto, int>(
-                               MinPrihodIzraz, maxPlata.Value));
-
-            if (minPlata.HasValue
-                && maxPlata.HasValue)
-                spec = new AndSpecification<OglasRadnoMjesto>(spec,
-                           new PlataSpecification(
-                               minPlata.Value,
-                               maxPlata.Value));
+            spec = DodajUslovPlate(spec, filteri.MinBudzet, filteri.MaxBudzet);
 
             var sortiranje = filteri.SortiranjeRadnoMjesto
                  ?? PodrazumijevanoSortiranje;
 
             if (TabelaSortiranja.TryGetValue(sortiranje, out var pravilo))
                 spec = new SortiranjeSpecification<OglasRadnoMjesto>(spec, pravilo.Izraz, pravilo.Silazno);
+
+            return spec;
+        }
+
+        // Budžet iz filtera u oglasu za radno mjesto predstavlja platu; granice se zamijene ako je min > max
+        private static ISpecification<OglasRadnoMjesto> DodajUslovPlate(ISpecification<OglasRadnoMjesto> spec, int? minPlata, int? maxPlata)
+        {
+            if (minPlata is int min && maxPlata is int max)
+                return new AndSpecification<OglasRadnoMjesto>(spec,
+                    new PlataSpecification(Math.Min(min, max), Math.Max(min, max)));
+
+            if (minPlata is int samoMin)
+                return new AndSpecification<OglasRadnoMjesto>(spec,
+                    new GreaterThanOrEqualSpecification<OglasRadnoMjesto, int>(MaxPrihodIzraz, samoMin));
+
+            if (maxPlata is int samoMax)
+                return new AndSpecification<OglasRadnoMjesto>(spec,
+                    new LessThanOrEqualSpecification<OglasRadnoMjesto, int>(MinPrihodIzraz, samoMax));
 
             return spec;
         }
