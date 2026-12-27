@@ -512,69 +512,9 @@ namespace PopravkaBa.Application.Strategies.Implementation
             }
 
             if (!string.IsNullOrEmpty(filteri.KljucneRijeci))
-            {
-                string tekst = filteri.KljucneRijeci;
-                // TUNING 3 (sentinel vrijednost): umjesto HashSet-a (alokacija tabele, računanje hash-a)
-                // iskorištene riječi se čuvaju u malom nizu. Pri pretrazi se tražena riječ prvo upiše
-                // na prvo slobodno mjesto (sentinel), pa petlja pretrage ima samo jedan test
-                // (jednakost) umjesto dva (jednakost i kraj niza).
-                var iskoristene = new string[MaxBrojRijeci];
-                int brojRijeci = 0;
-                int pocetak = 0;
+                spec = DodajFilterKljucnihRijeci(spec, filteri.KljucneRijeci);
 
-                while (pocetak < tekst.Length)
-                {
-                    int kraj = tekst.IndexOf(' ', pocetak);
-                    if (kraj < 0)
-                        kraj = tekst.Length;
-
-                    int duzina = kraj - pocetak;
-                    if (duzina >= MinDuzinaRijeci)
-                    {
-                        string rijec = tekst.Substring(pocetak, duzina);
-
-                        iskoristene[brojRijeci] = rijec;          // sentinel na prvom slobodnom mjestu
-                        if (!VecIskoristena(iskoristene, brojRijeci, rijec))
-                        {
-                            var kljuc = new OrSpecification<OglasUsluge>(
-                                new KljucneRijeciOpisOglasaSpecification<OglasUsluge>(rijec),
-                                new KljucneRijeciNaslovOglasaSpecification<OglasUsluge>(rijec));
-                            spec = new AndSpecification<OglasUsluge>(spec, kljuc);
-
-                            brojRijeci++;
-                            if (brojRijeci == MaxBrojRijeci)
-                                break;
-                        }
-                    }
-
-                    pocetak = kraj + 1;
-                }
-            }
-
-            int? minBudzet = filteri.MinBudzet;
-            int? maxBudzet = filteri.MaxBudzet;
-            if (minBudzet > maxBudzet)
-                (minBudzet, maxBudzet) = (maxBudzet, minBudzet);
-
-            // TUNING 1 (prekid provjere čim je rezultat poznat): tri slučaja budžeta se međusobno
-            // isključuju, pa se umjesto tri nezavisna if-a (do 6 provjera HasValue) koristi
-            // ugniježđeni if / else, koji odluči nakon najviše 2 provjere.
-            if (minBudzet.HasValue)
-            {
-                if (maxBudzet.HasValue)
-                    spec = new AndSpecification<OglasUsluge>(spec,
-                               new BudzеtSpecification(minBudzet.Value, maxBudzet.Value));
-                else
-                    spec = new AndSpecification<OglasUsluge>(spec,
-                               new GreaterThanOrEqualSpecification<OglasUsluge, int>(
-                                   o => o.MaxBudzet, minBudzet.Value));
-            }
-            else if (maxBudzet.HasValue)
-            {
-                spec = new AndSpecification<OglasUsluge>(spec,
-                           new LessThanOrEqualSpecification<OglasUsluge, int>(
-                               o => o.MinBudzet, maxBudzet.Value));
-            }
+            spec = DodajFilterBudzeta(spec, filteri.MinBudzet, filteri.MaxBudzet);
 
             var sortiranje = filteri.SortiranjeUsluge
                 ?? SortiranjeOglasaUsluge.MinBudzet_Desc;
@@ -594,6 +534,71 @@ namespace PopravkaBa.Application.Strategies.Implementation
                 indeks++;
 
             return indeks < brojIskoristenih;
+        }
+
+        // Dodaje filter za svaku iskorištenu ključnu riječ (opis ILI naslov); preskaču se riječi
+        // kraće od MinDuzinaRijeci i duplikati, a obrađuje se najviše MaxBrojRijeci riječi.
+        private static ISpecification<OglasUsluge> DodajFilterKljucnihRijeci(ISpecification<OglasUsluge> spec, string tekst)
+        {
+            var iskoristene = new string[MaxBrojRijeci];
+            int brojRijeci = 0;
+            int pocetak = 0;
+
+            while (pocetak < tekst.Length)
+            {
+                int kraj = tekst.IndexOf(' ', pocetak);
+                if (kraj < 0)
+                    kraj = tekst.Length;
+
+                int duzina = kraj - pocetak;
+                if (duzina >= MinDuzinaRijeci)
+                {
+                    string rijec = tekst.Substring(pocetak, duzina);
+
+                    iskoristene[brojRijeci] = rijec;          // sentinel na prvom slobodnom mjestu
+                    if (!VecIskoristena(iskoristene, brojRijeci, rijec))
+                    {
+                        var kljuc = new OrSpecification<OglasUsluge>(
+                            new KljucneRijeciOpisOglasaSpecification<OglasUsluge>(rijec),
+                            new KljucneRijeciNaslovOglasaSpecification<OglasUsluge>(rijec));
+                        spec = new AndSpecification<OglasUsluge>(spec, kljuc);
+
+                        brojRijeci++;
+                        if (brojRijeci == MaxBrojRijeci)
+                            break;
+                    }
+                }
+
+                pocetak = kraj + 1;
+            }
+
+            return spec;
+        }
+
+        // Dodaje filter budžeta; ako je min > max, granice se zamijene.
+        private static ISpecification<OglasUsluge> DodajFilterBudzeta(ISpecification<OglasUsluge> spec, int? minBudzet, int? maxBudzet)
+        {
+            if (minBudzet > maxBudzet)
+                (minBudzet, maxBudzet) = (maxBudzet, minBudzet);
+
+            if (minBudzet.HasValue)
+            {
+                if (maxBudzet.HasValue)
+                    spec = new AndSpecification<OglasUsluge>(spec,
+                               new BudzеtSpecification(minBudzet.Value, maxBudzet.Value));
+                else
+                    spec = new AndSpecification<OglasUsluge>(spec,
+                               new GreaterThanOrEqualSpecification<OglasUsluge, int>(
+                                   o => o.MaxBudzet, minBudzet.Value));
+            }
+            else if (maxBudzet.HasValue)
+            {
+                spec = new AndSpecification<OglasUsluge>(spec,
+                           new LessThanOrEqualSpecification<OglasUsluge, int>(
+                               o => o.MinBudzet, maxBudzet.Value));
+            }
+
+            return spec;
         }
 
     }
