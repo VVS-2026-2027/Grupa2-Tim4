@@ -429,4 +429,11 @@ namespace PopravkaBa.Tests.Unit.Strategies
     {
         protected override ISpecification<OglasRadnoMjesto>? Pozovi(FilterPretrageDto filter) => Strategija.NapraviRadnoMjestoSpec3(filter);
     }
+
+    // V4 je refaktorisana verzija
+    [TestClass]
+    public class NapraviRadnoMjestoSpec_V4_WhiteBoxTests : NapraviRadnoMjestoSpecWhiteBoxTests
+    {
+        protected override ISpecification<OglasRadnoMjesto>? Pozovi(FilterPretrageDto filter) => Strategija.NapraviRadnoMjestoSpec4(filter);
+    }
 }
