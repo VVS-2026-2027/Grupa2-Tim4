@@ -1,4 +1,4 @@
-﻿using PopravkaBa.Application.DTOs;
+using PopravkaBa.Application.DTOs;
 using PopravkaBa.Application.Services.Interface;
 using PopravkaBa.Domain.Interfaces;
 using PopravkaBa.Domain.Models;
@@ -133,17 +133,21 @@ namespace PopravkaBa.Application.Services.Implementation
                 await _storage.ObrisiPrivate(rjesenje);
         }
 
-        // Historijska verzija 0 - commit 11961aa
+        // Historijska verzija 0 
         public async Task<EmailVerifikacijaFirme?> ObradiZahtjevAsync0(int verifikacioniId, bool odobri)
 {
+    // Cvor 1 - Dohvatanje zahtjeva
     var zahtjev = await _repo.DajPoIdAsync(verifikacioniId);
 
+    // Cvor 2 - Provjera null; cvor 4 - Provjera statusa
     if (zahtjev is null || zahtjev.StatusVerifikacije != Domain.Enums.Status.NaCekanju)
-        return null;
+        return null; // Cvor 3
 
     // Prosirenje metode - provjera kompletiranosti dokumentacije
+    // Cvor 5 - Provjera odobravanja
     if (odobri)
     {
+        // Cvor 6 - Inicijalizacija niza i brojaca
         string[] obavezniDokumenti =
         {
             zahtjev.Rjesenje,
@@ -152,27 +156,35 @@ namespace PopravkaBa.Application.Services.Implementation
 
         int brojPrilozenih = 0;
 
+        // Cvor 7 - Sljedeci element petlje
         foreach (var dokument in obavezniDokumenti)
         {
+            // Cvor 8 - Provjera dokumenta
             if (!string.IsNullOrWhiteSpace(dokument))
             {
+                // Cvor 9 - Povecavanje brojaca
                 brojPrilozenih++;
             }
         }
 
+        // Cvor 10 - Izracun i provjera procenta
         double procenatKompletiranosti =
             (double)brojPrilozenih / obavezniDokumenti.Length * 100;
 
         if (procenatKompletiranosti < 100)
-            return null;
+            return null; // Cvor 3
     }
 
+    // Cvor 11 - Obrada verifikacije
     zahtjev.ObradiVerifikaciju(odobri);
 
+    // Cvor 12 - Provjera postojanja firme
     if (zahtjev.Firma is not null)
     {
+        // Cvor 13 - Provjera odobravanja
         if (odobri)
         {
+            // Cvor 14 - Azuriranje podataka firme
             zahtjev.Firma.Ime = zahtjev.OdgovornaOsobaIme;
             zahtjev.Firma.Prezime = zahtjev.OdgovornaOsobaPrezime;
             zahtjev.Firma.AdminVerificirao = true;
@@ -181,31 +193,46 @@ namespace PopravkaBa.Application.Services.Implementation
             zahtjev.Firma.WebStranica = zahtjev.WebStranica;
             zahtjev.Firma.PhoneNumber = zahtjev.KontaktTelefon;
 
+            // Cvor 15 - Provjera logotipa
             if (!string.IsNullOrEmpty(zahtjev.Logotip))
+                // Cvor 16 - Postavljanje slike firme
                 zahtjev.Firma.Slika = zahtjev.Logotip;
         }
 
+        // Cvor 17 - Osvjezavanje statusa aktivnosti
         zahtjev.Firma.OsvjeziStatusAktivnosti();
     }
 
+    // Cvor 18 - Cuvanje promjena
     await _repo.SacuvajAsync();
 
+    // Cvor 19 - Provjera odbijanja
     if (!odobri)
     {
+        // Cvor 20 - Provjera logotipa
         if (!string.IsNullOrEmpty(zahtjev.Logotip))
+            // Cvor 21 - Brisanje logotipa
             await _storage.ObrisiPublic(zahtjev.Logotip);
 
+        // Cvor 22 - Provjera licence
         if (!string.IsNullOrEmpty(zahtjev.LicencaDjelatnosti))
+            // Cvor 23 - Brisanje licence
             await _storage.ObrisiPrivate(zahtjev.LicencaDjelatnosti);
 
+        // Cvor 24 - Provjera poreznog uvjerenja
         if (!string.IsNullOrEmpty(zahtjev.PoreznoUvjerenje))
+            // Cvor 25 - Brisanje poreznog uvjerenja
             await _storage.ObrisiPrivate(zahtjev.PoreznoUvjerenje);
 
+        // Cvor 26 - Provjera rjesenja
         if (!string.IsNullOrEmpty(zahtjev.Rjesenje))
+            // Cvor 27 - Brisanje rjesenja
             await _storage.ObrisiPrivate(zahtjev.Rjesenje);
     }
 
+    // Cvor 28 - Vracanje zahtjeva
     return zahtjev;
+    // Cvor 29 - Zajednicki virtualni izlaz iz metode
 }
 
         // Historijska verzija 1 - commit 189969a
