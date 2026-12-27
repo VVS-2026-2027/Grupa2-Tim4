@@ -16,7 +16,7 @@ U slučaju da je kompleksnost odabrane metode manja od 7, potrebno je proširiti
 
 ## 1. McCabe metrika i kontrolni graf 
 
-**Početni Git commit hash (baseline):** `3a02805`(prvobitno), a nakon proširenja
+**Početni Git commit hash (baseline):** `3a02805`(prvobitno), a nakon proširenja `4ddddc5`
 
 ### 1.1. Poređenje ručnog proračuna i IDE alata
 
@@ -65,7 +65,7 @@ Graf ima E=42 grane i N=27 čvorova iz čega slijedi da je V(G)=42-27+2=17 .
 
 ## 2. White-box testiranje
 
- **Git commit hash sa implementiranim testovima:** `[unijeti hash]`
+ **Git commit hash sa implementiranim testovima:** `d486ae7`
 
 ### 2.1. Primijenjene tehnike i pokrivenost (Code Coverage)
 
@@ -138,26 +138,29 @@ U tabeli su rezultati za **dugu** pretragu (11 riječi s prekratkim riječima i 
 
 ## 4. Refaktoring
 
- **Finalni Git commit hash (nakon refaktoringa):** `[unijeti hash]`
+ **Finalni Git commit hash (nakon refaktoringa):** `0f27861`
 
 ### 4.1. Pregled refaktoring koraka po checklisti
 
 | Redni br. | Naziv refaktoring tehnike | Stavka iz checkliste (Predavanje 8-1) | Kratki opis promjene u kodu |
 | :---: | :--- | :--- | :--- |
-| **1.** | `[npr. Extract Method]` | `[npr. Stavka 4 - Preduga metoda]` | `[Izdvojen blok za validaciju u zasebnu metodu]` |
-| **2.** | `[npr. Replace Magic Number]` | `[npr. Stavka 12 - Magični brojevi]` | `[Uvedene konstante za koeficijente]` |
-| **3.** | `[...]` | `[...]` | `[...]` |
+| **1.** | Replace a magic number with a named constant | Magični brojevi (Data Level) | String `"Oglasi za popravke"` zamijenjen je konstantom `TabOglasiZaPopravke`. |
+| **2.** | Move a complex boolean expression into a well-named boolean function | Složen logički izraz (Statement Level) | Pretraga duplikata sa sentinelom (petlja i poređenje `j == brojRijeci`) izdvojena je u funkciju `VecIskoristena(iskoristene, brojRijeci, rijec)`. |
+| **3.** | Extract a routine | Rutina je preduga (Routine Level) | Petlja po ključnim riječima izdvojena je u privatnu metodu `DodajFilterKljucnihRijeci`, a zamjena granica i filter budžeta u privatnu metodu `DodajFilterBudzeta`, pa glavna metoda samo redom dodaje filtere. |
+ 
 
 ### 4.2. Poređenje metrika (Poslije tuninga vs. Poslije refaktoringa)
 
 | Metrika (Code Metrics) | Poslije Code Tuninga (Faza 3) | Poslije Refaktoringa (Faza 4) | Promjena ($\Delta$) |
 | :--- | :---: | :---: | :---: |
-| **Ciklomatska kompleksnost ($V(G)$)** | `[broj]` | `[broj]` | `[npr. -4]` |
-| **Broj linija koda (LOC)** | `[broj]` | `[broj]` | `[npr. -12]` |
-| **Indeks održavanja (MI)** | `[broj]` | `[broj]` | `[npr. +15]` |
+| **Ciklomatska kompleksnost ($V(G)$)** | 16 | 6 | −10 |
+| **Broj linija koda (LOC)** | 96 | 31 | −65 |
+| **Indeks održavanja (MI)** |  41 | 59 | +18 |
 
  **Screenshot finalnog stanja Code Metrics alata:**
-  `(slika)`
+  
+   ![Code Metrics nakon refaktoringa](Code_metrics_refaktoring.png)
 
 ### 4.3. Zaključak o refaktoringu
- **Kratka analiza (maksimalno 3 rečenice):** `[Kako je refaktoring utjecao na čitljivost i metrike?]`
+ **Kratka analiza (maksimalno 3 rečenice):** Refaktoring je glavnu metodu skratio s 96 na 31 liniju i spustio V(G) sa 16 na 6, pa je MI porastao sa 41 na 59, a metoda se sada čita kao niz koraka: tab, kategorija, lokacija, ključne riječi, budžet, sortiranje. Ukupna kompleksnost se nije smanjila nego preraspodijelila: zbir V(G) glavne i tri pomoćne metode je 19 (6 + 6 + 5 + 2), za 3 više nego prije, jer svaka nova metoda donosi +1, ali je svaka pojedinačna metoda ispod granice 10 i lakša za razumijevanje. Ponašanje je ostalo isto (svih 90 testova prolazi nad svih 5 verzija), a logika iz code tuninga (sentinel i čitanje riječi bez `Split`) je zadržana, samo premještena u pomoćne metode.
+ 
