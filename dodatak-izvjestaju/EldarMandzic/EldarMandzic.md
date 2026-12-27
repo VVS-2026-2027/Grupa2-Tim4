@@ -115,21 +115,24 @@ Svi ulazi imaju `AktivniTab = "Oglasi za popravke"`, osim TC-02. Izlaz je skup I
 
 ## 3. Code Tuning (Optimizacija performansi)
 
- **Alat korišten za mjerenje:** `[npr. BenchmarkDotNet / Stopwatch (navesti broj iteracija)]`
+ **Alat korišten za mjerenje:** `BenchmarkDotNet`
 
 
 ### 3.1. Pregled primijenjenih tehnika i rezultata mjerenja
 
 | Faza / Tehnika tuninga | Git Commit Hash | Opis izmjene (1 rečenica) | Vrijeme izvršavanja ($\mu s$ / $ms$) | Alocirana memorija (B / KB) | McCabe ($V(G)$) | Indeks održavanja (MI) |
 | :--- | :---: | :--- | :---: | :---: | :---: | :---: |
-| **0. Baseline (prije tuninga)** | `[hash]` | Početno stanje metode | `[vrijeme]` | `[memorija]` | `[broj]` | `[broj]` |
-| **1. [Naziv tehnike 1]** | `[hash]` | `[šta je urađeno]` | `[vrijeme]` | `[memorija]` | `[broj]` | `[broj]` |
-| **2. [Naziv tehnike 2]** | `[hash]` | `[šta je urađeno]` | `[vrijeme]` | `[memorija]` | `[broj]` | `[broj]` |
-| **3. [Naziv tehnike 3]** | `[hash]` | `[šta je urađeno]` | `[vrijeme]` | `[memorija]` | `[broj]` | `[broj]` |
+| **0. Baseline (prije tuninga)** | `d486ae7` | Početno stanje metode | 0,812 µs | 2,25 KB | 17 | 45 |
+| **1. Prekid provjere čim je rezultat poznat (logički iskazi)** | `3f7678d` | Tri nezavisna if-a za budžet (do 6 provjera `HasValue`) zamijenjena su ugniježđenim `if / else`, koji odluči nakon najviše 2 provjere. | 0,819 µs | 2,25 KB | 14 | 45 |
+| **2. Lazy evaluacija + tuning stringova** | `8560e74` | Umjesto `Split`, koji odmah pravi niz i string za svaku riječ, riječi se čitaju jedna po jedna (`IndexOf`), a `Substring` se pravi tek za riječ dovoljne dužine. | 0,718 µs | 2,00 KB | 15 | 43 |
+| **3. Sentinel vrijednost (petlje)** | `f10ed2a` | `HashSet` za duplikate zamijenjen je nizom od 5 mjesta, a tražena riječ se upiše kao sentinel, pa petlja pretrage ima jedan test umjesto dva. | 0,607 µs | 1,70 KB | 16 | 41 |
+
+
+U tabeli su rezultati za **dugu** pretragu (11 riječi s prekratkim riječima i duplikatom), jer ona prolazi kroz sve dijelove metode.
 
 ### 3.2. Diskusija (Performanse vs. Kvalitet koda)
- **Git commit hash sa implementiranim promjenama:** `[unijeti hash]`
- **Kratka analiza (maksimalno 4 rečenice):** `[Prokomentarisati utjecaj tuninga na brzinu/memoriju i objasniti zašto je došlo do promjene McCabe metrike i Indeksa održavanja.]`
+ **Git commit hash sa implementiranim promjenama:** `f10ed2a`
+  Nakon sve tri tehnike metoda je brža: na dugoj pretrazi trajanje je palo s 0,812 µs na 0,607 µs, a alocirana memorija s 2,25 KB na 1,70 KB. Najviše je pomogla zamjena `HashSet`-a nizom sa sentinelom (V3), jer više nema alokacije i računanja hash-a, a izbacivanje `Split`-a (V2) pomaže samo kad u pretrazi ima riječi koje se preskaču; prekid provjere budžeta (V1) nije donio vidljivu razliku, jer se uštedi tek par provjera `HasValue`. McCabe metrika je u V1 pala sa 17 na 14, jer su tri nezavisna if-a s `&&` zamijenjena jednim `if / else`, a u V2 i V3 porasla je na 15 i 16, jer nova petlja i provjere dodaju odluke. Indeks održavanja je pao sa 45 na 41, jer su V2 i V3 duže (73 → 96 linija), što pokazuje da tuning ubrzava kod, ali ga čini težim za čitanje.
 
 ---
 
