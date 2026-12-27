@@ -88,26 +88,52 @@ namespace PopravkaBa.Application.Strategies.Implementation
         }
         public ISpecification<OglasRadnoMjesto>? NapraviRadnoMjestoSpec(FilterPretrageDto filteri)
         {
-            if (filteri.AktivniTab != "Oglasi za posao") return null;
+            if (filteri.AktivniTab != "Oglasi za posao")                          // čvor 1
+                return null;                                                      // čvor 2
 
-            ISpecification<OglasRadnoMjesto> spec = new AktivanSpecification<OglasRadnoMjesto>();
-
-            if (filteri.KategorijaId.Any())
+            // Proširenje: izbacivanje nevalidnih (<= 0) i duplih ID-eva kategorija
+            var kategorije = new List<int>();                                     // čvor 3
+            foreach (int id in filteri.KategorijaId)                              // čvor 4
             {
-                spec = new AndSpecification<OglasRadnoMjesto>(spec,
-                     new KategorijaOglasSpecification<OglasRadnoMjesto>(filteri.KategorijaId));
+                if (id > 0                                                        // čvor 5
+                    && !kategorije.Contains(id))                                  // čvor 6
+                    kategorije.Add(id);                                           // čvor 7
             }
 
-            if (filteri.Lokacija.Any())
+            // Proširenje: izbacivanje nevalidnih (<= 0) i duplih ID-eva lokacija
+            var lokacije = new List<int>();                                       // čvor 8
+            foreach (int id in filteri.Lokacija)                                  // čvor 9
             {
-                spec = new AndSpecification<OglasRadnoMjesto>(
+                if (id > 0                                                        // čvor 10
+                    && !lokacije.Contains(id))                                    // čvor 11
+                    lokacije.Add(id);                                             // čvor 12
+            }
+
+            // Proširenje: zamjena granica plate kad je min > max
+            int? minPlata = filteri.MinBudzet;                                    // čvor 13
+            int? maxPlata = filteri.MaxBudzet;
+            if (minPlata > maxPlata)                                              // čvor 14 (false ako je neka granica null)
+                (minPlata, maxPlata) = (maxPlata, minPlata);                      // čvor 15
+
+            ISpecification<OglasRadnoMjesto> spec =
+                new AktivanSpecification<OglasRadnoMjesto>();                     // čvor 16
+
+            if (kategorije.Any())                                                 // čvor 17
+            {
+                spec = new AndSpecification<OglasRadnoMjesto>(spec,               // čvor 18
+                     new KategorijaOglasSpecification<OglasRadnoMjesto>(kategorije));
+            }
+
+            if (lokacije.Any())                                                   // čvor 19
+            {
+                spec = new AndSpecification<OglasRadnoMjesto>(                    // čvor 20
                     spec,
-                    new MjestoOglasSpecification<OglasRadnoMjesto>(filteri.Lokacija));
+                    new MjestoOglasSpecification<OglasRadnoMjesto>(lokacije));
             }
 
-            if (!string.IsNullOrEmpty(filteri.KljucneRijeci))
+            if (!string.IsNullOrEmpty(filteri.KljucneRijeci))                     // čvor 21
             {
-                var kljuc = new OrSpecification<OglasRadnoMjesto>(
+                var kljuc = new OrSpecification<OglasRadnoMjesto>(                // čvor 22
                     new KljucneRijeciOpisOglasaSpecification<OglasRadnoMjesto>(filteri.KljucneRijeci),
                     new KljucneRijeciNaslovOglasaSpecification<OglasRadnoMjesto>(filteri.KljucneRijeci));
 
@@ -116,45 +142,48 @@ namespace PopravkaBa.Application.Strategies.Implementation
                     kljuc);
             }
 
-            if (int.IsPositive(filteri.GodineIskustva ?? -1))
+            if (int.IsPositive(filteri.GodineIskustva ?? -1))                     // čvor 23 (??), 24 (-1), 25 (IsPositive)
             {
-                spec = new AndSpecification<OglasRadnoMjesto>(
+                spec = new AndSpecification<OglasRadnoMjesto>(                    // čvor 28
                     spec,
                     new GreaterThanOrEqualSpecification<OglasRadnoMjesto, int>(
-                        m => m.MinIskustvo, filteri.GodineIskustva ?? 0));
+                        m => m.MinIskustvo, filteri.GodineIskustva ?? 0));        // čvor 26 (??), 27 (0)
             }
 
-            if (filteri.TipZaposlenja.HasValue)
+            if (filteri.TipZaposlenja.HasValue)                                   // čvor 29
             {
-                spec = new AndSpecification<OglasRadnoMjesto>(
+                spec = new AndSpecification<OglasRadnoMjesto>(                    // čvor 30
                     spec,
                     new VrstaZaposlenjaSpecification<OglasRadnoMjesto>(filteri.TipZaposlenja.Value));
             }
 
             //budzet u oglas radno mjesto predstavlja prihod
-            if (filteri.MinBudzet.HasValue && !filteri.MaxBudzet.HasValue)
-                spec = new AndSpecification<OglasRadnoMjesto>(spec,
+            if (minPlata.HasValue                                                 // čvor 31
+                && !maxPlata.HasValue)                                            // čvor 32
+                spec = new AndSpecification<OglasRadnoMjesto>(spec,               // čvor 33
                            new GreaterThanOrEqualSpecification<OglasRadnoMjesto, int>(
-                               o => o.MaxPrihod, filteri.MinBudzet.Value));
+                               o => o.MaxPrihod, minPlata.Value));
 
-            if (!filteri.MinBudzet.HasValue && filteri.MaxBudzet.HasValue)
-                spec = new AndSpecification<OglasRadnoMjesto>(spec,
+            if (!minPlata.HasValue                                                // čvor 34
+                && maxPlata.HasValue)                                             // čvor 35
+                spec = new AndSpecification<OglasRadnoMjesto>(spec,               // čvor 36
                            new LessThanOrEqualSpecification<OglasRadnoMjesto, int>(
-                               o => o.MinPrihod, filteri.MaxBudzet.Value));
+                               o => o.MinPrihod, maxPlata.Value));
 
-            if (filteri.MinBudzet.HasValue && filteri.MaxBudzet.HasValue)
-                spec = new AndSpecification<OglasRadnoMjesto>(spec,
+            if (minPlata.HasValue                                                 // čvor 37
+                && maxPlata.HasValue)                                             // čvor 38
+                spec = new AndSpecification<OglasRadnoMjesto>(spec,               // čvor 39
                            new PlataSpecification(
-                               filteri.MinBudzet.Value,
-                               filteri.MaxBudzet.Value));
+                               minPlata.Value,
+                               maxPlata.Value));
 
-            var sortiranje = filteri.SortiranjeRadnoMjesto
-                 ?? SortiranjeOglasaRadnoMjesto.MinPrihod_Desc;
+            var sortiranje = filteri.SortiranjeRadnoMjesto                        // čvor 40 (??)
+                 ?? SortiranjeOglasaRadnoMjesto.MinPrihod_Desc;                   // čvor 41
 
-            spec = SortiranjeHelper.ApplyRadnoMjestoSortiranje(spec, sortiranje);
+            spec = SortiranjeHelper.ApplyRadnoMjestoSortiranje(spec, sortiranje); // čvor 42
 
             return spec;
-        }
+        }                                                                         // čvor 43 (izlaz)
         public ISpecification<OglasUsluge>? NapraviUslugeSpec(FilterPretrageDto filteri)
         {
             if (filteri.AktivniTab != "Oglasi za popravke") return null;

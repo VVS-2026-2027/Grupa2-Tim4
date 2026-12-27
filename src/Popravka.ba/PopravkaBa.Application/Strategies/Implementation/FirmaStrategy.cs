@@ -89,21 +89,47 @@ namespace PopravkaBa.Application.Strategies.Implementation
         }
         public ISpecification<OglasRadnoMjesto>? NapraviRadnoMjestoSpec(FilterPretrageDto filteri)
         {
-            if (filteri.AktivniTab != "Oglasi za posao") return null;
+            if (filteri.AktivniTab != "Oglasi za posao")
+                return null;
 
-            ISpecification<OglasRadnoMjesto> spec = new AktivanSpecification<OglasRadnoMjesto>();
-
-            if (filteri.KategorijaId.Any())
+            // Proširenje: izbacivanje nevalidnih (<= 0) i duplih ID-eva kategorija
+            var kategorije = new List<int>();
+            foreach (int id in filteri.KategorijaId)
             {
-                spec = new AndSpecification<OglasRadnoMjesto>(spec,
-                     new KategorijaOglasSpecification<OglasRadnoMjesto>(filteri.KategorijaId));
+                if (id > 0
+                    && !kategorije.Contains(id))
+                    kategorije.Add(id);
             }
 
-            if (filteri.Lokacija.Any())
+            // Proširenje: izbacivanje nevalidnih (<= 0) i duplih ID-eva lokacija
+            var lokacije = new List<int>();
+            foreach (int id in filteri.Lokacija)
+            {
+                if (id > 0
+                    && !lokacije.Contains(id))
+                    lokacije.Add(id);
+            }
+
+            // Proširenje: zamjena granica plate kad je min > max
+            int? minPlata = filteri.MinBudzet;
+            int? maxPlata = filteri.MaxBudzet;
+            if (minPlata > maxPlata)
+                (minPlata, maxPlata) = (maxPlata, minPlata);
+
+            ISpecification<OglasRadnoMjesto> spec =
+                new AktivanSpecification<OglasRadnoMjesto>();
+
+            if (kategorije.Any())
+            {
+                spec = new AndSpecification<OglasRadnoMjesto>(spec,
+                     new KategorijaOglasSpecification<OglasRadnoMjesto>(kategorije));
+            }
+
+            if (lokacije.Any())
             {
                 spec = new AndSpecification<OglasRadnoMjesto>(
                     spec,
-                    new MjestoOglasSpecification<OglasRadnoMjesto>(filteri.Lokacija));
+                    new MjestoOglasSpecification<OglasRadnoMjesto>(lokacije));
             }
 
             if (!string.IsNullOrEmpty(filteri.KljucneRijeci))
@@ -131,22 +157,26 @@ namespace PopravkaBa.Application.Strategies.Implementation
                     spec,
                     new VrstaZaposlenjaSpecification<OglasRadnoMjesto>(filteri.TipZaposlenja.Value));
             }
+
             //budzet u oglas radno mjesto predstavlja prihod
-            if (filteri.MinBudzet.HasValue && !filteri.MaxBudzet.HasValue)
+            if (minPlata.HasValue
+                && !maxPlata.HasValue)
                 spec = new AndSpecification<OglasRadnoMjesto>(spec,
                            new GreaterThanOrEqualSpecification<OglasRadnoMjesto, int>(
-                               o => o.MaxPrihod, filteri.MinBudzet.Value));
+                               o => o.MaxPrihod, minPlata.Value));
 
-            if (!filteri.MinBudzet.HasValue && filteri.MaxBudzet.HasValue)
+            if (!minPlata.HasValue
+                && maxPlata.HasValue)
                 spec = new AndSpecification<OglasRadnoMjesto>(spec,
                            new LessThanOrEqualSpecification<OglasRadnoMjesto, int>(
-                               o => o.MinPrihod, filteri.MaxBudzet.Value));
+                               o => o.MinPrihod, maxPlata.Value));
 
-            if (filteri.MinBudzet.HasValue && filteri.MaxBudzet.HasValue)
+            if (minPlata.HasValue
+                && maxPlata.HasValue)
                 spec = new AndSpecification<OglasRadnoMjesto>(spec,
                            new PlataSpecification(
-                               filteri.MinBudzet.Value,
-                               filteri.MaxBudzet.Value));
+                               minPlata.Value,
+                               maxPlata.Value));
 
             var sortiranje = filteri.SortiranjeRadnoMjesto
                  ?? SortiranjeOglasaRadnoMjesto.MinPrihod_Desc;
@@ -155,6 +185,7 @@ namespace PopravkaBa.Application.Strategies.Implementation
 
             return spec;
         }
+
         public ISpecification<OglasUsluge>? NapraviUslugeSpec(FilterPretrageDto filteri)
         {
             if (filteri.AktivniTab != "Oglasi za popravke") return null;
