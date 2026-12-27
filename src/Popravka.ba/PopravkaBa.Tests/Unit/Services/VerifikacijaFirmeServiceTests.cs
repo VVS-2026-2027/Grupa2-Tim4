@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Threading;
 using System.Threading.Tasks;
 using Moq;
@@ -580,6 +580,75 @@ namespace PopravkaBa.Tests.Unit.Services
                 Times.Once);
 
             _repo.Verify(r => r.SacuvajAsync(), Times.Once);
+        }
+
+
+        // Dodatni White Box testovi historijske verzije V0.
+        [TestMethod]
+        [DataRow(false, false)]
+        [DataRow(true, false)]
+        [DataRow(true, true)]
+        public async Task V0_Odobrenje_FirmaILogotip(bool imaFirmu, bool imaLogo)
+        {
+            Firma? firma = imaFirmu ? new Firma { Slika = "stara.png" } : null;
+            var zahtjev = PostaviZahtjevNaCekanju(1, firma,
+                logotip: imaLogo ? "logo.png" : "",
+                rjesenje: "rjesenje.pdf", poreznoUvjerenje: "porezno.pdf");
+
+            var rezultat = await _servis.ObradiZahtjevAsync0(1, true);
+
+            Assert.AreSame(zahtjev, rezultat);
+            if (firma is not null)
+            {
+                Assert.IsTrue(firma.AdminVerificirao);
+                Assert.AreEqual(imaLogo ? "logo.png" : "stara.png", firma.Slika);
+                Assert.AreEqual("Amar", firma.Ime);
+            }
+            _repo.Verify(r => r.SacuvajAsync(), Times.Once);
+            _storage.Verify(s => s.ObrisiPublic(It.IsAny<string>(), It.IsAny<CancellationToken>()), Times.Never);
+            _storage.Verify(s => s.ObrisiPrivate(It.IsAny<string>(), It.IsAny<CancellationToken>()), Times.Never);
+        }
+
+        [TestMethod]
+        [DataRow(" ", "porezno.pdf")]
+        [DataRow("rjesenje.pdf", " ")]
+        public async Task V0_DokumentSamoRazmaci_VracaNull(string rjesenje, string porezno)
+        {
+            var zahtjev = PostaviZahtjevNaCekanju(1, new Firma(),
+                rjesenje: rjesenje, poreznoUvjerenje: porezno);
+            var rezultat = await _servis.ObradiZahtjevAsync0(1, true);
+            Assert.IsNull(rezultat);
+            Assert.AreEqual(Status.NaCekanju, zahtjev.StatusVerifikacije);
+            _repo.Verify(r => r.SacuvajAsync(), Times.Never);
+        }
+
+        [TestMethod]
+        [DataRow(false, false, false, false, false)]
+        [DataRow(true, false, false, false, false)]
+        [DataRow(false, true, false, false, false)]
+        [DataRow(false, false, true, false, false)]
+        [DataRow(false, false, false, true, false)]
+        [DataRow(false, false, false, false, true)]
+        public async Task V0_Odbijanje_SelektivnoBrisanjeDokumenata(
+            bool imaFirmu, bool logo, bool licenca, bool rjesenje, bool porezno)
+        {
+            Firma? firma = imaFirmu ? new Firma() : null;
+            var zahtjev = PostaviZahtjevNaCekanju(1, firma,
+                logotip: logo ? "logo.png" : "",
+                licenca: licenca ? "licenca.pdf" : "",
+                rjesenje: rjesenje ? "rjesenje.pdf" : "",
+                poreznoUvjerenje: porezno ? "porezno.pdf" : "");
+            var rezultat = await _servis.ObradiZahtjevAsync0(1, false);
+            Assert.AreSame(zahtjev, rezultat);
+            if (firma is not null)
+                Assert.IsFalse(firma.AdminVerificirao);
+            _repo.Verify(r => r.SacuvajAsync(), Times.Once);
+            _storage.Verify(s => s.ObrisiPublic("logo.png", It.IsAny<CancellationToken>()), logo ? Times.Once() : Times.Never());
+            _storage.Verify(s => s.ObrisiPrivate("licenca.pdf", It.IsAny<CancellationToken>()), licenca ? Times.Once() : Times.Never());
+            _storage.Verify(s => s.ObrisiPrivate("rjesenje.pdf", It.IsAny<CancellationToken>()), rjesenje ? Times.Once() : Times.Never());
+            _storage.Verify(s => s.ObrisiPrivate("porezno.pdf", It.IsAny<CancellationToken>()), porezno ? Times.Once() : Times.Never());
+            _storage.Verify(s => s.ObrisiPublic(It.IsAny<string>(), It.IsAny<CancellationToken>()), Times.Exactly(logo ? 1 : 0));
+            _storage.Verify(s => s.ObrisiPrivate(It.IsAny<string>(), It.IsAny<CancellationToken>()), Times.Exactly((licenca ? 1 : 0) + (rjesenje ? 1 : 0) + (porezno ? 1 : 0)));
         }
 
     }
