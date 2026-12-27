@@ -518,60 +518,72 @@ namespace PopravkaBa.Application.Strategies.Implementation
             if (filteri.AktivniTab != TabOglasiZaPosao)
                 return null;
 
-            var kategorije = IzdvojiValidneIdeve(filteri.KategorijaId);
-            var lokacije = IzdvojiValidneIdeve(filteri.Lokacija);
-
-            ISpecification<OglasRadnoMjesto> spec =
-                new AktivanSpecification<OglasRadnoMjesto>();
-
-            if (kategorije.Any())
-            {
-                spec = new AndSpecification<OglasRadnoMjesto>(spec,
-                     new KategorijaOglasSpecification<OglasRadnoMjesto>(kategorije));
-            }
-
-            if (lokacije.Any())
-            {
-                spec = new AndSpecification<OglasRadnoMjesto>(
-                    spec,
-                    new MjestoOglasSpecification<OglasRadnoMjesto>(lokacije));
-            }
-
-            if (!string.IsNullOrEmpty(filteri.KljucneRijeci))
-            {
-                var kljuc = new OrSpecification<OglasRadnoMjesto>(
-                    new KljucneRijeciOpisOglasaSpecification<OglasRadnoMjesto>(filteri.KljucneRijeci),
-                    new KljucneRijeciNaslovOglasaSpecification<OglasRadnoMjesto>(filteri.KljucneRijeci));
-
-                spec = new AndSpecification<OglasRadnoMjesto>(
-                    spec,
-                    kljuc);
-            }
-
-            if (int.IsPositive(filteri.GodineIskustva ?? -1))
-            {
-                spec = new AndSpecification<OglasRadnoMjesto>(
-                    spec,
-                    new GreaterThanOrEqualSpecification<OglasRadnoMjesto, int>(
-                        MinIskustvoIzraz, filteri.GodineIskustva ?? 0));
-            }
-
-            if (filteri.TipZaposlenja.HasValue)
-            {
-                spec = new AndSpecification<OglasRadnoMjesto>(
-                    spec,
-                    new VrstaZaposlenjaSpecification<OglasRadnoMjesto>(filteri.TipZaposlenja.Value));
-            }
-
+            ISpecification<OglasRadnoMjesto> spec = new AktivanSpecification<OglasRadnoMjesto>();
+            spec = DodajUslovKategorije(spec, filteri.KategorijaId);
+            spec = DodajUslovLokacije(spec, filteri.Lokacija);
+            spec = DodajUslovKljucnihRijeci(spec, filteri.KljucneRijeci);
+            spec = DodajUslovIskustva(spec, filteri.GodineIskustva);
+            spec = DodajUslovTipaZaposlenja(spec, filteri.TipZaposlenja);
             spec = DodajUslovPlate(spec, filteri.MinBudzet, filteri.MaxBudzet);
 
-            var sortiranje = filteri.SortiranjeRadnoMjesto
-                 ?? PodrazumijevanoSortiranje;
+            return DodajSortiranje(spec, filteri.SortiranjeRadnoMjesto ?? PodrazumijevanoSortiranje);
+        }
 
-            if (TabelaSortiranja.TryGetValue(sortiranje, out var pravilo))
-                spec = new SortiranjeSpecification<OglasRadnoMjesto>(spec, pravilo.Izraz, pravilo.Silazno);
+        private static ISpecification<OglasRadnoMjesto> DodajUslovKategorije(ISpecification<OglasRadnoMjesto> spec, List<int> kategorije)
+        {
+            var validne = IzdvojiValidneIdeve(kategorije);
+            if (validne.Count == 0)
+                return spec;
 
-            return spec;
+            return new AndSpecification<OglasRadnoMjesto>(spec,
+                new KategorijaOglasSpecification<OglasRadnoMjesto>(validne));
+        }
+
+        private static ISpecification<OglasRadnoMjesto> DodajUslovLokacije(ISpecification<OglasRadnoMjesto> spec, List<int> lokacije)
+        {
+            var validne = IzdvojiValidneIdeve(lokacije);
+            if (validne.Count == 0)
+                return spec;
+
+            return new AndSpecification<OglasRadnoMjesto>(spec,
+                new MjestoOglasSpecification<OglasRadnoMjesto>(validne));
+        }
+
+        private static ISpecification<OglasRadnoMjesto> DodajUslovKljucnihRijeci(ISpecification<OglasRadnoMjesto> spec, string? kljucneRijeci)
+        {
+            if (string.IsNullOrEmpty(kljucneRijeci))
+                return spec;
+
+            return new AndSpecification<OglasRadnoMjesto>(spec,
+                new OrSpecification<OglasRadnoMjesto>(
+                    new KljucneRijeciOpisOglasaSpecification<OglasRadnoMjesto>(kljucneRijeci),
+                    new KljucneRijeciNaslovOglasaSpecification<OglasRadnoMjesto>(kljucneRijeci)));
+        }
+
+        private static ISpecification<OglasRadnoMjesto> DodajUslovIskustva(ISpecification<OglasRadnoMjesto> spec, int? godineIskustva)
+        {
+            if (godineIskustva is not int godine || godine < 0)
+                return spec;
+
+            return new AndSpecification<OglasRadnoMjesto>(spec,
+                new GreaterThanOrEqualSpecification<OglasRadnoMjesto, int>(MinIskustvoIzraz, godine));
+        }
+
+        private static ISpecification<OglasRadnoMjesto> DodajUslovTipaZaposlenja(ISpecification<OglasRadnoMjesto> spec, VrstaZaposlenja? tipZaposlenja)
+        {
+            if (tipZaposlenja is not VrstaZaposlenja tip)
+                return spec;
+
+            return new AndSpecification<OglasRadnoMjesto>(spec,
+                new VrstaZaposlenjaSpecification<OglasRadnoMjesto>(tip));
+        }
+
+        private static ISpecification<OglasRadnoMjesto> DodajSortiranje(ISpecification<OglasRadnoMjesto> spec, SortiranjeOglasaRadnoMjesto sortiranje)
+        {
+            if (!TabelaSortiranja.TryGetValue(sortiranje, out var pravilo))
+                return spec;
+
+            return new SortiranjeSpecification<OglasRadnoMjesto>(spec, pravilo.Izraz, pravilo.Silazno);
         }
 
         // Budžet iz filtera u oglasu za radno mjesto predstavlja platu; granice se zamijene ako je min > max
