@@ -644,6 +644,367 @@ namespace PopravkaBa.Web.Controllers
             return View(vm);
         }
 
+        // Tuning 1: unswitching
+        [NonAction]
+        public async Task<IActionResult> Detalji1(int id)
+        {
+            var oglas = await _facadeService.DajOglasPoId(id);
+            if (oglas is null) return NotFound();
+
+            var trenutniKorisnikId = _userManager.GetUserId(User);
+            var vlasnik = await _userManager.FindByIdAsync(oglas.VlasnikOglasaID);
+
+            // Mapiranje ponuda u DTO
+            var ponudeDto = new List<PonudaDto>();
+            if (oglas.Ponude != null)
+            {
+                foreach (var p in oglas.Ponude)
+                {
+                    var izvUser = await _userManager.FindByIdAsync(p.IzvrsilacID);
+                    ponudeDto.Add(new PonudaDto
+                    {
+                        PonudaId = p.ID,
+                        IzvrsilacId = p.IzvrsilacID,
+                        IzvrsilacUsername = izvUser?.UserName ?? p.IzvrsilacID,
+                        IzvrsilacIme = p.Izvrsilac?.DisplayName ?? "—",
+                        IzvrsilacSlika = p.Izvrsilac?.Slika,
+                        IzvrsilacKategorija = p.Izvrsilac?.Kategorije?.FirstOrDefault()?.Kategorija?.Naziv,
+                        Verificiran = false,
+                        Cijena = p.Cijena,
+                        TipIsplate = p.TipIsplate,
+                        ProsjecnaOcjena = (decimal)(p.Izvrsilac?.ProsjecnaOcjena ?? 0),
+                        BrojRecenzija = p.Izvrsilac?.BrojRecenzija ?? 0,
+                        DatumPocetka = p.DatumPocetkaUsluge,
+                        DatumKraja = p.DatumOcekivanogZavrsetka,
+                        StatusPonude = p.StatusPonude,
+                        Poruka = p.Poruka
+                    });
+                }
+            }
+
+            // Prosječna cijena po kategoriji oglasa (platforma-wide)
+            var kategorijeIds = oglas.Kategorije?.Select(k => k.KategorijaID).ToList() ?? new();
+            decimal? prosjecnaCijenaKategorije = kategorijeIds.Any()
+                ? await _ponudaUslugeService.DajProsjekCijenePoKategorijama(kategorijeIds)
+                : null;
+
+            // Izračunaj razliku od prosjeka: uslov koji ne zavisi od ponude je izvan petlje
+            if (prosjecnaCijenaKategorije.HasValue)
+                foreach (var p in ponudeDto.Where(p => p.Cijena.HasValue))
+                    p.RazlikaOdProsjeka = (decimal)p.Cijena!.Value - prosjecnaCijenaKategorije.Value;
+
+            var vm = new OglasUslugeDetaljiViewModel
+            {
+                OglasId = oglas.OglasID,
+                Naslov = oglas.Naslov,
+                Opis = oglas.Opis,
+                DatumObjave = oglas.DatumObjave,
+                StatusOglasa = oglas.StatusOglasa,
+                Lokacija = oglas.Mjesto?.Naziv,
+                MinBudzet = oglas.MinBudzet,
+                MaxBudzet = oglas.MaxBudzet,
+                Slika = oglas.Slika,
+                Kategorije = oglas.Kategorije?.Select(k => k.Kategorija?.Naziv ?? "").Where(n => n != "").ToList() ?? new(),
+                VlasnikId = oglas.VlasnikOglasaID,
+                VlasnikUsername = vlasnik?.UserName ?? oglas.VlasnikOglasaID,
+                VlasnikDisplayName = oglas.VlasnikOglasa?.DisplayName ?? "—",
+                VlasnikSlika = oglas.VlasnikOglasa?.Slika,
+                Ponude = ponudeDto,
+                ProsjecnaCijenaPonude = prosjecnaCijenaKategorije,
+                JeVlasnik = trenutniKorisnikId == oglas.VlasnikOglasaID
+                                || User.IsInRole("Administrator"),
+                MozeApplicirati = (User.IsInRole("Majstor") || User.IsInRole("Firma"))
+                                  && trenutniKorisnikId != oglas.VlasnikOglasaID,
+                VecApplicirao = oglas.Ponude?.Any(p => p.IzvrsilacID == trenutniKorisnikId) ?? false
+            };
+
+            // Završen posao: da li je vlasnik već ocijenio izvršioca (za poruku umjesto CTA)
+            if (vm.JeVlasnik && oglas.StatusOglasa == Status.Isporuceno && trenutniKorisnikId != null)
+            {
+                var izvrsenaPonuda = oglas.Ponude?.FirstOrDefault(p =>
+                    p.StatusPonude == Status.Isporuceno || p.StatusPonude == Status.Prihvaceno);
+                if (izvrsenaPonuda != null)
+                    vm.VecOcijenjen = !await _recenzijaService.MozeOstavitiRecenziju(trenutniKorisnikId, izvrsenaPonuda.IzvrsilacID);
+            }
+
+            return View(vm);
+        }
+
+        // Tuning 2: jamming (spajanje petlji)
+        [NonAction]
+        public async Task<IActionResult> Detalji2(int id)
+        {
+            var oglas = await _facadeService.DajOglasPoId(id);
+            if (oglas is null) return NotFound();
+
+            var trenutniKorisnikId = _userManager.GetUserId(User);
+            var vlasnik = await _userManager.FindByIdAsync(oglas.VlasnikOglasaID);
+
+            // Prosječna cijena po kategoriji oglasa (platforma-wide)
+            var kategorijeIds = oglas.Kategorije?.Select(k => k.KategorijaID).ToList() ?? new();
+            decimal? prosjecnaCijenaKategorije = kategorijeIds.Any()
+                ? await _ponudaUslugeService.DajProsjekCijenePoKategorijama(kategorijeIds)
+                : null;
+
+            // Mapiranje ponuda u DTO
+            var ponudeDto = new List<PonudaDto>();
+            if (oglas.Ponude != null)
+            {
+                foreach (var p in oglas.Ponude)
+                {
+                    var izvUser = await _userManager.FindByIdAsync(p.IzvrsilacID);
+                    var dto = new PonudaDto
+                    {
+                        PonudaId = p.ID,
+                        IzvrsilacId = p.IzvrsilacID,
+                        IzvrsilacUsername = izvUser?.UserName ?? p.IzvrsilacID,
+                        IzvrsilacIme = p.Izvrsilac?.DisplayName ?? "—",
+                        IzvrsilacSlika = p.Izvrsilac?.Slika,
+                        IzvrsilacKategorija = p.Izvrsilac?.Kategorije?.FirstOrDefault()?.Kategorija?.Naziv,
+                        Verificiran = false,
+                        Cijena = p.Cijena,
+                        TipIsplate = p.TipIsplate,
+                        ProsjecnaOcjena = (decimal)(p.Izvrsilac?.ProsjecnaOcjena ?? 0),
+                        BrojRecenzija = p.Izvrsilac?.BrojRecenzija ?? 0,
+                        DatumPocetka = p.DatumPocetkaUsluge,
+                        DatumKraja = p.DatumOcekivanogZavrsetka,
+                        StatusPonude = p.StatusPonude,
+                        Poruka = p.Poruka
+                    };
+                    // Spojena druga petlja
+                    if (prosjecnaCijenaKategorije.HasValue && p.Cijena.HasValue)
+                        dto.RazlikaOdProsjeka = (decimal)p.Cijena.Value - prosjecnaCijenaKategorije.Value;
+                    ponudeDto.Add(dto);
+                }
+            }
+
+            var vm = new OglasUslugeDetaljiViewModel
+            {
+                OglasId = oglas.OglasID,
+                Naslov = oglas.Naslov,
+                Opis = oglas.Opis,
+                DatumObjave = oglas.DatumObjave,
+                StatusOglasa = oglas.StatusOglasa,
+                Lokacija = oglas.Mjesto?.Naziv,
+                MinBudzet = oglas.MinBudzet,
+                MaxBudzet = oglas.MaxBudzet,
+                Slika = oglas.Slika,
+                Kategorije = oglas.Kategorije?.Select(k => k.Kategorija?.Naziv ?? "").Where(n => n != "").ToList() ?? new(),
+                VlasnikId = oglas.VlasnikOglasaID,
+                VlasnikUsername = vlasnik?.UserName ?? oglas.VlasnikOglasaID,
+                VlasnikDisplayName = oglas.VlasnikOglasa?.DisplayName ?? "—",
+                VlasnikSlika = oglas.VlasnikOglasa?.Slika,
+                Ponude = ponudeDto,
+                ProsjecnaCijenaPonude = prosjecnaCijenaKategorije,
+                JeVlasnik = trenutniKorisnikId == oglas.VlasnikOglasaID
+                                || User.IsInRole("Administrator"),
+                MozeApplicirati = (User.IsInRole("Majstor") || User.IsInRole("Firma"))
+                                  && trenutniKorisnikId != oglas.VlasnikOglasaID,
+                VecApplicirao = oglas.Ponude?.Any(p => p.IzvrsilacID == trenutniKorisnikId) ?? false
+            };
+
+            // Završen posao: da li je vlasnik već ocijenio izvršioca (za poruku umjesto CTA)
+            if (vm.JeVlasnik && oglas.StatusOglasa == Status.Isporuceno && trenutniKorisnikId != null)
+            {
+                var izvrsenaPonuda = oglas.Ponude?.FirstOrDefault(p =>
+                    p.StatusPonude == Status.Isporuceno || p.StatusPonude == Status.Prihvaceno);
+                if (izvrsenaPonuda != null)
+                    vm.VecOcijenjen = !await _recenzijaService.MozeOstavitiRecenziju(trenutniKorisnikId, izvrsenaPonuda.IzvrsilacID);
+            }
+
+            return View(vm);
+        }
+
+        // Tuning 3: eliminacija zajedničkih podizraza
+        [NonAction]
+        public async Task<IActionResult> Detalji3(int id)
+        {
+            var oglas = await _facadeService.DajOglasPoId(id);
+            if (oglas is null) return NotFound();
+
+            var trenutniKorisnikId = _userManager.GetUserId(User);
+            var vlasnikId = oglas.VlasnikOglasaID;
+            var vlasnikOglasa = oglas.VlasnikOglasa;
+            var vlasnik = await _userManager.FindByIdAsync(vlasnikId);
+
+            // Prosječna cijena po kategoriji oglasa (platforma-wide)
+            var kategorijeIds = oglas.Kategorije?.Select(k => k.KategorijaID).ToList() ?? new();
+            decimal? prosjecnaCijenaKategorije = kategorijeIds.Any()
+                ? await _ponudaUslugeService.DajProsjekCijenePoKategorijama(kategorijeIds)
+                : null;
+
+            // Mapiranje ponuda u DTO
+            var ponudeDto = new List<PonudaDto>();
+            if (oglas.Ponude != null)
+            {
+                foreach (var p in oglas.Ponude)
+                {
+                    var izvrsilac = p.Izvrsilac;
+                    var izvUser = await _userManager.FindByIdAsync(p.IzvrsilacID);
+                    var dto = new PonudaDto
+                    {
+                        PonudaId = p.ID,
+                        IzvrsilacId = p.IzvrsilacID,
+                        IzvrsilacUsername = izvUser?.UserName ?? p.IzvrsilacID,
+                        IzvrsilacIme = izvrsilac?.DisplayName ?? "—",
+                        IzvrsilacSlika = izvrsilac?.Slika,
+                        IzvrsilacKategorija = izvrsilac?.Kategorije?.FirstOrDefault()?.Kategorija?.Naziv,
+                        Verificiran = false,
+                        Cijena = p.Cijena,
+                        TipIsplate = p.TipIsplate,
+                        ProsjecnaOcjena = (decimal)(izvrsilac?.ProsjecnaOcjena ?? 0),
+                        BrojRecenzija = izvrsilac?.BrojRecenzija ?? 0,
+                        DatumPocetka = p.DatumPocetkaUsluge,
+                        DatumKraja = p.DatumOcekivanogZavrsetka,
+                        StatusPonude = p.StatusPonude,
+                        Poruka = p.Poruka
+                    };
+                    // Spojena druga petlja
+                    if (prosjecnaCijenaKategorije.HasValue && p.Cijena.HasValue)
+                        dto.RazlikaOdProsjeka = (decimal)p.Cijena.Value - prosjecnaCijenaKategorije.Value;
+                    ponudeDto.Add(dto);
+                }
+            }
+
+            var vm = new OglasUslugeDetaljiViewModel
+            {
+                OglasId = oglas.OglasID,
+                Naslov = oglas.Naslov,
+                Opis = oglas.Opis,
+                DatumObjave = oglas.DatumObjave,
+                StatusOglasa = oglas.StatusOglasa,
+                Lokacija = oglas.Mjesto?.Naziv,
+                MinBudzet = oglas.MinBudzet,
+                MaxBudzet = oglas.MaxBudzet,
+                Slika = oglas.Slika,
+                Kategorije = oglas.Kategorije?.Select(k => k.Kategorija?.Naziv ?? "").Where(n => n != "").ToList() ?? new(),
+                VlasnikId = vlasnikId,
+                VlasnikUsername = vlasnik?.UserName ?? vlasnikId,
+                VlasnikDisplayName = vlasnikOglasa?.DisplayName ?? "—",
+                VlasnikSlika = vlasnikOglasa?.Slika,
+                Ponude = ponudeDto,
+                ProsjecnaCijenaPonude = prosjecnaCijenaKategorije,
+                JeVlasnik = trenutniKorisnikId == vlasnikId
+                                || User.IsInRole("Administrator"),
+                MozeApplicirati = (User.IsInRole("Majstor") || User.IsInRole("Firma"))
+                                  && trenutniKorisnikId != vlasnikId,
+                VecApplicirao = oglas.Ponude?.Any(p => p.IzvrsilacID == trenutniKorisnikId) ?? false
+            };
+
+            // Završen posao: da li je vlasnik već ocijenio izvršioca (za poruku umjesto CTA)
+            if (vm.JeVlasnik && oglas.StatusOglasa == Status.Isporuceno && trenutniKorisnikId != null)
+            {
+                var izvrsenaPonuda = oglas.Ponude?.FirstOrDefault(p =>
+                    p.StatusPonude == Status.Isporuceno || p.StatusPonude == Status.Prihvaceno);
+                if (izvrsenaPonuda != null)
+                    vm.VecOcijenjen = !await _recenzijaService.MozeOstavitiRecenziju(trenutniKorisnikId, izvrsenaPonuda.IzvrsilacID);
+            }
+
+            return View(vm);
+        }
+
+        // Verzija 4: refaktoring verzije 3
+        [NonAction]
+        public async Task<IActionResult> Detalji4(int id)
+        {
+            var oglas = await _facadeService.DajOglasPoId(id);
+            if (oglas is null) return NotFound();
+
+            var korisnikId = _userManager.GetUserId(User);
+            var vlasnik = await _userManager.FindByIdAsync(oglas.VlasnikOglasaID);
+            var prosjek = await DajProsjekKategorija(oglas);
+
+            var vm = new OglasUslugeDetaljiViewModel
+            {
+                OglasId = oglas.OglasID,
+                Naslov = oglas.Naslov,
+                Opis = oglas.Opis,
+                DatumObjave = oglas.DatumObjave,
+                StatusOglasa = oglas.StatusOglasa,
+                Lokacija = oglas.Mjesto?.Naziv,
+                MinBudzet = oglas.MinBudzet,
+                MaxBudzet = oglas.MaxBudzet,
+                Slika = oglas.Slika,
+                Kategorije = DajNaziveKategorija(oglas),
+                VlasnikId = oglas.VlasnikOglasaID,
+                VlasnikUsername = vlasnik?.UserName ?? oglas.VlasnikOglasaID,
+                VlasnikDisplayName = oglas.VlasnikOglasa?.DisplayName ?? "—",
+                VlasnikSlika = oglas.VlasnikOglasa?.Slika,
+                Ponude = await MapirajPonude(oglas.Ponude, prosjek),
+                ProsjecnaCijenaPonude = prosjek,
+                JeVlasnik = JeVlasnikIliAdmin(oglas.VlasnikOglasaID, korisnikId),
+                MozeApplicirati = SmijeSeApplicirati(oglas.VlasnikOglasaID, korisnikId),
+                VecApplicirao = oglas.Ponude?.Any(p => p.IzvrsilacID == korisnikId) ?? false
+            };
+
+            if (vm.JeVlasnik && oglas.StatusOglasa == Status.Isporuceno && korisnikId != null)
+                vm.VecOcijenjen = await JeVecOcijenjen(oglas.Ponude, korisnikId);
+
+            return View(vm);
+        }
+
+        private static List<string> DajNaziveKategorija(OglasUsluge oglas) =>
+            oglas.Kategorije?.Select(k => k.Kategorija?.Naziv ?? "").Where(n => n != "").ToList() ?? new();
+
+        private async Task<decimal?> DajProsjekKategorija(OglasUsluge oglas)
+        {
+            var ids = oglas.Kategorije?.Select(k => k.KategorijaID).ToList() ?? new();
+            return ids.Any() ? await _ponudaUslugeService.DajProsjekCijenePoKategorijama(ids) : null;
+        }
+
+        private async Task<List<PonudaDto>> MapirajPonude(IEnumerable<PonudaUsluge>? ponude, decimal? prosjek)
+        {
+            var rezultat = new List<PonudaDto>();
+            if (ponude == null) return rezultat;
+
+            foreach (var p in ponude)
+            {
+                var korisnik = await _userManager.FindByIdAsync(p.IzvrsilacID);
+                rezultat.Add(MapirajPonudu(p, korisnik, prosjek));
+            }
+            return rezultat;
+        }
+
+        private static PonudaDto MapirajPonudu(PonudaUsluge p, ApplicationUser? korisnik, decimal? prosjek)
+        {
+            var izvrsilac = p.Izvrsilac;
+            return new PonudaDto
+            {
+                PonudaId = p.ID,
+                IzvrsilacId = p.IzvrsilacID,
+                IzvrsilacUsername = korisnik?.UserName ?? p.IzvrsilacID,
+                IzvrsilacIme = izvrsilac?.DisplayName ?? "—",
+                IzvrsilacSlika = izvrsilac?.Slika,
+                IzvrsilacKategorija = izvrsilac?.Kategorije?.FirstOrDefault()?.Kategorija?.Naziv,
+                Verificiran = false,
+                Cijena = p.Cijena,
+                TipIsplate = p.TipIsplate,
+                ProsjecnaOcjena = izvrsilac?.ProsjecnaOcjena ?? 0,
+                BrojRecenzija = izvrsilac?.BrojRecenzija ?? 0,
+                DatumPocetka = p.DatumPocetkaUsluge,
+                DatumKraja = p.DatumOcekivanogZavrsetka,
+                StatusPonude = p.StatusPonude,
+                Poruka = p.Poruka,
+                // null ako nema cijene ili prosjeka
+                RazlikaOdProsjeka = p.Cijena - prosjek
+            };
+        }
+
+        private bool JeVlasnikIliAdmin(string vlasnikId, string? korisnikId) =>
+            korisnikId == vlasnikId || User.IsInRole("Administrator");
+
+        private bool SmijeSeApplicirati(string vlasnikId, string? korisnikId) =>
+            (User.IsInRole("Majstor") || User.IsInRole("Firma")) && korisnikId != vlasnikId;
+
+        private async Task<bool> JeVecOcijenjen(IEnumerable<PonudaUsluge>? ponude, string korisnikId)
+        {
+            var izvrsena = ponude?.FirstOrDefault(p =>
+                p.StatusPonude == Status.Isporuceno || p.StatusPonude == Status.Prihvaceno);
+            if (izvrsena == null) return false;
+
+            return !await _recenzijaService.MozeOstavitiRecenziju(korisnikId, izvrsena.IzvrsilacID);
+        }
+
         public async Task<IActionResult> ObjaviOglas()
         {
             ViewBag.Kategorije = await _facadeService.DajSveKategorije();

@@ -4,4 +4,5 @@
   <Project Path="PopravkaBa.Tests/PopravkaBa.Tests.csproj" />
   <Project Path="PopravkaBa.Web/PopravkaBa.Web.csproj" />
   <Project Path="PopravkaBa.Application/PopravkaBa.Application.csproj" />
+  <Project Path="PopravkaBa.Benchmark/PopravkaBa.Benchmark.csproj" />
 </Solution>
