@@ -534,11 +534,7 @@ namespace PopravkaBa.Application.Strategies.Implementation
                         string rijec = tekst.Substring(pocetak, duzina);
 
                         iskoristene[brojRijeci] = rijec;          // sentinel na prvom slobodnom mjestu
-                        int j = 0;
-                        while (!string.Equals(iskoristene[j], rijec, StringComparison.OrdinalIgnoreCase))
-                            j++;
-
-                        if (j == brojRijeci)                      // pronađen tek sentinel -> nova riječ
+                        if (!VecIskoristena(iskoristene, brojRijeci, rijec))
                         {
                             var kljuc = new OrSpecification<OglasUsluge>(
                                 new KljucneRijeciOpisOglasaSpecification<OglasUsluge>(rijec),
@@ -586,6 +582,18 @@ namespace PopravkaBa.Application.Strategies.Implementation
             spec = SortiranjeHelper.ApplyUslugeSortiranje(spec, sortiranje);
 
             return spec;
+        }
+
+        // Da li je riječ već iskorištena među prvih brojIskoristenih riječi.
+        // Pretpostavlja da je riječ upisana na mjesto brojIskoristenih (sentinel),
+        // pa petlja pretrage ima samo jedan test (jednakost).
+        private static bool VecIskoristena(string[] iskoristene, int brojIskoristenih, string rijec)
+        {
+            int indeks = 0;
+            while (!string.Equals(iskoristene[indeks], rijec, StringComparison.OrdinalIgnoreCase))
+                indeks++;
+
+            return indeks < brojIskoristenih;
         }
 
     }
