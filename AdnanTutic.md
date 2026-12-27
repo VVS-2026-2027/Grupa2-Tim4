@@ -31,7 +31,7 @@ Ručni proračun: N = 29, E = 42, P = 14, R = 15 (sa vanjskom regijom).
 ### 1.2. Kontrolni graf i IDE Code Metrics
 ![Kontrolni graf V0](dodatak_izvjestaju/AdnanTutic/23_Kontrolni_Graf.png)
 
-[Code Metrics – XML izvoz](dodatak_izvjestaju/AdnanTutic/02_Extended_Metrics.xml) (screenshot IDE alata nije potvrđen).
+[Code Metrics – XML izvoz](dodatak_izvjestaju/AdnanTutic/02_Extended_Metrics.xml) 
 
 Čvorovi odluke: 2, 4, 5, 7, 8, 10, 12, 13, 15, 19, 20, 22, 24 i 26 (D1–D14 redom); čvor 3 je povrat null, a 29 virtualni izlaz. L(x,y) označava ishode provjere dva dokumenta u petlji.
 
