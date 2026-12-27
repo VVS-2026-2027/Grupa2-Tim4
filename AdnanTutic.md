@@ -112,9 +112,9 @@ U tabeli je prikazan reprezentativan izbor testova, a puni skup testova nalazi s
 
 **Regresijski testovi:** 58/58 uspješnih; 0 neuspješnih, 0 preskočenih. **Code Coverage** je izmjeren po svakoj verziji u Cobertura izvještaju.
 
-![Rezultat regresijskih testova](dodatak_izvjestaju/AdnanTutic/34_Regresijski_Testovi.png)
+![Rezultat regresijskih testova](dodatak_izvjestaju/AdnanTutic/regreesijski_testovi.png)
 
-![Pokrivenost pet verzija](dodatak_izvjestaju/AdnanTutic/36_Regresijski_Coverage_Results.png)
+![Pokrivenost pet verzija](dodatak_izvjestaju/AdnanTutic/Regresijski_Coverage_Results.png)
 
 | Metoda | Line Coverage | Branch Coverage |
 | :--- | ---: | ---: |
