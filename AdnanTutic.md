@@ -32,7 +32,30 @@ Izvorna metoda već je imala ciklomatsku kompleksnost **11**, ali nije sadržava
 | **Indeks održavanja (MI)** | – | **45** | Visual Studio skala 0–100. |
 | **Dubina nasljeđivanja / Coupling** | – | **9** | Izmjeren class coupling, ne dubina nasljeđivanja. |
 
-Za jedinstven graf toka izvođenja: **V(G) = π + 1 = 14 + 1 = 15**; ekvivalentno **V(G) = E − N + 2 = 15** (jedna povezana komponenta). Ručni proračun izveden je brojanjem odluka. U kodu ima 12 `if` odluka, jedna `foreach` odluka i jedan dodatni `||` uslov, što opet daje 15.
+#### Ručni proračun McCabe metrike na tri načina
+
+Na osnovu kontrolnog grafa proširene metode V0:
+
+- Broj čvorova (N): 29
+- Broj grana (E): 42
+- Broj predikatnih čvorova (P): 14
+- Broj regija (R): 15, uključujući vanjsku regiju.
+
+**1. Preko broja grana i čvorova:**
+
+V(G) = E - N + 2 = 42 - 29 + 2 = 15
+
+**2. Preko predikatnih čvorova:**
+
+V(G) = P + 1 = 14 + 1 = 15
+
+Predikatni čvorovi su: 2, 4, 5, 7, 8, 10, 12, 13, 15, 19, 20, 22, 24 i 26.
+
+**3. Preko broja regija:**
+
+V(G) = R = 15
+
+Sva tri načina daju rezultat 15, što se poklapa sa rezultatom Visual Studio Code Metrics alata.
 
 ### 1.2. Kontrolni graf i IDE Code Metrics
 
