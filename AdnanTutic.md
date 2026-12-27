@@ -157,7 +157,7 @@ Ranije izvršeni regresijski testovi (prije dopune): 58/58 uspješnih; 0 neuspje
 
 ![Rezultat regresijskih testova](dodatak_izvjestaju/AdnanTutic/regresijski_testovi.png)
 
-![Pokrivenost pet verzija](dodatak_izvjestaju/AdnanTutic/Regresijski_Coverage_Results.png)
+![Pokrivenost pet verzija](dodatak_izvjestaju/AdnanTutic/Detaljni_dokazi/Regresijski_Coverage_Results.png)
 
 | Metoda | Line Coverage | Branch Coverage |
 | --- | --- | --- |
@@ -166,7 +166,7 @@ Ranije izvršeni regresijski testovi (prije dopune): 58/58 uspješnih; 0 neuspje
 | ObradiZahtjevAsync2 | 96,77% | 96,15% |
 | ObradiZahtjevAsync3 | 97,29% | 96,15% |
 | ObradiZahtjevAsync (finalna) | 100% | 100% |
-[35_Regresijski_Coverage.xml](dodatak_izvjestaju/AdnanTutic/35_Regresijski_Coverage.xml) – rezultat ranijeg dokumentovanog pokretanja; ukupna pokrivenost aplikacije nije 100%.
+[35_Regresijski_Coverage.xml](dodatak_izvjestaju/AdnanTutic/Detaljni_dokazi/35_Regresijski_Coverage.xml) – rezultat ranijeg dokumentovanog pokretanja; ukupna pokrivenost aplikacije nije 100%.
 
 ## 3. Code Tuning (Optimizacija performansi)
 Alat korišten za mjerenje: Stopwatch.GetTimestamp() i GC.GetAllocatedBytesForCurrentThread(); 1.000 warm-up + 100.000 mjerenih izvršavanja po verziji, konfiguracija Release, .NET 8.0, MSTest + Moq. Ulaz je isti uspješni scenarij odobravanja; mjeri se procesiranje s mock repozitorijem/skladištem, a ne produkcijski I/O. Nisu dokumentovane 3–5 nezavisne serije pod identičnim uslovima.
@@ -183,7 +183,7 @@ Uporedno mjerenje svih verzija:
 
 ![Uporedne performanse](dodatak_izvjestaju/AdnanTutic/27_Comparative_Performance.png)
 
-Raniji pojedinačni izvještaji dostupni su kao [V0](dodatak_izvjestaju/AdnanTutic/04_Baseline_Performance.png), [V1](dodatak_izvjestaju/AdnanTutic/05_Tuning1_Performance.png), [V2](dodatak_izvjestaju/AdnanTutic/08_Tuning2_Performance.png), [V3](dodatak_izvjestaju/AdnanTutic/11_Tuning3_Performance.png) i [finalna metoda](dodatak_izvjestaju/AdnanTutic/15_Refactoring_Performance.png). Vrijednosti se razlikuju jer mjerenja nisu identična; za međusobno poređenje koristi se jedna zajednička serija iz tabele.
+Raniji pojedinačni izvještaji dostupni su kao [V0](dodatak_izvjestaju/AdnanTutic/Detaljni_dokazi/04_Baseline_Performance.png), [V1](dodatak_izvjestaju/AdnanTutic/Detaljni_dokazi/05_Tuning1_Performance.png), [V2](dodatak_izvjestaju/AdnanTutic/Detaljni_dokazi/08_Tuning2_Performance.png), [V3](dodatak_izvjestaju/AdnanTutic/Detaljni_dokazi/11_Tuning3_Performance.png) i [finalna metoda](dodatak_izvjestaju/AdnanTutic/Detaljni_dokazi/15_Refactoring_Performance.png). Vrijednosti se razlikuju jer mjerenja nisu identična; za međusobno poređenje koristi se jedna zajednička serija iz tabele.
 
 ### 3.2. Diskusija (Performanse vs. Kvalitet koda)
 Git commit hash sa implementiranim promjenama: 1d969df (V3), zatim zasebno 7ede0f0 (refaktoring).
@@ -213,7 +213,7 @@ Screenshot finalnog stanja Code Metrics alata:
 
 ![Finalno Code Metrics stanje](dodatak_izvjestaju/AdnanTutic/16_Refactoring_Metrics.png)
 
-[Direktni XML dokaz finalnih metrika](dodatak_izvjestaju/AdnanTutic/17_Refactoring_Metrics.xml).
+[Direktni XML dokaz finalnih metrika](dodatak_izvjestaju/AdnanTutic/Detaljni_dokazi/17_Refactoring_Metrics.xml).
 
 ### 4.3. Zaključak o refaktoringu
 Refaktoring je podijelio dugu metodu na manje cjeline, bez namjerne promjene poslovnog ponašanja. CC glavne metode smanjen je sa 14 na 6, a MI porastao sa 46 na 64; time je čitljivost glavne metode poboljšana. U uporednom mjerenju refaktorisana metoda izvršavala se prosječno 2,2108 µs uz 1680 B alokacija po pozivu, ali rezultat važi za mjerene mock uslove.
@@ -240,4 +240,4 @@ Svi dodatni testni slučajevi uspješno su izvršeni.
 Prošireno testiranje obuhvata dodatne kombinacije dokumentacije,
 postojanja firme i selektivnog brisanja dokumenata.
 
-- [Novi Code Coverage XML](dodatak_izvjestaju/AdnanTutic/38_Prosireni_Regresijski_Coverage.xml)
+- [Novi Code Coverage XML](dodatak_izvjestaju/AdnanTutic/Detaljni_dokazi/38_Prosireni_Regresijski_Coverage.xml)
