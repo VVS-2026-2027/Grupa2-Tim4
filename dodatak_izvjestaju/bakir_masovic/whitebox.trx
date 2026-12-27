@@ -1,0 +1,303 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="60853007-f64f-4c54-8ff4-00163b05b467" name="Berin@DESKTOP-P2BS4IK 2026-12-27 12:32:46" runUser="DESKTOP-P2BS4IK\Berin" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-27T12:32:46.7055771+01:00" queuing="2026-12-27T12:32:46.7055781+01:00" start="2026-12-27T12:32:24.0056256+01:00" finish="2026-12-27T12:32:48.2533177+01:00" />
+  <TestSettings name="default" id="cd13c1d0-aa6e-45b9-8f0f-5008d8b27c73">
+    <Deployment runDeploymentRoot="Berin_DESKTOP-P2BS4IK_2026-12-27_12_32_46" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="51a433dc-3cc1-46c7-819c-14c22a0b865e" testId="88998d31-ddb1-d994-66ea-971f7db9f352" testName="Detalji_NemaOglasa_VracaNotFound" computerName="DESKTOP-P2BS4IK" duration="00:00:00.0237395" startTime="2026-12-27T12:32:46.6224658+01:00" endTime="2026-12-27T12:32:46.6633061+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="51a433dc-3cc1-46c7-819c-14c22a0b865e" />
+    <UnitTestResult executionId="8d42e7f4-abff-4773-9f79-3e4237c7f94b" testId="7f61f135-ab65-4e88-15f7-25b294aba26c" testName="Detalji_BrojPonuda_SveSuMapiraneSaRazlikom (5)" computerName="DESKTOP-P2BS4IK" duration="00:00:00.0007823" startTime="2026-12-27T12:32:46.7029234+01:00" endTime="2026-12-27T12:32:46.7038457+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="8d42e7f4-abff-4773-9f79-3e4237c7f94b" />
+    <UnitTestResult executionId="5a8525e0-d47f-4146-8df5-226d16a0bf3d" testId="4593c478-6caf-3a3c-b323-bff89ded815d" testName="Detalji_BrojPonuda_SveSuMapiraneSaRazlikom (1)" computerName="DESKTOP-P2BS4IK" duration="00:00:00.0327852" startTime="2026-12-27T12:32:46.6221321+01:00" endTime="2026-12-27T12:32:46.6711294+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="5a8525e0-d47f-4146-8df5-226d16a0bf3d" />
+    <UnitTestResult executionId="3c033a8b-388e-4e8a-a295-0813b45fc7cc" testId="884d66a7-9088-ce6c-3fb7-095c85c2071d" testName="Detalji_BrojPonuda_SveSuMapiraneSaRazlikom (1)" computerName="DESKTOP-P2BS4IK" duration="00:00:00.0025330" startTime="2026-12-27T12:32:46.7011101+01:00" endTime="2026-12-27T12:32:46.7038503+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="3c033a8b-388e-4e8a-a295-0813b45fc7cc" />
+    <UnitTestResult executionId="aaec3006-1633-4e4b-98ea-a30ebe8f93be" testId="481ab391-c0d2-7321-ed91-491d4a64a62b" testName="Detalji_BrojPonuda_SveSuMapiraneSaRazlikom (1)" computerName="DESKTOP-P2BS4IK" duration="00:00:00.0014496" startTime="2026-12-27T12:32:46.7105698+01:00" endTime="2026-12-27T12:32:46.7121335+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="aaec3006-1633-4e4b-98ea-a30ebe8f93be" />
+    <UnitTestResult executionId="7cb42d05-1e14-4de1-bbdf-56969c03af53" testId="86f147a0-657b-a208-4f2d-a1a2e83e389d" testName="Detalji_BrojPonuda_SveSuMapiraneSaRazlikom (1)" computerName="DESKTOP-P2BS4IK" duration="00:00:00.0002641" startTime="2026-12-27T12:32:46.6755560+01:00" endTime="2026-12-27T12:32:46.6759558+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="7cb42d05-1e14-4de1-bbdf-56969c03af53" />
+    <UnitTestResult executionId="eef9952c-c0da-4ea3-ba6f-0165ee82573d" testId="d1f3b385-f2ba-f320-7fa9-46cb0f24cbf9" testName="Detalji_NemaOglasa_VracaNotFound" computerName="DESKTOP-P2BS4IK" duration="00:00:00.0016750" startTime="2026-12-27T12:32:46.7052708+01:00" endTime="2026-12-27T12:32:46.7071470+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="eef9952c-c0da-4ea3-ba6f-0165ee82573d" />
+    <UnitTestResult executionId="e6f431ef-89dd-4d96-90f4-4fa20c6cafc1" testId="803f6ca9-6cd2-0c35-5889-ecf56b39d437" testName="Detalji_BrojPonuda_SveSuMapiraneSaRazlikom (5)" computerName="DESKTOP-P2BS4IK" duration="00:00:00.0000944" startTime="2026-12-27T12:32:46.6760237+01:00" endTime="2026-12-27T12:32:46.6762492+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="e6f431ef-89dd-4d96-90f4-4fa20c6cafc1" />
+    <UnitTestResult executionId="e35e275e-b70e-4a1e-9342-92c08484224f" testId="d89dc2c5-6a3a-f59a-d691-b955e836933e" testName="Detalji_BrojPonuda_SveSuMapiraneSaRazlikom (2)" computerName="DESKTOP-P2BS4IK" duration="00:00:00.0327824" startTime="2026-12-27T12:32:46.6248106+01:00" endTime="2026-12-27T12:32:46.6711207+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="e35e275e-b70e-4a1e-9342-92c08484224f" />
+    <UnitTestResult executionId="f4d942ec-79cd-4d63-b1a0-a143b9164a09" testId="f8070a9f-4855-d5dd-3ead-f14346536528" testName="Detalji_PonudeIKategorijeNull_VracaPrazneListe" computerName="DESKTOP-P2BS4IK" duration="00:00:00.0001762" startTime="2026-12-27T12:32:46.7035000+01:00" endTime="2026-12-27T12:32:46.7038039+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="f4d942ec-79cd-4d63-b1a0-a143b9164a09" />
+    <UnitTestResult executionId="26251e8b-dd93-494d-a98d-6b811ea9daab" testId="38445be8-f277-dbcf-9e12-1545175bb5b4" testName="Detalji_BrojPonuda_SveSuMapiraneSaRazlikom (5)" computerName="DESKTOP-P2BS4IK" duration="00:00:00.0327708" startTime="2026-12-27T12:32:46.6252327+01:00" endTime="2026-12-27T12:32:46.6711003+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="26251e8b-dd93-494d-a98d-6b811ea9daab" />
+    <UnitTestResult executionId="4858cf99-c29e-4c84-8dc7-dfd83826e3fd" testId="d800aa38-b523-232f-4edf-318a080a579f" testName="Detalji_BrojPonuda_SveSuMapiraneSaRazlikom (0)" computerName="DESKTOP-P2BS4IK" duration="00:00:00.0002115" startTime="2026-12-27T12:32:46.6845163+01:00" endTime="2026-12-27T12:32:46.6848996+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="4858cf99-c29e-4c84-8dc7-dfd83826e3fd" />
+    <UnitTestResult executionId="9a229807-c934-4f89-8d05-eefef58b7fd7" testId="1afff9c1-6604-73f2-b2d6-2b300493e592" testName="Detalji_BrojPonuda_SveSuMapiraneSaRazlikom (2)" computerName="DESKTOP-P2BS4IK" duration="00:00:00.0002301" startTime="2026-12-27T12:32:46.6906142+01:00" endTime="2026-12-27T12:32:46.6910815+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="9a229807-c934-4f89-8d05-eefef58b7fd7" />
+    <UnitTestResult executionId="94b23c0f-89b2-45e4-8ca5-0e4999153f7b" testId="eb5e5efc-1594-38d1-55f3-c2932b487e4d" testName="Detalji_BrojPonuda_SveSuMapiraneSaRazlikom (5)" computerName="DESKTOP-P2BS4IK" duration="00:00:00.0001274" startTime="2026-12-27T12:32:46.7119708+01:00" endTime="2026-12-27T12:32:46.7122306+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="94b23c0f-89b2-45e4-8ca5-0e4999153f7b" />
+    <UnitTestResult executionId="ec45c756-f45c-45c5-bf7e-0d88946662c8" testId="c143a380-3d33-c7f2-59fc-c81d87763db3" testName="Detalji_BezProsjekaIliCijene_RazlikaJeNull (True,False)" computerName="DESKTOP-P2BS4IK" duration="00:00:00.0004565" startTime="2026-12-27T12:32:46.6941882+01:00" endTime="2026-12-27T12:32:46.6947764+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="ec45c756-f45c-45c5-bf7e-0d88946662c8" />
+    <UnitTestResult executionId="3db94360-24d8-443f-8053-675ee9e8465c" testId="8dc0a6e3-e034-dfb6-0851-c045a88df918" testName="Detalji_BezProsjekaIliCijene_RazlikaJeNull (True,False)" computerName="DESKTOP-P2BS4IK" duration="00:00:00.0003024" startTime="2026-12-27T12:32:46.7131817+01:00" endTime="2026-12-27T12:32:46.7135922+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="3db94360-24d8-443f-8053-675ee9e8465c" />
+    <UnitTestResult executionId="b5ce8e75-090b-4220-9301-6012ef902926" testId="aad61a00-86b7-f5b8-b8da-da93270164a0" testName="Detalji_NemaOglasa_VracaNotFound" computerName="DESKTOP-P2BS4IK" duration="00:00:00.0025469" startTime="2026-12-27T12:32:46.6854294+01:00" endTime="2026-12-27T12:32:46.6881505+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="b5ce8e75-090b-4220-9301-6012ef902926" />
+    <UnitTestResult executionId="71b461d0-24ee-4d38-9d95-196121c663bd" testId="182d1394-427c-a265-40f8-e2d1a728e553" testName="Detalji_BezProsjekaIliCijene_RazlikaJeNull (False,True)" computerName="DESKTOP-P2BS4IK" duration="00:00:00.0327661" startTime="2026-12-27T12:32:46.6210837+01:00" endTime="2026-12-27T12:32:46.6705643+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="71b461d0-24ee-4d38-9d95-196121c663bd" />
+    <UnitTestResult executionId="4066a7f9-aec9-40f7-8dbf-ab745636dd8c" testId="9e75fa2f-4824-215d-c573-a013a8c8eb77" testName="Detalji_BezProsjekaIliCijene_RazlikaJeNull (True,False)" computerName="DESKTOP-P2BS4IK" duration="00:00:00.0001467" startTime="2026-12-27T12:32:46.6850354+01:00" endTime="2026-12-27T12:32:46.6853476+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="4066a7f9-aec9-40f7-8dbf-ab745636dd8c" />
+    <UnitTestResult executionId="429cc0d4-a58a-456e-a310-fe4b0a9c0bb7" testId="4702276f-ccc1-c026-b147-33d70c8db7c6" testName="Detalji_BrojPonuda_SveSuMapiraneSaRazlikom (0)" computerName="DESKTOP-P2BS4IK" duration="00:00:00.0028148" startTime="2026-12-27T12:32:46.7006296+01:00" endTime="2026-12-27T12:32:46.7038095+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="429cc0d4-a58a-456e-a310-fe4b0a9c0bb7" />
+    <UnitTestResult executionId="c8c0edab-7841-47bd-bc3d-7c91edcc4e90" testId="9f8180ba-fbdf-5cfb-5d16-f21fb097b763" testName="Detalji_BezProsjekaIliCijene_RazlikaJeNull (False,True)" computerName="DESKTOP-P2BS4IK" duration="00:00:00.0000774" startTime="2026-12-27T12:32:46.7123877+01:00" endTime="2026-12-27T12:32:46.7125896+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="c8c0edab-7841-47bd-bc3d-7c91edcc4e90" />
+    <UnitTestResult executionId="c78512ad-ae2b-4f5c-8982-5f6850c39121" testId="40db05a7-ee91-72f2-2995-7a10584c12af" testName="Detalji_BezProsjekaIliCijene_RazlikaJeNull (False,True)" computerName="DESKTOP-P2BS4IK" duration="00:00:00.0000938" startTime="2026-12-27T12:32:46.7044784+01:00" endTime="2026-12-27T12:32:46.7047353+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="c78512ad-ae2b-4f5c-8982-5f6850c39121" />
+    <UnitTestResult executionId="22f9029a-e905-4914-802c-b698cbd8f515" testId="ac87b363-fc8a-f186-70ca-efcae2ddbabd" testName="Detalji_PonudeIKategorijeNull_VracaPrazneListe" computerName="DESKTOP-P2BS4IK" duration="00:00:00.0019505" startTime="2026-12-27T12:32:46.6861820+01:00" endTime="2026-12-27T12:32:46.6882232+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="22f9029a-e905-4914-802c-b698cbd8f515" />
+    <UnitTestResult executionId="aa32bcb1-a6dd-4ca6-9bf2-2b52239ce7d7" testId="bdd88d86-effa-2410-0c03-25d75ede3629" testName="Detalji_BezProsjekaIliCijene_RazlikaJeNull (False,True)" computerName="DESKTOP-P2BS4IK" duration="00:00:00.0000947" startTime="2026-12-27T12:32:46.6934581+01:00" endTime="2026-12-27T12:32:46.6936889+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="aa32bcb1-a6dd-4ca6-9bf2-2b52239ce7d7" />
+    <UnitTestResult executionId="ec71434c-2830-44f7-9618-cf25b7e8a96b" testId="7983671d-d00a-d7e3-a77d-f92bb55842d0" testName="Detalji_BrojPonuda_SveSuMapiraneSaRazlikom (5)" computerName="DESKTOP-P2BS4IK" duration="00:00:00.0001393" startTime="2026-12-27T12:32:46.6911084+01:00" endTime="2026-12-27T12:32:46.6914806+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="ec71434c-2830-44f7-9618-cf25b7e8a96b" />
+    <UnitTestResult executionId="02b69357-2f30-4bdd-a235-b2c96a998752" testId="148d8f94-6548-ef76-e928-b9eeeac60ed7" testName="Detalji_BezProsjekaIliCijene_RazlikaJeNull (False,True)" computerName="DESKTOP-P2BS4IK" duration="00:00:00.0003913" startTime="2026-12-27T12:32:46.6858847+01:00" endTime="2026-12-27T12:32:46.6864259+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="02b69357-2f30-4bdd-a235-b2c96a998752" />
+    <UnitTestResult executionId="9306120d-4bfc-4638-865a-a47f03712355" testId="c631ba01-55cf-19b9-e530-cd285bd2e5e5" testName="Detalji_BrojPonuda_SveSuMapiraneSaRazlikom (1000)" computerName="DESKTOP-P2BS4IK" duration="00:00:00.0008948" startTime="2026-12-27T12:32:46.7128175+01:00" endTime="2026-12-27T12:32:46.7147150+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="9306120d-4bfc-4638-865a-a47f03712355" />
+    <UnitTestResult executionId="4904deba-1ebd-4cf1-8e76-656fe931df09" testId="472d58f2-ca47-4ad7-0ba9-81b8693075a3" testName="Detalji_NemaOglasa_VracaNotFound" computerName="DESKTOP-P2BS4IK" duration="00:00:00.0237606" startTime="2026-12-27T12:32:46.6261363+01:00" endTime="2026-12-27T12:32:46.6633049+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="4904deba-1ebd-4cf1-8e76-656fe931df09" />
+    <UnitTestResult executionId="743101d6-b7e5-4f76-b858-e5d296e7b338" testId="65c9f89b-111d-aaf2-ac52-7d37eb702581" testName="Detalji_BrojPonuda_SveSuMapiraneSaRazlikom (0)" computerName="DESKTOP-P2BS4IK" duration="00:00:00.0003032" startTime="2026-12-27T12:32:46.6883733+01:00" endTime="2026-12-27T12:32:46.6888203+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="743101d6-b7e5-4f76-b858-e5d296e7b338" />
+    <UnitTestResult executionId="e53aadc7-330c-4da9-8bd9-e2348061c699" testId="6b21bd95-cc91-359b-d074-fdd0c60fea83" testName="Detalji_BrojPonuda_SveSuMapiraneSaRazlikom (2)" computerName="DESKTOP-P2BS4IK" duration="00:00:00.0009083" startTime="2026-12-27T12:32:46.7110946+01:00" endTime="2026-12-27T12:32:46.7121391+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="e53aadc7-330c-4da9-8bd9-e2348061c699" />
+    <UnitTestResult executionId="53253381-d3c5-47a7-b696-488be1126384" testId="b5b9cc79-f1fc-1c43-6ed1-40d3b8e5b7c5" testName="Detalji_BrojPonuda_SveSuMapiraneSaRazlikom (1)" computerName="DESKTOP-P2BS4IK" duration="00:00:00.0014033" startTime="2026-12-27T12:32:46.6869908+01:00" endTime="2026-12-27T12:32:46.6885065+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="53253381-d3c5-47a7-b696-488be1126384" />
+    <UnitTestResult executionId="5e80ed17-f235-4985-9da6-eed61ba0a34c" testId="45b6262a-09db-e036-70fa-1e15cfeda415" testName="Detalji_BrojPonuda_SveSuMapiraneSaRazlikom (1000)" computerName="DESKTOP-P2BS4IK" duration="00:00:00.0011383" startTime="2026-12-27T12:32:46.6839799+01:00" endTime="2026-12-27T12:32:46.6853768+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="5e80ed17-f235-4985-9da6-eed61ba0a34c" />
+    <UnitTestResult executionId="4750281e-1b3b-4dda-ba16-18fc3aaf7250" testId="334d04dd-4771-0057-c94f-a9fde34c02d0" testName="Detalji_BrojPonuda_SveSuMapiraneSaRazlikom (1000)" computerName="DESKTOP-P2BS4IK" duration="00:00:00.0328356" startTime="2026-12-27T12:32:46.6257124+01:00" endTime="2026-12-27T12:32:46.6713014+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="4750281e-1b3b-4dda-ba16-18fc3aaf7250" />
+    <UnitTestResult executionId="2cc067b6-db77-4295-ad69-ad6f4bf3511d" testId="06fa7378-a889-bdf1-f29b-5871773a2071" testName="Detalji_BezProsjekaIliCijene_RazlikaJeNull (True,False)" computerName="DESKTOP-P2BS4IK" duration="00:00:00.0004639" startTime="2026-12-27T12:32:46.7049613+01:00" endTime="2026-12-27T12:32:46.7055631+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="2cc067b6-db77-4295-ad69-ad6f4bf3511d" />
+    <UnitTestResult executionId="132a7c45-c6cf-461e-81b3-bd42dd586217" testId="9dce567b-350d-c688-a2da-945e12a06c92" testName="Detalji_PonudeIKategorijeNull_VracaPrazneListe" computerName="DESKTOP-P2BS4IK" duration="00:00:00.0346149" startTime="2026-12-27T12:32:46.6229037+01:00" endTime="2026-12-27T12:32:46.6708659+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="132a7c45-c6cf-461e-81b3-bd42dd586217" />
+    <UnitTestResult executionId="ee211fe7-be71-4a99-9fe3-1454eadcc502" testId="10827895-51aa-7485-ead4-2c15ca71fdf7" testName="Detalji_BrojPonuda_SveSuMapiraneSaRazlikom (1000)" computerName="DESKTOP-P2BS4IK" duration="00:00:00.0089064" startTime="2026-12-27T12:32:46.6951654+01:00" endTime="2026-12-27T12:32:46.7042202+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="ee211fe7-be71-4a99-9fe3-1454eadcc502" />
+    <UnitTestResult executionId="afa935da-f4ce-424a-86cf-c6c25525a8b8" testId="4657810e-1899-5314-c0cb-2ef71e8ec06c" testName="Detalji_BrojPonuda_SveSuMapiraneSaRazlikom (1000)" computerName="DESKTOP-P2BS4IK" duration="00:00:00.0008048" startTime="2026-12-27T12:32:46.6919259+01:00" endTime="2026-12-27T12:32:46.6928631+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="afa935da-f4ce-424a-86cf-c6c25525a8b8" />
+    <UnitTestResult executionId="d63fdc27-4784-4eec-b7c7-b63fb6592350" testId="60fc1b00-deed-4be0-ea83-78707863411b" testName="Detalji_BezProsjekaIliCijene_RazlikaJeNull (True,False)" computerName="DESKTOP-P2BS4IK" duration="00:00:00.0327634" startTime="2026-12-27T12:32:46.6234621+01:00" endTime="2026-12-27T12:32:46.6705555+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="d63fdc27-4784-4eec-b7c7-b63fb6592350" />
+    <UnitTestResult executionId="9a2a0d71-3c52-492b-96d0-73917187b3cb" testId="7e043b87-7ba2-6309-e059-51bc4881b7be" testName="Detalji_BrojPonuda_SveSuMapiraneSaRazlikom (2)" computerName="DESKTOP-P2BS4IK" duration="00:00:00.0005222" startTime="2026-12-27T12:32:46.6750640+01:00" endTime="2026-12-27T12:32:46.6758218+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="9a2a0d71-3c52-492b-96d0-73917187b3cb" />
+    <UnitTestResult executionId="055841d5-861e-4694-a1a0-8ea1d481d74f" testId="57071add-4004-3cc3-684c-1ab491d0dfd8" testName="Detalji_NemaOglasa_VracaNotFound" computerName="DESKTOP-P2BS4IK" duration="00:00:00.0084613" startTime="2026-12-27T12:32:46.6946864+01:00" endTime="2026-12-27T12:32:46.7033654+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="055841d5-861e-4694-a1a0-8ea1d481d74f" />
+    <UnitTestResult executionId="fcd451ac-1074-4f5b-ad78-806d46826022" testId="9dc7ad77-b67d-f37d-462e-a8d7ba5435cd" testName="Detalji_PonudeIKategorijeNull_VracaPrazneListe" computerName="DESKTOP-P2BS4IK" duration="00:00:00.0025671" startTime="2026-12-27T12:32:46.7090769+01:00" endTime="2026-12-27T12:32:46.7118733+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="fcd451ac-1074-4f5b-ad78-806d46826022" />
+    <UnitTestResult executionId="00083fc3-a586-4ffe-bb24-d32b1a942f74" testId="c97b34ca-0236-877d-08cd-6ce028b66a52" testName="Detalji_BrojPonuda_SveSuMapiraneSaRazlikom (0)" computerName="DESKTOP-P2BS4IK" duration="00:00:00.0326818" startTime="2026-12-27T12:32:46.6216393+01:00" endTime="2026-12-27T12:32:46.6710268+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="00083fc3-a586-4ffe-bb24-d32b1a942f74" />
+    <UnitTestResult executionId="a3d656a1-3aa6-4679-9cec-3e002029b837" testId="f4897015-0070-9ccb-73ac-9254a835c82f" testName="Detalji_PonudeIKategorijeNull_VracaPrazneListe" computerName="DESKTOP-P2BS4IK" duration="00:00:00.0345686" startTime="2026-12-27T12:32:46.6265227+01:00" endTime="2026-12-27T12:32:46.6708492+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="a3d656a1-3aa6-4679-9cec-3e002029b837" />
+    <UnitTestResult executionId="3af1cd5d-11d6-40ce-a64e-840c19633271" testId="401e24e8-aed5-f94f-e3ef-7d58c111a3d7" testName="Detalji_BrojPonuda_SveSuMapiraneSaRazlikom (2)" computerName="DESKTOP-P2BS4IK" duration="00:00:00.0020249" startTime="2026-12-27T12:32:46.7016430+01:00" endTime="2026-12-27T12:32:46.7038618+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="3af1cd5d-11d6-40ce-a64e-840c19633271" />
+    <UnitTestResult executionId="12335a34-083a-4e1d-acef-8ce08d3519ff" testId="550a5926-f644-a484-e440-05ef755ef7e5" testName="Detalji_BrojPonuda_SveSuMapiraneSaRazlikom (0)" computerName="DESKTOP-P2BS4IK" duration="00:00:00.0015144" startTime="2026-12-27T12:32:46.7101430+01:00" endTime="2026-12-27T12:32:46.7118596+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="12335a34-083a-4e1d-acef-8ce08d3519ff" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="Detalji_NemaOglasa_VracaNotFound" storage="c:\users\berin\desktop\vvvs ssss\grupa2-tim4\src\popravka.ba\popravkaba.tests\bin\debug\net8.0\popravkaba.tests.dll" id="d1f3b385-f2ba-f320-7fa9-46cb0f24cbf9">
+      <Execution id="eef9952c-c0da-4ea3-ba6f-0165ee82573d" />
+      <TestMethod codeBase="C:\Users\Berin\Desktop\vvvs ssss\Grupa2-Tim4\src\Popravka.ba\PopravkaBa.Tests\bin\Debug\net8.0\PopravkaBa.Tests.dll" adapterTypeName="executor://mstestadapter/v2" className="PopravkaBa.Tests.Unit.Controllers.DetaljiV4Tests" name="Detalji_NemaOglasa_VracaNotFound" />
+    </UnitTest>
+    <UnitTest name="Detalji_BrojPonuda_SveSuMapiraneSaRazlikom (1)" storage="c:\users\berin\desktop\vvvs ssss\grupa2-tim4\src\popravka.ba\popravkaba.tests\bin\debug\net8.0\popravkaba.tests.dll" id="86f147a0-657b-a208-4f2d-a1a2e83e389d">
+      <Execution id="7cb42d05-1e14-4de1-bbdf-56969c03af53" />
+      <TestMethod codeBase="C:\Users\Berin\Desktop\vvvs ssss\Grupa2-Tim4\src\Popravka.ba\PopravkaBa.Tests\bin\Debug\net8.0\PopravkaBa.Tests.dll" adapterTypeName="executor://mstestadapter/v2" className="PopravkaBa.Tests.Unit.Controllers.DetaljiV1Tests" name="Detalji_BrojPonuda_SveSuMapiraneSaRazlikom" />
+    </UnitTest>
+    <UnitTest name="Detalji_BezProsjekaIliCijene_RazlikaJeNull (False,True)" storage="c:\users\berin\desktop\vvvs ssss\grupa2-tim4\src\popravka.ba\popravkaba.tests\bin\debug\net8.0\popravkaba.tests.dll" id="40db05a7-ee91-72f2-2995-7a10584c12af">
+      <Execution id="c78512ad-ae2b-4f5c-8982-5f6850c39121" />
+      <TestMethod codeBase="C:\Users\Berin\Desktop\vvvs ssss\Grupa2-Tim4\src\Popravka.ba\PopravkaBa.Tests\bin\Debug\net8.0\PopravkaBa.Tests.dll" adapterTypeName="executor://mstestadapter/v2" className="PopravkaBa.Tests.Unit.Controllers.DetaljiV3Tests" name="Detalji_BezProsjekaIliCijene_RazlikaJeNull" />
+    </UnitTest>
+    <UnitTest name="Detalji_BezProsjekaIliCijene_RazlikaJeNull (False,True)" storage="c:\users\berin\desktop\vvvs ssss\grupa2-tim4\src\popravka.ba\popravkaba.tests\bin\debug\net8.0\popravkaba.tests.dll" id="bdd88d86-effa-2410-0c03-25d75ede3629">
+      <Execution id="aa32bcb1-a6dd-4ca6-9bf2-2b52239ce7d7" />
+      <TestMethod codeBase="C:\Users\Berin\Desktop\vvvs ssss\Grupa2-Tim4\src\Popravka.ba\PopravkaBa.Tests\bin\Debug\net8.0\PopravkaBa.Tests.dll" adapterTypeName="executor://mstestadapter/v2" className="PopravkaBa.Tests.Unit.Controllers.DetaljiV2Tests" name="Detalji_BezProsjekaIliCijene_RazlikaJeNull" />
+    </UnitTest>
+    <UnitTest name="Detalji_BrojPonuda_SveSuMapiraneSaRazlikom (5)" storage="c:\users\berin\desktop\vvvs ssss\grupa2-tim4\src\popravka.ba\popravkaba.tests\bin\debug\net8.0\popravkaba.tests.dll" id="eb5e5efc-1594-38d1-55f3-c2932b487e4d">
+      <Execution id="94b23c0f-89b2-45e4-8ca5-0e4999153f7b" />
+      <TestMethod codeBase="C:\Users\Berin\Desktop\vvvs ssss\Grupa2-Tim4\src\Popravka.ba\PopravkaBa.Tests\bin\Debug\net8.0\PopravkaBa.Tests.dll" adapterTypeName="executor://mstestadapter/v2" className="PopravkaBa.Tests.Unit.Controllers.DetaljiV4Tests" name="Detalji_BrojPonuda_SveSuMapiraneSaRazlikom" />
+    </UnitTest>
+    <UnitTest name="Detalji_BrojPonuda_SveSuMapiraneSaRazlikom (0)" storage="c:\users\berin\desktop\vvvs ssss\grupa2-tim4\src\popravka.ba\popravkaba.tests\bin\debug\net8.0\popravkaba.tests.dll" id="550a5926-f644-a484-e440-05ef755ef7e5">
+      <Execution id="12335a34-083a-4e1d-acef-8ce08d3519ff" />
+      <TestMethod codeBase="C:\Users\Berin\Desktop\vvvs ssss\Grupa2-Tim4\src\Popravka.ba\PopravkaBa.Tests\bin\Debug\net8.0\PopravkaBa.Tests.dll" adapterTypeName="executor://mstestadapter/v2" className="PopravkaBa.Tests.Unit.Controllers.DetaljiV4Tests" name="Detalji_BrojPonuda_SveSuMapiraneSaRazlikom" />
+    </UnitTest>
+    <UnitTest name="Detalji_BrojPonuda_SveSuMapiraneSaRazlikom (0)" storage="c:\users\berin\desktop\vvvs ssss\grupa2-tim4\src\popravka.ba\popravkaba.tests\bin\debug\net8.0\popravkaba.tests.dll" id="4702276f-ccc1-c026-b147-33d70c8db7c6">
+      <Execution id="429cc0d4-a58a-456e-a310-fe4b0a9c0bb7" />
+      <TestMethod codeBase="C:\Users\Berin\Desktop\vvvs ssss\Grupa2-Tim4\src\Popravka.ba\PopravkaBa.Tests\bin\Debug\net8.0\PopravkaBa.Tests.dll" adapterTypeName="executor://mstestadapter/v2" className="PopravkaBa.Tests.Unit.Controllers.DetaljiV3Tests" name="Detalji_BrojPonuda_SveSuMapiraneSaRazlikom" />
+    </UnitTest>
+    <UnitTest name="Detalji_BrojPonuda_SveSuMapiraneSaRazlikom (5)" storage="c:\users\berin\desktop\vvvs ssss\grupa2-tim4\src\popravka.ba\popravkaba.tests\bin\debug\net8.0\popravkaba.tests.dll" id="803f6ca9-6cd2-0c35-5889-ecf56b39d437">
+      <Execution id="e6f431ef-89dd-4d96-90f4-4fa20c6cafc1" />
+      <TestMethod codeBase="C:\Users\Berin\Desktop\vvvs ssss\Grupa2-Tim4\src\Popravka.ba\PopravkaBa.Tests\bin\Debug\net8.0\PopravkaBa.Tests.dll" adapterTypeName="executor://mstestadapter/v2" className="PopravkaBa.Tests.Unit.Controllers.DetaljiV1Tests" name="Detalji_BrojPonuda_SveSuMapiraneSaRazlikom" />
+    </UnitTest>
+    <UnitTest name="Detalji_BrojPonuda_SveSuMapiraneSaRazlikom (1)" storage="c:\users\berin\desktop\vvvs ssss\grupa2-tim4\src\popravka.ba\popravkaba.tests\bin\debug\net8.0\popravkaba.tests.dll" id="4593c478-6caf-3a3c-b323-bff89ded815d">
+      <Execution id="5a8525e0-d47f-4146-8df5-226d16a0bf3d" />
+      <TestMethod codeBase="C:\Users\Berin\Desktop\vvvs ssss\Grupa2-Tim4\src\Popravka.ba\PopravkaBa.Tests\bin\Debug\net8.0\PopravkaBa.Tests.dll" adapterTypeName="executor://mstestadapter/v2" className="PopravkaBa.Tests.Unit.Controllers.DetaljiWhiteBoxTests" name="Detalji_BrojPonuda_SveSuMapiraneSaRazlikom" />
+    </UnitTest>
+    <UnitTest name="Detalji_BrojPonuda_SveSuMapiraneSaRazlikom (1)" storage="c:\users\berin\desktop\vvvs ssss\grupa2-tim4\src\popravka.ba\popravkaba.tests\bin\debug\net8.0\popravkaba.tests.dll" id="884d66a7-9088-ce6c-3fb7-095c85c2071d">
+      <Execution id="3c033a8b-388e-4e8a-a295-0813b45fc7cc" />
+      <TestMethod codeBase="C:\Users\Berin\Desktop\vvvs ssss\Grupa2-Tim4\src\Popravka.ba\PopravkaBa.Tests\bin\Debug\net8.0\PopravkaBa.Tests.dll" adapterTypeName="executor://mstestadapter/v2" className="PopravkaBa.Tests.Unit.Controllers.DetaljiV3Tests" name="Detalji_BrojPonuda_SveSuMapiraneSaRazlikom" />
+    </UnitTest>
+    <UnitTest name="Detalji_BrojPonuda_SveSuMapiraneSaRazlikom (2)" storage="c:\users\berin\desktop\vvvs ssss\grupa2-tim4\src\popravka.ba\popravkaba.tests\bin\debug\net8.0\popravkaba.tests.dll" id="7e043b87-7ba2-6309-e059-51bc4881b7be">
+      <Execution id="9a2a0d71-3c52-492b-96d0-73917187b3cb" />
+      <TestMethod codeBase="C:\Users\Berin\Desktop\vvvs ssss\Grupa2-Tim4\src\Popravka.ba\PopravkaBa.Tests\bin\Debug\net8.0\PopravkaBa.Tests.dll" adapterTypeName="executor://mstestadapter/v2" className="PopravkaBa.Tests.Unit.Controllers.DetaljiV1Tests" name="Detalji_BrojPonuda_SveSuMapiraneSaRazlikom" />
+    </UnitTest>
+    <UnitTest name="Detalji_PonudeIKategorijeNull_VracaPrazneListe" storage="c:\users\berin\desktop\vvvs ssss\grupa2-tim4\src\popravka.ba\popravkaba.tests\bin\debug\net8.0\popravkaba.tests.dll" id="9dc7ad77-b67d-f37d-462e-a8d7ba5435cd">
+      <Execution id="fcd451ac-1074-4f5b-ad78-806d46826022" />
+      <TestMethod codeBase="C:\Users\Berin\Desktop\vvvs ssss\Grupa2-Tim4\src\Popravka.ba\PopravkaBa.Tests\bin\Debug\net8.0\PopravkaBa.Tests.dll" adapterTypeName="executor://mstestadapter/v2" className="PopravkaBa.Tests.Unit.Controllers.DetaljiV4Tests" name="Detalji_PonudeIKategorijeNull_VracaPrazneListe" />
+    </UnitTest>
+    <UnitTest name="Detalji_BrojPonuda_SveSuMapiraneSaRazlikom (1000)" storage="c:\users\berin\desktop\vvvs ssss\grupa2-tim4\src\popravka.ba\popravkaba.tests\bin\debug\net8.0\popravkaba.tests.dll" id="c631ba01-55cf-19b9-e530-cd285bd2e5e5">
+      <Execution id="9306120d-4bfc-4638-865a-a47f03712355" />
+      <TestMethod codeBase="C:\Users\Berin\Desktop\vvvs ssss\Grupa2-Tim4\src\Popravka.ba\PopravkaBa.Tests\bin\Debug\net8.0\PopravkaBa.Tests.dll" adapterTypeName="executor://mstestadapter/v2" className="PopravkaBa.Tests.Unit.Controllers.DetaljiV4Tests" name="Detalji_BrojPonuda_SveSuMapiraneSaRazlikom" />
+    </UnitTest>
+    <UnitTest name="Detalji_BrojPonuda_SveSuMapiraneSaRazlikom (1)" storage="c:\users\berin\desktop\vvvs ssss\grupa2-tim4\src\popravka.ba\popravkaba.tests\bin\debug\net8.0\popravkaba.tests.dll" id="481ab391-c0d2-7321-ed91-491d4a64a62b">
+      <Execution id="aaec3006-1633-4e4b-98ea-a30ebe8f93be" />
+      <TestMethod codeBase="C:\Users\Berin\Desktop\vvvs ssss\Grupa2-Tim4\src\Popravka.ba\PopravkaBa.Tests\bin\Debug\net8.0\PopravkaBa.Tests.dll" adapterTypeName="executor://mstestadapter/v2" className="PopravkaBa.Tests.Unit.Controllers.DetaljiV4Tests" name="Detalji_BrojPonuda_SveSuMapiraneSaRazlikom" />
+    </UnitTest>
+    <UnitTest name="Detalji_BezProsjekaIliCijene_RazlikaJeNull (True,False)" storage="c:\users\berin\desktop\vvvs ssss\grupa2-tim4\src\popravka.ba\popravkaba.tests\bin\debug\net8.0\popravkaba.tests.dll" id="9e75fa2f-4824-215d-c573-a013a8c8eb77">
+      <Execution id="4066a7f9-aec9-40f7-8dbf-ab745636dd8c" />
+      <TestMethod codeBase="C:\Users\Berin\Desktop\vvvs ssss\Grupa2-Tim4\src\Popravka.ba\PopravkaBa.Tests\bin\Debug\net8.0\PopravkaBa.Tests.dll" adapterTypeName="executor://mstestadapter/v2" className="PopravkaBa.Tests.Unit.Controllers.DetaljiV1Tests" name="Detalji_BezProsjekaIliCijene_RazlikaJeNull" />
+    </UnitTest>
+    <UnitTest name="Detalji_PonudeIKategorijeNull_VracaPrazneListe" storage="c:\users\berin\desktop\vvvs ssss\grupa2-tim4\src\popravka.ba\popravkaba.tests\bin\debug\net8.0\popravkaba.tests.dll" id="9dce567b-350d-c688-a2da-945e12a06c92">
+      <Execution id="132a7c45-c6cf-461e-81b3-bd42dd586217" />
+      <TestMethod codeBase="C:\Users\Berin\Desktop\vvvs ssss\Grupa2-Tim4\src\Popravka.ba\PopravkaBa.Tests\bin\Debug\net8.0\PopravkaBa.Tests.dll" adapterTypeName="executor://mstestadapter/v2" className="PopravkaBa.Tests.Unit.Controllers.DetaljiWhiteBoxTests" name="Detalji_PonudeIKategorijeNull_VracaPrazneListe" />
+    </UnitTest>
+    <UnitTest name="Detalji_NemaOglasa_VracaNotFound" storage="c:\users\berin\desktop\vvvs ssss\grupa2-tim4\src\popravka.ba\popravkaba.tests\bin\debug\net8.0\popravkaba.tests.dll" id="aad61a00-86b7-f5b8-b8da-da93270164a0">
+      <Execution id="b5ce8e75-090b-4220-9301-6012ef902926" />
+      <TestMethod codeBase="C:\Users\Berin\Desktop\vvvs ssss\Grupa2-Tim4\src\Popravka.ba\PopravkaBa.Tests\bin\Debug\net8.0\PopravkaBa.Tests.dll" adapterTypeName="executor://mstestadapter/v2" className="PopravkaBa.Tests.Unit.Controllers.DetaljiV2Tests" name="Detalji_NemaOglasa_VracaNotFound" />
+    </UnitTest>
+    <UnitTest name="Detalji_BrojPonuda_SveSuMapiraneSaRazlikom (1000)" storage="c:\users\berin\desktop\vvvs ssss\grupa2-tim4\src\popravka.ba\popravkaba.tests\bin\debug\net8.0\popravkaba.tests.dll" id="334d04dd-4771-0057-c94f-a9fde34c02d0">
+      <Execution id="4750281e-1b3b-4dda-ba16-18fc3aaf7250" />
+      <TestMethod codeBase="C:\Users\Berin\Desktop\vvvs ssss\Grupa2-Tim4\src\Popravka.ba\PopravkaBa.Tests\bin\Debug\net8.0\PopravkaBa.Tests.dll" adapterTypeName="executor://mstestadapter/v2" className="PopravkaBa.Tests.Unit.Controllers.DetaljiWhiteBoxTests" name="Detalji_BrojPonuda_SveSuMapiraneSaRazlikom" />
+    </UnitTest>
+    <UnitTest name="Detalji_BrojPonuda_SveSuMapiraneSaRazlikom (0)" storage="c:\users\berin\desktop\vvvs ssss\grupa2-tim4\src\popravka.ba\popravkaba.tests\bin\debug\net8.0\popravkaba.tests.dll" id="c97b34ca-0236-877d-08cd-6ce028b66a52">
+      <Execution id="00083fc3-a586-4ffe-bb24-d32b1a942f74" />
+      <TestMethod codeBase="C:\Users\Berin\Desktop\vvvs ssss\Grupa2-Tim4\src\Popravka.ba\PopravkaBa.Tests\bin\Debug\net8.0\PopravkaBa.Tests.dll" adapterTypeName="executor://mstestadapter/v2" className="PopravkaBa.Tests.Unit.Controllers.DetaljiWhiteBoxTests" name="Detalji_BrojPonuda_SveSuMapiraneSaRazlikom" />
+    </UnitTest>
+    <UnitTest name="Detalji_BezProsjekaIliCijene_RazlikaJeNull (False,True)" storage="c:\users\berin\desktop\vvvs ssss\grupa2-tim4\src\popravka.ba\popravkaba.tests\bin\debug\net8.0\popravkaba.tests.dll" id="182d1394-427c-a265-40f8-e2d1a728e553">
+      <Execution id="71b461d0-24ee-4d38-9d95-196121c663bd" />
+      <TestMethod codeBase="C:\Users\Berin\Desktop\vvvs ssss\Grupa2-Tim4\src\Popravka.ba\PopravkaBa.Tests\bin\Debug\net8.0\PopravkaBa.Tests.dll" adapterTypeName="executor://mstestadapter/v2" className="PopravkaBa.Tests.Unit.Controllers.DetaljiWhiteBoxTests" name="Detalji_BezProsjekaIliCijene_RazlikaJeNull" />
+    </UnitTest>
+    <UnitTest name="Detalji_NemaOglasa_VracaNotFound" storage="c:\users\berin\desktop\vvvs ssss\grupa2-tim4\src\popravka.ba\popravkaba.tests\bin\debug\net8.0\popravkaba.tests.dll" id="472d58f2-ca47-4ad7-0ba9-81b8693075a3">
+      <Execution id="4904deba-1ebd-4cf1-8e76-656fe931df09" />
+      <TestMethod codeBase="C:\Users\Berin\Desktop\vvvs ssss\Grupa2-Tim4\src\Popravka.ba\PopravkaBa.Tests\bin\Debug\net8.0\PopravkaBa.Tests.dll" adapterTypeName="executor://mstestadapter/v2" className="PopravkaBa.Tests.Unit.Controllers.DetaljiV1Tests" name="Detalji_NemaOglasa_VracaNotFound" />
+    </UnitTest>
+    <UnitTest name="Detalji_BrojPonuda_SveSuMapiraneSaRazlikom (2)" storage="c:\users\berin\desktop\vvvs ssss\grupa2-tim4\src\popravka.ba\popravkaba.tests\bin\debug\net8.0\popravkaba.tests.dll" id="401e24e8-aed5-f94f-e3ef-7d58c111a3d7">
+      <Execution id="3af1cd5d-11d6-40ce-a64e-840c19633271" />
+      <TestMethod codeBase="C:\Users\Berin\Desktop\vvvs ssss\Grupa2-Tim4\src\Popravka.ba\PopravkaBa.Tests\bin\Debug\net8.0\PopravkaBa.Tests.dll" adapterTypeName="executor://mstestadapter/v2" className="PopravkaBa.Tests.Unit.Controllers.DetaljiV3Tests" name="Detalji_BrojPonuda_SveSuMapiraneSaRazlikom" />
+    </UnitTest>
+    <UnitTest name="Detalji_BezProsjekaIliCijene_RazlikaJeNull (False,True)" storage="c:\users\berin\desktop\vvvs ssss\grupa2-tim4\src\popravka.ba\popravkaba.tests\bin\debug\net8.0\popravkaba.tests.dll" id="9f8180ba-fbdf-5cfb-5d16-f21fb097b763">
+      <Execution id="c8c0edab-7841-47bd-bc3d-7c91edcc4e90" />
+      <TestMethod codeBase="C:\Users\Berin\Desktop\vvvs ssss\Grupa2-Tim4\src\Popravka.ba\PopravkaBa.Tests\bin\Debug\net8.0\PopravkaBa.Tests.dll" adapterTypeName="executor://mstestadapter/v2" className="PopravkaBa.Tests.Unit.Controllers.DetaljiV4Tests" name="Detalji_BezProsjekaIliCijene_RazlikaJeNull" />
+    </UnitTest>
+    <UnitTest name="Detalji_BrojPonuda_SveSuMapiraneSaRazlikom (5)" storage="c:\users\berin\desktop\vvvs ssss\grupa2-tim4\src\popravka.ba\popravkaba.tests\bin\debug\net8.0\popravkaba.tests.dll" id="38445be8-f277-dbcf-9e12-1545175bb5b4">
+      <Execution id="26251e8b-dd93-494d-a98d-6b811ea9daab" />
+      <TestMethod codeBase="C:\Users\Berin\Desktop\vvvs ssss\Grupa2-Tim4\src\Popravka.ba\PopravkaBa.Tests\bin\Debug\net8.0\PopravkaBa.Tests.dll" adapterTypeName="executor://mstestadapter/v2" className="PopravkaBa.Tests.Unit.Controllers.DetaljiWhiteBoxTests" name="Detalji_BrojPonuda_SveSuMapiraneSaRazlikom" />
+    </UnitTest>
+    <UnitTest name="Detalji_BrojPonuda_SveSuMapiraneSaRazlikom (0)" storage="c:\users\berin\desktop\vvvs ssss\grupa2-tim4\src\popravka.ba\popravkaba.tests\bin\debug\net8.0\popravkaba.tests.dll" id="65c9f89b-111d-aaf2-ac52-7d37eb702581">
+      <Execution id="743101d6-b7e5-4f76-b858-e5d296e7b338" />
+      <TestMethod codeBase="C:\Users\Berin\Desktop\vvvs ssss\Grupa2-Tim4\src\Popravka.ba\PopravkaBa.Tests\bin\Debug\net8.0\PopravkaBa.Tests.dll" adapterTypeName="executor://mstestadapter/v2" className="PopravkaBa.Tests.Unit.Controllers.DetaljiV2Tests" name="Detalji_BrojPonuda_SveSuMapiraneSaRazlikom" />
+    </UnitTest>
+    <UnitTest name="Detalji_BrojPonuda_SveSuMapiraneSaRazlikom (1)" storage="c:\users\berin\desktop\vvvs ssss\grupa2-tim4\src\popravka.ba\popravkaba.tests\bin\debug\net8.0\popravkaba.tests.dll" id="b5b9cc79-f1fc-1c43-6ed1-40d3b8e5b7c5">
+      <Execution id="53253381-d3c5-47a7-b696-488be1126384" />
+      <TestMethod codeBase="C:\Users\Berin\Desktop\vvvs ssss\Grupa2-Tim4\src\Popravka.ba\PopravkaBa.Tests\bin\Debug\net8.0\PopravkaBa.Tests.dll" adapterTypeName="executor://mstestadapter/v2" className="PopravkaBa.Tests.Unit.Controllers.DetaljiV2Tests" name="Detalji_BrojPonuda_SveSuMapiraneSaRazlikom" />
+    </UnitTest>
+    <UnitTest name="Detalji_BezProsjekaIliCijene_RazlikaJeNull (True,False)" storage="c:\users\berin\desktop\vvvs ssss\grupa2-tim4\src\popravka.ba\popravkaba.tests\bin\debug\net8.0\popravkaba.tests.dll" id="60fc1b00-deed-4be0-ea83-78707863411b">
+      <Execution id="d63fdc27-4784-4eec-b7c7-b63fb6592350" />
+      <TestMethod codeBase="C:\Users\Berin\Desktop\vvvs ssss\Grupa2-Tim4\src\Popravka.ba\PopravkaBa.Tests\bin\Debug\net8.0\PopravkaBa.Tests.dll" adapterTypeName="executor://mstestadapter/v2" className="PopravkaBa.Tests.Unit.Controllers.DetaljiWhiteBoxTests" name="Detalji_BezProsjekaIliCijene_RazlikaJeNull" />
+    </UnitTest>
+    <UnitTest name="Detalji_BezProsjekaIliCijene_RazlikaJeNull (True,False)" storage="c:\users\berin\desktop\vvvs ssss\grupa2-tim4\src\popravka.ba\popravkaba.tests\bin\debug\net8.0\popravkaba.tests.dll" id="c143a380-3d33-c7f2-59fc-c81d87763db3">
+      <Execution id="ec45c756-f45c-45c5-bf7e-0d88946662c8" />
+      <TestMethod codeBase="C:\Users\Berin\Desktop\vvvs ssss\Grupa2-Tim4\src\Popravka.ba\PopravkaBa.Tests\bin\Debug\net8.0\PopravkaBa.Tests.dll" adapterTypeName="executor://mstestadapter/v2" className="PopravkaBa.Tests.Unit.Controllers.DetaljiV2Tests" name="Detalji_BezProsjekaIliCijene_RazlikaJeNull" />
+    </UnitTest>
+    <UnitTest name="Detalji_PonudeIKategorijeNull_VracaPrazneListe" storage="c:\users\berin\desktop\vvvs ssss\grupa2-tim4\src\popravka.ba\popravkaba.tests\bin\debug\net8.0\popravkaba.tests.dll" id="ac87b363-fc8a-f186-70ca-efcae2ddbabd">
+      <Execution id="22f9029a-e905-4914-802c-b698cbd8f515" />
+      <TestMethod codeBase="C:\Users\Berin\Desktop\vvvs ssss\Grupa2-Tim4\src\Popravka.ba\PopravkaBa.Tests\bin\Debug\net8.0\PopravkaBa.Tests.dll" adapterTypeName="executor://mstestadapter/v2" className="PopravkaBa.Tests.Unit.Controllers.DetaljiV2Tests" name="Detalji_PonudeIKategorijeNull_VracaPrazneListe" />
+    </UnitTest>
+    <UnitTest name="Detalji_BezProsjekaIliCijene_RazlikaJeNull (True,False)" storage="c:\users\berin\desktop\vvvs ssss\grupa2-tim4\src\popravka.ba\popravkaba.tests\bin\debug\net8.0\popravkaba.tests.dll" id="8dc0a6e3-e034-dfb6-0851-c045a88df918">
+      <Execution id="3db94360-24d8-443f-8053-675ee9e8465c" />
+      <TestMethod codeBase="C:\Users\Berin\Desktop\vvvs ssss\Grupa2-Tim4\src\Popravka.ba\PopravkaBa.Tests\bin\Debug\net8.0\PopravkaBa.Tests.dll" adapterTypeName="executor://mstestadapter/v2" className="PopravkaBa.Tests.Unit.Controllers.DetaljiV4Tests" name="Detalji_BezProsjekaIliCijene_RazlikaJeNull" />
+    </UnitTest>
+    <UnitTest name="Detalji_BezProsjekaIliCijene_RazlikaJeNull (False,True)" storage="c:\users\berin\desktop\vvvs ssss\grupa2-tim4\src\popravka.ba\popravkaba.tests\bin\debug\net8.0\popravkaba.tests.dll" id="148d8f94-6548-ef76-e928-b9eeeac60ed7">
+      <Execution id="02b69357-2f30-4bdd-a235-b2c96a998752" />
+      <TestMethod codeBase="C:\Users\Berin\Desktop\vvvs ssss\Grupa2-Tim4\src\Popravka.ba\PopravkaBa.Tests\bin\Debug\net8.0\PopravkaBa.Tests.dll" adapterTypeName="executor://mstestadapter/v2" className="PopravkaBa.Tests.Unit.Controllers.DetaljiV1Tests" name="Detalji_BezProsjekaIliCijene_RazlikaJeNull" />
+    </UnitTest>
+    <UnitTest name="Detalji_BrojPonuda_SveSuMapiraneSaRazlikom (2)" storage="c:\users\berin\desktop\vvvs ssss\grupa2-tim4\src\popravka.ba\popravkaba.tests\bin\debug\net8.0\popravkaba.tests.dll" id="1afff9c1-6604-73f2-b2d6-2b300493e592">
+      <Execution id="9a229807-c934-4f89-8d05-eefef58b7fd7" />
+      <TestMethod codeBase="C:\Users\Berin\Desktop\vvvs ssss\Grupa2-Tim4\src\Popravka.ba\PopravkaBa.Tests\bin\Debug\net8.0\PopravkaBa.Tests.dll" adapterTypeName="executor://mstestadapter/v2" className="PopravkaBa.Tests.Unit.Controllers.DetaljiV2Tests" name="Detalji_BrojPonuda_SveSuMapiraneSaRazlikom" />
+    </UnitTest>
+    <UnitTest name="Detalji_BrojPonuda_SveSuMapiraneSaRazlikom (0)" storage="c:\users\berin\desktop\vvvs ssss\grupa2-tim4\src\popravka.ba\popravkaba.tests\bin\debug\net8.0\popravkaba.tests.dll" id="d800aa38-b523-232f-4edf-318a080a579f">
+      <Execution id="4858cf99-c29e-4c84-8dc7-dfd83826e3fd" />
+      <TestMethod codeBase="C:\Users\Berin\Desktop\vvvs ssss\Grupa2-Tim4\src\Popravka.ba\PopravkaBa.Tests\bin\Debug\net8.0\PopravkaBa.Tests.dll" adapterTypeName="executor://mstestadapter/v2" className="PopravkaBa.Tests.Unit.Controllers.DetaljiV1Tests" name="Detalji_BrojPonuda_SveSuMapiraneSaRazlikom" />
+    </UnitTest>
+    <UnitTest name="Detalji_PonudeIKategorijeNull_VracaPrazneListe" storage="c:\users\berin\desktop\vvvs ssss\grupa2-tim4\src\popravka.ba\popravkaba.tests\bin\debug\net8.0\popravkaba.tests.dll" id="f8070a9f-4855-d5dd-3ead-f14346536528">
+      <Execution id="f4d942ec-79cd-4d63-b1a0-a143b9164a09" />
+      <TestMethod codeBase="C:\Users\Berin\Desktop\vvvs ssss\Grupa2-Tim4\src\Popravka.ba\PopravkaBa.Tests\bin\Debug\net8.0\PopravkaBa.Tests.dll" adapterTypeName="executor://mstestadapter/v2" className="PopravkaBa.Tests.Unit.Controllers.DetaljiV3Tests" name="Detalji_PonudeIKategorijeNull_VracaPrazneListe" />
+    </UnitTest>
+    <UnitTest name="Detalji_BrojPonuda_SveSuMapiraneSaRazlikom (5)" storage="c:\users\berin\desktop\vvvs ssss\grupa2-tim4\src\popravka.ba\popravkaba.tests\bin\debug\net8.0\popravkaba.tests.dll" id="7983671d-d00a-d7e3-a77d-f92bb55842d0">
+      <Execution id="ec71434c-2830-44f7-9618-cf25b7e8a96b" />
+      <TestMethod codeBase="C:\Users\Berin\Desktop\vvvs ssss\Grupa2-Tim4\src\Popravka.ba\PopravkaBa.Tests\bin\Debug\net8.0\PopravkaBa.Tests.dll" adapterTypeName="executor://mstestadapter/v2" className="PopravkaBa.Tests.Unit.Controllers.DetaljiV2Tests" name="Detalji_BrojPonuda_SveSuMapiraneSaRazlikom" />
+    </UnitTest>
+    <UnitTest name="Detalji_BezProsjekaIliCijene_RazlikaJeNull (True,False)" storage="c:\users\berin\desktop\vvvs ssss\grupa2-tim4\src\popravka.ba\popravkaba.tests\bin\debug\net8.0\popravkaba.tests.dll" id="06fa7378-a889-bdf1-f29b-5871773a2071">
+      <Execution id="2cc067b6-db77-4295-ad69-ad6f4bf3511d" />
+      <TestMethod codeBase="C:\Users\Berin\Desktop\vvvs ssss\Grupa2-Tim4\src\Popravka.ba\PopravkaBa.Tests\bin\Debug\net8.0\PopravkaBa.Tests.dll" adapterTypeName="executor://mstestadapter/v2" className="PopravkaBa.Tests.Unit.Controllers.DetaljiV3Tests" name="Detalji_BezProsjekaIliCijene_RazlikaJeNull" />
+    </UnitTest>
+    <UnitTest name="Detalji_NemaOglasa_VracaNotFound" storage="c:\users\berin\desktop\vvvs ssss\grupa2-tim4\src\popravka.ba\popravkaba.tests\bin\debug\net8.0\popravkaba.tests.dll" id="57071add-4004-3cc3-684c-1ab491d0dfd8">
+      <Execution id="055841d5-861e-4694-a1a0-8ea1d481d74f" />
+      <TestMethod codeBase="C:\Users\Berin\Desktop\vvvs ssss\Grupa2-Tim4\src\Popravka.ba\PopravkaBa.Tests\bin\Debug\net8.0\PopravkaBa.Tests.dll" adapterTypeName="executor://mstestadapter/v2" className="PopravkaBa.Tests.Unit.Controllers.DetaljiV3Tests" name="Detalji_NemaOglasa_VracaNotFound" />
+    </UnitTest>
+    <UnitTest name="Detalji_BrojPonuda_SveSuMapiraneSaRazlikom (1000)" storage="c:\users\berin\desktop\vvvs ssss\grupa2-tim4\src\popravka.ba\popravkaba.tests\bin\debug\net8.0\popravkaba.tests.dll" id="4657810e-1899-5314-c0cb-2ef71e8ec06c">
+      <Execution id="afa935da-f4ce-424a-86cf-c6c25525a8b8" />
+      <TestMethod codeBase="C:\Users\Berin\Desktop\vvvs ssss\Grupa2-Tim4\src\Popravka.ba\PopravkaBa.Tests\bin\Debug\net8.0\PopravkaBa.Tests.dll" adapterTypeName="executor://mstestadapter/v2" className="PopravkaBa.Tests.Unit.Controllers.DetaljiV2Tests" name="Detalji_BrojPonuda_SveSuMapiraneSaRazlikom" />
+    </UnitTest>
+    <UnitTest name="Detalji_BrojPonuda_SveSuMapiraneSaRazlikom (1000)" storage="c:\users\berin\desktop\vvvs ssss\grupa2-tim4\src\popravka.ba\popravkaba.tests\bin\debug\net8.0\popravkaba.tests.dll" id="10827895-51aa-7485-ead4-2c15ca71fdf7">
+      <Execution id="ee211fe7-be71-4a99-9fe3-1454eadcc502" />
+      <TestMethod codeBase="C:\Users\Berin\Desktop\vvvs ssss\Grupa2-Tim4\src\Popravka.ba\PopravkaBa.Tests\bin\Debug\net8.0\PopravkaBa.Tests.dll" adapterTypeName="executor://mstestadapter/v2" className="PopravkaBa.Tests.Unit.Controllers.DetaljiV3Tests" name="Detalji_BrojPonuda_SveSuMapiraneSaRazlikom" />
+    </UnitTest>
+    <UnitTest name="Detalji_BrojPonuda_SveSuMapiraneSaRazlikom (2)" storage="c:\users\berin\desktop\vvvs ssss\grupa2-tim4\src\popravka.ba\popravkaba.tests\bin\debug\net8.0\popravkaba.tests.dll" id="6b21bd95-cc91-359b-d074-fdd0c60fea83">
+      <Execution id="e53aadc7-330c-4da9-8bd9-e2348061c699" />
+      <TestMethod codeBase="C:\Users\Berin\Desktop\vvvs ssss\Grupa2-Tim4\src\Popravka.ba\PopravkaBa.Tests\bin\Debug\net8.0\PopravkaBa.Tests.dll" adapterTypeName="executor://mstestadapter/v2" className="PopravkaBa.Tests.Unit.Controllers.DetaljiV4Tests" name="Detalji_BrojPonuda_SveSuMapiraneSaRazlikom" />
+    </UnitTest>
+    <UnitTest name="Detalji_BrojPonuda_SveSuMapiraneSaRazlikom (2)" storage="c:\users\berin\desktop\vvvs ssss\grupa2-tim4\src\popravka.ba\popravkaba.tests\bin\debug\net8.0\popravkaba.tests.dll" id="d89dc2c5-6a3a-f59a-d691-b955e836933e">
+      <Execution id="e35e275e-b70e-4a1e-9342-92c08484224f" />
+      <TestMethod codeBase="C:\Users\Berin\Desktop\vvvs ssss\Grupa2-Tim4\src\Popravka.ba\PopravkaBa.Tests\bin\Debug\net8.0\PopravkaBa.Tests.dll" adapterTypeName="executor://mstestadapter/v2" className="PopravkaBa.Tests.Unit.Controllers.DetaljiWhiteBoxTests" name="Detalji_BrojPonuda_SveSuMapiraneSaRazlikom" />
+    </UnitTest>
+    <UnitTest name="Detalji_BrojPonuda_SveSuMapiraneSaRazlikom (5)" storage="c:\users\berin\desktop\vvvs ssss\grupa2-tim4\src\popravka.ba\popravkaba.tests\bin\debug\net8.0\popravkaba.tests.dll" id="7f61f135-ab65-4e88-15f7-25b294aba26c">
+      <Execution id="8d42e7f4-abff-4773-9f79-3e4237c7f94b" />
+      <TestMethod codeBase="C:\Users\Berin\Desktop\vvvs ssss\Grupa2-Tim4\src\Popravka.ba\PopravkaBa.Tests\bin\Debug\net8.0\PopravkaBa.Tests.dll" adapterTypeName="executor://mstestadapter/v2" className="PopravkaBa.Tests.Unit.Controllers.DetaljiV3Tests" name="Detalji_BrojPonuda_SveSuMapiraneSaRazlikom" />
+    </UnitTest>
+    <UnitTest name="Detalji_PonudeIKategorijeNull_VracaPrazneListe" storage="c:\users\berin\desktop\vvvs ssss\grupa2-tim4\src\popravka.ba\popravkaba.tests\bin\debug\net8.0\popravkaba.tests.dll" id="f4897015-0070-9ccb-73ac-9254a835c82f">
+      <Execution id="a3d656a1-3aa6-4679-9cec-3e002029b837" />
+      <TestMethod codeBase="C:\Users\Berin\Desktop\vvvs ssss\Grupa2-Tim4\src\Popravka.ba\PopravkaBa.Tests\bin\Debug\net8.0\PopravkaBa.Tests.dll" adapterTypeName="executor://mstestadapter/v2" className="PopravkaBa.Tests.Unit.Controllers.DetaljiV1Tests" name="Detalji_PonudeIKategorijeNull_VracaPrazneListe" />
+    </UnitTest>
+    <UnitTest name="Detalji_NemaOglasa_VracaNotFound" storage="c:\users\berin\desktop\vvvs ssss\grupa2-tim4\src\popravka.ba\popravkaba.tests\bin\debug\net8.0\popravkaba.tests.dll" id="88998d31-ddb1-d994-66ea-971f7db9f352">
+      <Execution id="51a433dc-3cc1-46c7-819c-14c22a0b865e" />
+      <TestMethod codeBase="C:\Users\Berin\Desktop\vvvs ssss\Grupa2-Tim4\src\Popravka.ba\PopravkaBa.Tests\bin\Debug\net8.0\PopravkaBa.Tests.dll" adapterTypeName="executor://mstestadapter/v2" className="PopravkaBa.Tests.Unit.Controllers.DetaljiWhiteBoxTests" name="Detalji_NemaOglasa_VracaNotFound" />
+    </UnitTest>
+    <UnitTest name="Detalji_BrojPonuda_SveSuMapiraneSaRazlikom (1000)" storage="c:\users\berin\desktop\vvvs ssss\grupa2-tim4\src\popravka.ba\popravkaba.tests\bin\debug\net8.0\popravkaba.tests.dll" id="45b6262a-09db-e036-70fa-1e15cfeda415">
+      <Execution id="5e80ed17-f235-4985-9da6-eed61ba0a34c" />
+      <TestMethod codeBase="C:\Users\Berin\Desktop\vvvs ssss\Grupa2-Tim4\src\Popravka.ba\PopravkaBa.Tests\bin\Debug\net8.0\PopravkaBa.Tests.dll" adapterTypeName="executor://mstestadapter/v2" className="PopravkaBa.Tests.Unit.Controllers.DetaljiV1Tests" name="Detalji_BrojPonuda_SveSuMapiraneSaRazlikom" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="88998d31-ddb1-d994-66ea-971f7db9f352" executionId="51a433dc-3cc1-46c7-819c-14c22a0b865e" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="7f61f135-ab65-4e88-15f7-25b294aba26c" executionId="8d42e7f4-abff-4773-9f79-3e4237c7f94b" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="4593c478-6caf-3a3c-b323-bff89ded815d" executionId="5a8525e0-d47f-4146-8df5-226d16a0bf3d" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="884d66a7-9088-ce6c-3fb7-095c85c2071d" executionId="3c033a8b-388e-4e8a-a295-0813b45fc7cc" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="481ab391-c0d2-7321-ed91-491d4a64a62b" executionId="aaec3006-1633-4e4b-98ea-a30ebe8f93be" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="86f147a0-657b-a208-4f2d-a1a2e83e389d" executionId="7cb42d05-1e14-4de1-bbdf-56969c03af53" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="d1f3b385-f2ba-f320-7fa9-46cb0f24cbf9" executionId="eef9952c-c0da-4ea3-ba6f-0165ee82573d" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="803f6ca9-6cd2-0c35-5889-ecf56b39d437" executionId="e6f431ef-89dd-4d96-90f4-4fa20c6cafc1" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="d89dc2c5-6a3a-f59a-d691-b955e836933e" executionId="e35e275e-b70e-4a1e-9342-92c08484224f" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="f8070a9f-4855-d5dd-3ead-f14346536528" executionId="f4d942ec-79cd-4d63-b1a0-a143b9164a09" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="38445be8-f277-dbcf-9e12-1545175bb5b4" executionId="26251e8b-dd93-494d-a98d-6b811ea9daab" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="d800aa38-b523-232f-4edf-318a080a579f" executionId="4858cf99-c29e-4c84-8dc7-dfd83826e3fd" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1afff9c1-6604-73f2-b2d6-2b300493e592" executionId="9a229807-c934-4f89-8d05-eefef58b7fd7" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="eb5e5efc-1594-38d1-55f3-c2932b487e4d" executionId="94b23c0f-89b2-45e4-8ca5-0e4999153f7b" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="c143a380-3d33-c7f2-59fc-c81d87763db3" executionId="ec45c756-f45c-45c5-bf7e-0d88946662c8" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="8dc0a6e3-e034-dfb6-0851-c045a88df918" executionId="3db94360-24d8-443f-8053-675ee9e8465c" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="aad61a00-86b7-f5b8-b8da-da93270164a0" executionId="b5ce8e75-090b-4220-9301-6012ef902926" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="182d1394-427c-a265-40f8-e2d1a728e553" executionId="71b461d0-24ee-4d38-9d95-196121c663bd" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="9e75fa2f-4824-215d-c573-a013a8c8eb77" executionId="4066a7f9-aec9-40f7-8dbf-ab745636dd8c" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="4702276f-ccc1-c026-b147-33d70c8db7c6" executionId="429cc0d4-a58a-456e-a310-fe4b0a9c0bb7" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="9f8180ba-fbdf-5cfb-5d16-f21fb097b763" executionId="c8c0edab-7841-47bd-bc3d-7c91edcc4e90" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="40db05a7-ee91-72f2-2995-7a10584c12af" executionId="c78512ad-ae2b-4f5c-8982-5f6850c39121" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="ac87b363-fc8a-f186-70ca-efcae2ddbabd" executionId="22f9029a-e905-4914-802c-b698cbd8f515" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="bdd88d86-effa-2410-0c03-25d75ede3629" executionId="aa32bcb1-a6dd-4ca6-9bf2-2b52239ce7d7" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="7983671d-d00a-d7e3-a77d-f92bb55842d0" executionId="ec71434c-2830-44f7-9618-cf25b7e8a96b" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="148d8f94-6548-ef76-e928-b9eeeac60ed7" executionId="02b69357-2f30-4bdd-a235-b2c96a998752" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="c631ba01-55cf-19b9-e530-cd285bd2e5e5" executionId="9306120d-4bfc-4638-865a-a47f03712355" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="472d58f2-ca47-4ad7-0ba9-81b8693075a3" executionId="4904deba-1ebd-4cf1-8e76-656fe931df09" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="65c9f89b-111d-aaf2-ac52-7d37eb702581" executionId="743101d6-b7e5-4f76-b858-e5d296e7b338" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="6b21bd95-cc91-359b-d074-fdd0c60fea83" executionId="e53aadc7-330c-4da9-8bd9-e2348061c699" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="b5b9cc79-f1fc-1c43-6ed1-40d3b8e5b7c5" executionId="53253381-d3c5-47a7-b696-488be1126384" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="45b6262a-09db-e036-70fa-1e15cfeda415" executionId="5e80ed17-f235-4985-9da6-eed61ba0a34c" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="334d04dd-4771-0057-c94f-a9fde34c02d0" executionId="4750281e-1b3b-4dda-ba16-18fc3aaf7250" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="06fa7378-a889-bdf1-f29b-5871773a2071" executionId="2cc067b6-db77-4295-ad69-ad6f4bf3511d" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="9dce567b-350d-c688-a2da-945e12a06c92" executionId="132a7c45-c6cf-461e-81b3-bd42dd586217" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="10827895-51aa-7485-ead4-2c15ca71fdf7" executionId="ee211fe7-be71-4a99-9fe3-1454eadcc502" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="4657810e-1899-5314-c0cb-2ef71e8ec06c" executionId="afa935da-f4ce-424a-86cf-c6c25525a8b8" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="60fc1b00-deed-4be0-ea83-78707863411b" executionId="d63fdc27-4784-4eec-b7c7-b63fb6592350" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="7e043b87-7ba2-6309-e059-51bc4881b7be" executionId="9a2a0d71-3c52-492b-96d0-73917187b3cb" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="57071add-4004-3cc3-684c-1ab491d0dfd8" executionId="055841d5-861e-4694-a1a0-8ea1d481d74f" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="9dc7ad77-b67d-f37d-462e-a8d7ba5435cd" executionId="fcd451ac-1074-4f5b-ad78-806d46826022" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="c97b34ca-0236-877d-08cd-6ce028b66a52" executionId="00083fc3-a586-4ffe-bb24-d32b1a942f74" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="f4897015-0070-9ccb-73ac-9254a835c82f" executionId="a3d656a1-3aa6-4679-9cec-3e002029b837" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="401e24e8-aed5-f94f-e3ef-7d58c111a3d7" executionId="3af1cd5d-11d6-40ce-a64e-840c19633271" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="550a5926-f644-a484-e440-05ef755ef7e5" executionId="12335a34-083a-4e1d-acef-8ce08d3519ff" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Results Not in a List" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="All Loaded Results" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="45" executed="45" passed="45" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>Test Parallelization enabled for C:\Users\Berin\Desktop\vvvs ssss\Grupa2-Tim4\src\Popravka.ba\PopravkaBa.Tests\bin\Debug\net8.0\PopravkaBa.Tests.dll (Workers: 12, Scope: MethodLevel)&#xD;
+</StdOut>
+    </Output>
+    <CollectorDataEntries>
+      <Collector agentName="DESKTOP-P2BS4IK" uri="datacollector://microsoft/CoverletCodeCoverage/1.0" collectorDisplayName="XPlat code coverage">
+        <UriAttachments>
+          <UriAttachment>
+            <A href="DESKTOP-P2BS4IK\coverage.cobertura.xml"></A>
+          </UriAttachment>
+        </UriAttachments>
+      </Collector>
+    </CollectorDataEntries>
+  </ResultSummary>
+</TestRun>

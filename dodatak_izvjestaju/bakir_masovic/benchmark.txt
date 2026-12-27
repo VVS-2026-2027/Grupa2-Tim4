@@ -1,0 +1,19 @@
+.NET 8.0.21, 12 logičkih procesora
+
+### 10 ponuda, 100000 poziva, prosjek 5 mjerenja
+| Verzija | ns po pozivu | Promjena vs V0 (%) | Alocirano (B) |
+|---|---|---|---|
+| V0 | 1466 | 0.0 | 3096 |
+| V1 | 1254 | -14.4 | 3096 |
+| V2 | 1093 | -25.5 | 3024 |
+| V3 | 1104 | -24.7 | 3024 |
+| V4 | 1191 | -18.8 | 3184 |
+
+### 1000 ponuda, 2000 poziva, prosjek 5 mjerenja
+| Verzija | ns po pozivu | Promjena vs V0 (%) | Alocirano (B) |
+|---|---|---|---|
+| V0 | 56839 | 0.0 | 177768 |
+| V1 | 61137 | 7.6 | 177768 |
+| V2 | 56262 | -1.0 | 177696 |
+| V3 | 55301 | -2.7 | 177696 |
+| V4 | 54469 | -4.2 | 177856 |
